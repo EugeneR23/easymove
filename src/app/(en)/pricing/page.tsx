@@ -88,7 +88,7 @@ const FACTORS = [
   },
   {
     title: 'Packing scope',
-    body: 'Full pack adds 2–6 hours depending on apartment size, at the packing rate ($99/hr for 2 packers, $139/hr for 3). Partial pack — just kitchen and breakables — typically adds 2–3 hours.',
+    body: 'Full pack adds 2–6 hours depending on apartment size, at the packing rate ($99/hr for 2 packers, $149/hr for 3). Partial pack — just kitchen and breakables — typically adds 2–3 hours.',
   },
   {
     title: 'Specialty inventory',
@@ -115,7 +115,7 @@ const PRICING_FAQS = [
   },
   {
     q: 'Do you charge a deposit?',
-    a: 'No. No deposit on any move. You can cancel or reschedule free of charge more than 48 hours before the move.',
+    a: 'No deposit on any move. Packing jobs are the one exception: the packing materials are paid at booking, because we buy them for you before the day, and that amount comes off your final invoice. You can cancel or reschedule free of charge more than 48 hours before the move.',
   },
   {
     q: 'How do you bill — by the minute, quarter-hour, or hour?',
