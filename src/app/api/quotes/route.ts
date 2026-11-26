@@ -155,6 +155,7 @@ export async function POST(req: NextRequest) {
       firstName: quote.firstName,
       ref: quote.id,
       mode,
+      packing: moveType === 'packing-only',
       estimate: mode === 'priced'
         ? { total: pricing.total, crewSize: pricing.crewSize, estimatedHours: pricing.estimatedHours }
         : undefined,

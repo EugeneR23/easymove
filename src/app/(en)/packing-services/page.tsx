@@ -263,7 +263,7 @@ export default function PackingServicesPage() {
                 Packing Service Rates
               </h2>
               <p className="text-gray-500 text-sm mt-3 max-w-xl mx-auto">
-                $99/hr · 2 packers &nbsp;|&nbsp; $149/hr · 3 packers &nbsp;|&nbsp; 3-hour minimum. Final price confirmed in writing.
+                $99/hr · 2 packers &nbsp;|&nbsp; $139/hr · 3 packers &nbsp;|&nbsp; 3-hour minimum. Final price confirmed in writing.
               </p>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
