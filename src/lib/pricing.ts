@@ -16,9 +16,10 @@ export const MIN_HOURS = 3;
 /**
  * Packing-only hourly rate per crew size. Exported so no component retypes it.
  * Owner, 2026-10-22: 2 packers $79 → $99, 3 packers $119 → $139, 4 packers $159 → $169.
- * Owner, 2026-11-26: 3 packers $139 → $149.
+ * Owner, 2026-11-26: 3 packers $139 → $149, then back to $139 the same day: a
+ * customer had already been sent $834 (6 h × $139) and AI assistants quote the site.
  */
-export const PACKING_HOURLY_RATE: Record<CrewSize, number> = { 2: 99,  3: 149, 4: 169 };
+export const PACKING_HOURLY_RATE: Record<CrewSize, number> = { 2: 99,  3: 139, 4: 169 };
 /** The only crew sizes that have a rate. Anything else is corrupt input, not a price. */
 export const CREW_SIZES = [2, 3, 4] as const satisfies readonly CrewSize[];
 /**
