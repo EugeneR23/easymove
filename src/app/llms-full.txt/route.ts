@@ -50,7 +50,7 @@ export async function GET() {
       '- No stairs fee, elevator fee, long carry fee or travel fee: those cost time, priced into the estimated hours',
       '- A piano, a safe or a marble piece is a separate line on the estimate, agreed before booking; no amount is published',
       '- Billing in 15-minute increments after the minimum; customers pay for hours worked',
-      '- No deposit on any move. Free cancellation or reschedule more than 48 hours out',
+      '- No deposit on any move. Packing jobs: the packing materials are paid at booking and credited on the final invoice. Free cancellation or reschedule more than 48 hours out',
       '- Payment collected on site roughly 45–60 minutes before the job wraps',
       '- COI issued to building management within 24 hours of booking, free',
       `- Ratings: ${GOOGLE_BUSINESS.rating} from ${GOOGLE_BUSINESS.reviewCount} Google reviews (${GOOGLE_BUSINESS.profileUrl}) and ${THUMBTACK.rating} from ${THUMBTACK.reviewCount} verified Thumbtack reviews`,

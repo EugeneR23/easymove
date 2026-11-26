@@ -50,8 +50,8 @@ function copy(i: ConfirmationInput) {
             ? (ua ? 'Ми не перевозимо між штатами. Відповімо й підкажемо перевізника з потрібною ліцензією.' : 'Мы не перевозим между штатами. Ответим и подскажем перевозчика с нужной лицензией.')
             : '',
       facts: ua
-        ? ['Депозиту немає.', `Скасування безкоштовне більш ніж за ${CANCELLATION.freeNoticeHours} години.`, 'Без доплат за вихідні, сходи й ліфт.', `COI для будинку — безкоштовно протягом ${COI.leadTimeHours} годин.`]
-        : ['Депозита нет.', `Отмена бесплатно больше чем за ${CANCELLATION.freeNoticeHours} часа.`, 'Без доплат за выходные, лестницы и лифт.', `COI для здания — бесплатно в течение ${COI.leadTimeHours} часов.`],
+        ? ['Депозиту на переїзд немає.', `Скасування безкоштовне більш ніж за ${CANCELLATION.freeNoticeHours} години.`, 'Без доплат за вихідні, сходи й ліфт.', `COI для будинку — безкоштовно протягом ${COI.leadTimeHours} годин.`]
+        : ['Депозита на переезд нет.', `Отмена бесплатно больше чем за ${CANCELLATION.freeNoticeHours} часа.`, 'Без доплат за выходные, лестницы и лифт.', `COI для здания — бесплатно в течение ${COI.leadTimeHours} часов.`],
       questions: ua ? `Питання? Телефон або WhatsApp: ${PHONE.display}` : `Вопросы? Телефон или WhatsApp: ${PHONE.display}`,
       sign: ua ? 'Євгеній Романов, Easy Move Florida' : 'Евгений Романов, Easy Move Florida',
       ref: 'Номер заявки',
@@ -69,7 +69,7 @@ function copy(i: ConfirmationInput) {
           ? 'We do not move across state lines. We will reply and point you to a properly licensed carrier.'
           : '',
     facts: [
-      'No deposit.',
+      'No deposit on a move.',
       `Free cancellation more than ${CANCELLATION.freeNoticeHours} hours ahead.`,
       'No surcharges for weekends, stairs or elevators.',
       `Certificate of insurance for your building — free, within ${COI.leadTimeHours} hours.`,

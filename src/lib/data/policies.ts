@@ -16,8 +16,15 @@
  */
 
 export const DEPOSIT = {
-  /** None, on any move type. Confirmed and stated site-wide. */
+  /** None on a move. Confirmed and stated site-wide. */
   required: false,
+  /**
+   * Owner, 2026-11-26: a packing job is the exception. The materials are
+   * bought before the day, so their cost is paid at booking and credited in
+   * full on the final invoice. Cancelled more than 48 hours out, it comes back
+   * less any materials already bought.
+   */
+  packingMaterialsAtBooking: true,
 } as const;
 
 export const CANCELLATION = {
@@ -189,7 +196,9 @@ interface PolicyCopy {
 export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
   en: {
     deposit:
-      'No deposit is taken, on any move. You book the date and pay when the work is done.',
+      'No deposit is taken on a move. You book the date and pay when the work is done. ' +
+      'Packing jobs are the one exception: the packing materials are paid at booking, because we buy them for you before the day. ' +
+      'That amount is credited in full on your final invoice, and if you cancel more than 48 hours ahead it is refunded, less any materials already bought.',
     cancellation:
       `Cancel or reschedule free of charge with more than ${CANCELLATION.freeNoticeHours} hours' notice. ` +
       'Inside that window, call us and we will move the date. There is still no cancellation fee, with one exception: ' +
@@ -209,7 +218,9 @@ export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
   },
   ru: {
     deposit:
-      'Депозита нет ни на одном переезде. Вы бронируете дату и платите, когда работа сделана.',
+      'На переезд депозита нет. Вы бронируете дату и платите, когда работа сделана. ' +
+      'Исключение одно, упаковка: материалы оплачиваются при брони, потому что мы закупаем их для вас заранее. ' +
+      'Эта сумма полностью засчитывается в итоговый счёт, а при отмене больше чем за 48 часов возвращается за вычетом уже купленных материалов.',
     cancellation:
       `Отменить или перенести бесплатно можно больше чем за ${CANCELLATION.freeNoticeHours} часа. ` +
       'Если срок меньше, позвоните, перенесём дату. Штрафа за отмену нет и в этом случае, с одним исключением: ' +
@@ -229,7 +240,9 @@ export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
   },
   uk: {
     deposit:
-      'Депозиту немає на жодному переїзді. Ви бронюєте дату й платите, коли роботу зроблено.',
+      'На переїзд депозиту немає. Ви бронюєте дату й платите, коли роботу зроблено. ' +
+      'Виняток один, пакування: матеріали оплачуються під час бронювання, бо ми купуємо їх для вас заздалегідь. ' +
+      'Ця сума повністю зараховується в підсумковий рахунок, а при скасуванні більш ніж за 48 годин повертається за вирахуванням уже куплених матеріалів.',
     cancellation:
       `Скасувати або перенести безкоштовно можна більш ніж за ${CANCELLATION.freeNoticeHours} години. ` +
       'Якщо часу менше, зателефонуйте, перенесемо дату. Штрафу за скасування немає і тоді, з одним винятком: ' +

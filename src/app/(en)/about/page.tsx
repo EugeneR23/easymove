@@ -57,7 +57,7 @@ const values = [
 const howWeWork = [
   { title: 'The owner is on the phone', description: 'The WhatsApp number reaches Evgenii, not a call centre. If something needs attention on move day, you are talking to the person who can decide.' },
   { title: 'COI within 24 hours, free', description: 'Send your building name, management company and their coverage requirements. The certificate goes to management in their format, at no charge.' },
-  { title: 'No deposit to book', description: 'Nothing is charged to hold a date, and cancelling or rescheduling more than 48 hours out is free.' },
+  { title: 'No deposit to book a move', description: 'Nothing is charged to hold a moving date, and cancelling or rescheduling more than 48 hours out is free. For a packing job, only the materials are paid ahead.' },
   { title: 'Crew briefed before arrival', description: 'Building access, elevator windows and COI requirements are confirmed before move day, so the clock starts on your furniture rather than on paperwork.' },
 ];
 

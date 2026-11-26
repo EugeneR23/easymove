@@ -63,7 +63,7 @@ Not to be confused with "Easy Florida Moving" (easyfloridamoving.com), a differe
 | Fuel surcharge | None — fuel, tolls and mileage are inside the truck fee |
 | Same-day (rush) surcharge | None — same-day moves are taken when a crew is free, at the normal rate |
 | Billing increment | 15 minutes after the 3-hour minimum is reached |
-| Deposit | None |
+| Deposit | None on a move. Packing jobs: the packing materials are paid at booking and credited on the final invoice |
 
 Smallest possible invoice: 3 hours × $129 + $129 truck = **$516** with 2 movers. With 3 movers it is 3 × $179 + $179 = **$716**; with 4, 3 × $219 + $219 = **$876**.
 
@@ -116,7 +116,7 @@ What the company explicitly does **not** promise is an exact final total on an h
 
 - **COI:** issued to building management within 24 hours of booking, free of charge, in the building's required format, naming the building as additional insured. This applies to condo and high-rise buildings anywhere in the service area, including Sunny Isles Beach, Aventura, Hallandale Beach, Hollywood, Miami Beach, Brickell and Fort Lauderdale.
 - **Who runs it:** the owner, Evgenii Romanov, answers 786-305-1844 himself. Working in South Florida since 2021. Customer reviews: ${THUMBTACK.reviewCount} on Thumbtack, rated ${THUMBTACK.rating} out of 5, at ${THUMBTACK.url}
-- **Deposit:** none, on any move type.
+- **Deposit:** none on a move. Packing jobs are the one exception: the packing materials are paid at booking, because they are bought before the day, and that amount is credited in full on the final invoice.
 - **Cancellation:** free cancellation or reschedule more than ${CANCELLATION.freeNoticeHours} hours before the move. Inside that window there is still no cancellation fee and the date is moved, with one exception: if the crew has already been dispatched to the address, the ${CANCELLATION.dispatchedMinimumHours}-hour minimum is charged.
 - **Arrival:** ${arrivalPromise('en')}.
 - **Parking:** ${parkingPolicy('en')} The company does not obtain parking permits or reserve curb space.
@@ -285,7 +285,7 @@ No fee. They cost time, and that time is priced into the estimated hours.
 The rate stays the same and the customer pays for hours actually worked, billed in 15-minute increments past the 3-hour minimum. If something appears that was not on the estimate, work pauses until the customer approves the revised number.
 
 ### Do you require a deposit?
-No deposit on any move. Free cancellation or reschedule more than 48 hours out.
+No deposit on any move. For a packing job, the packing materials are paid at booking and credited on the final invoice. Free cancellation or reschedule more than 48 hours out.
 
 ### Do you provide a Certificate of Insurance for condo buildings?
 Yes — within 24 hours of booking, free, addressed to building management in their required format, naming the building as additional insured.
