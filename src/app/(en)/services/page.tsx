@@ -55,8 +55,8 @@ const SERVICES = [
     name: 'Long-Distance Within Florida',
     sub: 'Anywhere in the state, quoted per job — out of state we refer',
     description:
-      "Orlando, Tampa, Naples, Jacksonville — quoted individually in writing, no deposit. Crossing a state line is the one thing we do not do: that needs federal authority we do not hold, so we refer a licensed carrier and keep the packing or the Florida-side leg.",
-    highlights: ['Anywhere in Florida', 'One written figure, no deposit', 'Packing at either end', 'Out of state: licensed-carrier referral', 'We help you vet that carrier (USDOT check)'],
+      "Orlando, Tampa, Naples, Jacksonville — quoted individually in writing, with a $100 deposit to hold the date. Crossing a state line is the one thing we do not do: that needs federal authority we do not hold, so we refer a licensed carrier and keep the packing or the Florida-side leg.",
+    highlights: ['Anywhere in Florida', 'One written figure, $100 deposit', 'Packing at either end', 'Out of state: licensed-carrier referral', 'We help you vet that carrier (USDOT check)'],
     image: '/images/Long distance.png',
     href: '/services/long-distance-moving',
     cta: 'Get a Florida long-distance quote',

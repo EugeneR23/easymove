@@ -44,9 +44,10 @@ const siteUrl = SITE_URL;
 
 // The company's own profiles, stated once. The Organization and MovingCompany
 // nodes share an @id and both list them; two hand-kept copies would drift.
+// The Google Business Profile left this list on 2026-12-03: it was removed on
+// 2026-10-14, and pointing the entity at a profile that no longer exists only
+// weakens it. Put it back when the profile is restored.
 const SAME_AS = [
-  'https://maps.app.goo.gl/o4bkrBqVUpgvKyF97',
-  'https://www.google.com/maps/place/?q=place_id:ChIJJcPs4dykvagR_uQxPaSlY_8',
   THUMBTACK.url,
   // Nextdoor business page: carries our phone, site and address (checked
   // 2026-10-02). Yelp stays out until its listing stops calling us

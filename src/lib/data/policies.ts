@@ -16,13 +16,21 @@
  */
 
 export const DEPOSIT = {
-  /** None on a move. Confirmed and stated site-wide. */
-  required: false,
   /**
-   * Owner, 2026-11-26: a packing job is the exception. The materials are
-   * bought before the day, so their cost is paid at booking and credited in
-   * full on the final invoice. Cancelled more than 48 hours out, it comes back
-   * less any materials already bought.
+   * Owner, 2026-12-03: "депозит $100". Every move takes a deposit that holds
+   * the date, comes off the final invoice and is refunded in full when the move
+   * is cancelled more than CANCELLATION.freeNoticeHours out. Until that day the
+   * site said "no deposit" on about 130 lines, and AI assistants told people a
+   * deposit request was inconsistent with the company's own policy.
+   */
+  required: true,
+  amountUsd: 100,
+  creditedOnFinalInvoice: true,
+  /**
+   * Owner, 2026-11-26: on a packing job the materials are bought before the
+   * day, so their cost is paid at booking and credited in full on the final
+   * invoice. Cancelled more than 48 hours out, it comes back less any
+   * materials already bought.
    */
   packingMaterialsAtBooking: true,
 } as const;
@@ -43,7 +51,7 @@ export const CANCELLATION = {
 export const PAYMENT = {
   /**
    * Collected on site once the final hour count is clear — before the job wraps,
-   * not after, and never in advance. /terms said "upon completion" until 2026-09-18.
+   * not after, and never in full in advance (only the $100 deposit is). /terms said "upon completion" until 2026-09-18.
    */
   timing: 'before-completion',
   collectedMinutesBeforeFinish: [45, 60] as const,
@@ -180,6 +188,26 @@ export function parkingPolicy(locale: AnyLocale = 'en'): string {
   return PARKING_COPY[norm(locale)];
 }
 
+const DEPOSIT_COPY = {
+  en: {
+    short: `$${DEPOSIT.amountUsd} deposit holds the date`,
+    sentence: `A $${DEPOSIT.amountUsd} deposit holds the date, comes off the final invoice and is refunded in full if you cancel more than ${CANCELLATION.freeNoticeHours} hours ahead.`,
+  },
+  ru: {
+    short: `Депозит $${DEPOSIT.amountUsd} в счёт оплаты`,
+    sentence: `Дату закрепляет депозит $${DEPOSIT.amountUsd}: он засчитывается в итоговый счёт и полностью возвращается при отмене больше чем за ${CANCELLATION.freeNoticeHours} часа.`,
+  },
+  uk: {
+    short: `Депозит $${DEPOSIT.amountUsd} у рахунок оплати`,
+    sentence: `Дату закріплює депозит $${DEPOSIT.amountUsd}: він зараховується в підсумковий рахунок і повністю повертається при скасуванні більш ніж за ${CANCELLATION.freeNoticeHours} години.`,
+  },
+} as const;
+
+/** The one deposit statement, in the visitor's language. */
+export function depositCopy(locale: AnyLocale = 'en', form: 'short' | 'sentence' = 'sentence'): string {
+  return DEPOSIT_COPY[norm(locale)][form];
+}
+
 /** The same-day offer, in the visitor's language. */
 export function sameDayCopy(locale: AnyLocale = 'en', form: 'short' | 'sentence' = 'sentence'): string {
   return SAME_DAY_COPY[norm(locale)][form];
@@ -196,8 +224,8 @@ interface PolicyCopy {
 export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
   en: {
     deposit:
-      'No deposit is taken on a move. You book the date and pay when the work is done. ' +
-      'Packing jobs are the one exception: the packing materials are paid at booking, because we buy them for you before the day. ' +
+      `A $${DEPOSIT.amountUsd} deposit holds your moving date. It comes off your final invoice, and it is refunded in full if you cancel more than ${CANCELLATION.freeNoticeHours} hours ahead. ` +
+      'On a packing job the packing materials are paid at booking instead, because we buy them for you before the day. ' +
       'That amount is credited in full on your final invoice, and if you cancel more than 48 hours ahead it is refunded, less any materials already bought.',
     cancellation:
       `Cancel or reschedule free of charge with more than ${CANCELLATION.freeNoticeHours} hours' notice. ` +
@@ -218,8 +246,8 @@ export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
   },
   ru: {
     deposit:
-      'На переезд депозита нет. Вы бронируете дату и платите, когда работа сделана. ' +
-      'Исключение одно, упаковка: материалы оплачиваются при брони, потому что мы закупаем их для вас заранее. ' +
+      `Дату переезда закрепляет депозит $${DEPOSIT.amountUsd}. Он засчитывается в итоговый счёт и полностью возвращается при отмене больше чем за ${CANCELLATION.freeNoticeHours} часа. ` +
+      'Если заказана упаковка, при брони вместо этого оплачиваются материалы, потому что мы закупаем их для вас заранее. ' +
       'Эта сумма полностью засчитывается в итоговый счёт, а при отмене больше чем за 48 часов возвращается за вычетом уже купленных материалов.',
     cancellation:
       `Отменить или перенести бесплатно можно больше чем за ${CANCELLATION.freeNoticeHours} часа. ` +
@@ -240,8 +268,8 @@ export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
   },
   uk: {
     deposit:
-      'На переїзд депозиту немає. Ви бронюєте дату й платите, коли роботу зроблено. ' +
-      'Виняток один, пакування: матеріали оплачуються під час бронювання, бо ми купуємо їх для вас заздалегідь. ' +
+      `Дату переїзду закріплює депозит $${DEPOSIT.amountUsd}. Він зараховується в підсумковий рахунок і повністю повертається при скасуванні більш ніж за ${CANCELLATION.freeNoticeHours} години. ` +
+      'Якщо замовлено пакування, під час бронювання натомість оплачуються матеріали, бо ми купуємо їх для вас заздалегідь. ' +
       'Ця сума повністю зараховується в підсумковий рахунок, а при скасуванні більш ніж за 48 годин повертається за вирахуванням уже куплених матеріалів.',
     cancellation:
       `Скасувати або перенести безкоштовно можна більш ніж за ${CANCELLATION.freeNoticeHours} години. ` +

@@ -54,9 +54,9 @@ export const COST_PAGES: CostPageData[] = [
   slug: 'moving-cost-fort-lauderdale',
   cityName: 'Fort Lauderdale',
   citySlug: 'fort-lauderdale-movers',
-  metaDescription: 'Fort Lauderdale movers cost $129–$219/hr with a 3-hour minimum and no hidden fees. Real local rates, no deposit. Call or WhatsApp 786-305-1844 for a quote.',
+  metaDescription: 'Fort Lauderdale movers cost $129–$219/hr with a 3-hour minimum and no hidden fees. Real local rates, $100 deposit holds the date. Call or WhatsApp 786-305-1844 for a quote.',
   answer: 'Easy Move Florida charges $129/hour for 2 movers or $179/hour for 3 in Fort Lauderdale, with a 3-hour minimum, plus a truck fee per day that matches the crew rate. Expect the hours, not the rate, to vary: canal-side streets where a smaller truck may be needed, Las Olas towers with their own dock and elevator bookings, and drawbridges on the route can all add time. A typical two-bedroom in Fort Lauderdale finishes between $645 and $1,253 all-in, and there are no weekend, fuel, or stairs surcharges on top.',
-  intro: 'Fort Lauderdale pricing is simple to state and easy to predict once you know how your address loads. Two movers cost $129 per hour, three cost $179, four cost $219, and the truck is billed per day at the same figure as the crew rate: $129 with two movers, $179 with three, $219 with four. Every job carries a three-hour minimum, after which time is billed in 15-minute increments. There is no deposit, cancellation is free more than 48 hours before the move, and a certificate of insurance for your building is free within 24 hours of booking. The variable is hours, and in Fort Lauderdale hours are set by water: canals decide truck size, bridges decide timing, and tower docks decide when you can start.',
+  intro: 'Fort Lauderdale pricing is simple to state and easy to predict once you know how your address loads. Two movers cost $129 per hour, three cost $179, four cost $219, and the truck is billed per day at the same figure as the crew rate: $129 with two movers, $179 with three, $219 with four. Every job carries a three-hour minimum, after which time is billed in 15-minute increments. A $100 deposit holds the date and comes off the final invoice, cancellation is free more than 48 hours before the move, and a certificate of insurance for your building is free within 24 hours of booking. The variable is hours, and in Fort Lauderdale hours are set by water: canals decide truck size, bridges decide timing, and tower docks decide when you can start.',
   accessFactors: [
     {
       title: 'Canal streets and truck size',
@@ -159,7 +159,7 @@ export const COST_PAGES: CostPageData[] = [
     },
     {
       q: 'How do I get an exact number instead of a range?',
-      a: 'Send us a video walkthrough of the home on WhatsApp at 786-305-1844 or book a short call. Evgenii Romanov, the owner, prices Hollywood jobs personally. You get a written figure with the crew size, hours, and truck day itemized, and no deposit is taken to hold the date.',
+      a: 'Send us a video walkthrough of the home on WhatsApp at 786-305-1844 or book a short call. Evgenii Romanov, the owner, prices Hollywood jobs personally. You get a written figure with the crew size, hours, and truck day itemized, and a $100 deposit, credited to the invoice, holds the date.',
     },
   ],
 },
@@ -167,7 +167,7 @@ export const COST_PAGES: CostPageData[] = [
   slug: 'moving-cost-aventura',
   cityName: 'Aventura',
   citySlug: 'aventura-movers',
-  metaDescription: 'Aventura movers cost $129–$219/hr with a 3-hour minimum. Gate lists, COI, and elevator windows handled for you. No deposit. Call or WhatsApp 786-305-1844.',
+  metaDescription: 'Aventura movers cost $129–$219/hr with a 3-hour minimum. Gate lists, COI, and elevator windows handled for you. $100 deposit holds the date. Call or WhatsApp 786-305-1844.',
   answer: 'Easy Move Florida charges $129/hour for 2 movers or $179/hour for 3 in Aventura, with a 3-hour minimum, plus a truck fee per day that matches the crew rate. Aventura is condo country, and the clock here is governed by gate houses and freight elevators more than by distance. Guard-gated communities of the Williams Island and Porto Vita type will not let a truck through until the visitor list and insurance paperwork are right, so we complete both days ahead. Land a weekday morning elevator window and the hours stay close to the minimum.',
   intro: 'Aventura moves run on the same card as every city we serve, $129, $179, or $219 per hour for two, three, or four movers with a three-hour minimum and a truck day priced at the crew figure, but almost nothing in Aventura is a simple driveway job. The city is towers, gated island communities, and condo associations, each with its own admission ritual: certificate of insurance on file, gate list entry, dock reservation, elevator pads. None of that carries a fee from us. What it carries is schedule risk, and schedule risk becomes billed hours when it is handled late. Our answer is to finish every building requirement before move day, so the paid clock is spent moving furniture.',
   accessFactors: [
@@ -215,7 +215,7 @@ export const COST_PAGES: CostPageData[] = [
     },
     {
       q: 'How do I get an accurate quote for an Aventura condo move?',
-      a: 'A five-minute video walkthrough over WhatsApp at 786-305-1844 shows us the furniture, and the building name tells us the access story, because dock and elevator logistics repeat from tower to tower. With both, the owner sends a written hour estimate with crew size and truck day itemized. No deposit, and cancellation stays free until 48 hours out.',
+      a: 'A five-minute video walkthrough over WhatsApp at 786-305-1844 shows us the furniture, and the building name tells us the access story, because dock and elevator logistics repeat from tower to tower. With both, the owner sends a written hour estimate with crew size and truck day itemized. A $100 deposit holds the date, and cancellation stays free until 48 hours out.',
     },
   ],
 },
@@ -383,7 +383,7 @@ export const COST_PAGES: CostPageData[] = [
     },
     {
       q: 'How should I get a Boca Raton quote that will hold?',
-      a: 'Walk us through the house on video via WhatsApp at 786-305-1844, and name the community along with any destination building. Boca estimates are written by the owner with the gate and the window already inside the hour count. You get crew size, hours, and the truck day in writing, with no deposit to reserve the date.',
+      a: 'Walk us through the house on video via WhatsApp at 786-305-1844, and name the community along with any destination building. Boca estimates are written by the owner with the gate and the window already inside the hour count. You get crew size, hours, and the truck day in writing, with a $100 deposit, credited to the invoice, to reserve the date.',
     },
   ],
 },
@@ -391,7 +391,7 @@ export const COST_PAGES: CostPageData[] = [
   slug: 'moving-cost-pembroke-pines',
   cityName: 'Pembroke Pines',
   citySlug: 'pembroke-pines-movers',
-  metaDescription: 'Pembroke Pines movers cost $129–$219/hr with a 3-hour minimum and no stair or long-carry fees. No deposit required. Call or WhatsApp 786-305-1844 to book.',
+  metaDescription: 'Pembroke Pines movers cost $129–$219/hr with a 3-hour minimum and no stair or long-carry fees. $100 deposit holds the date. Call or WhatsApp 786-305-1844 to book.',
   answer: 'Easy Move Florida charges $129/hour for 2 movers or $179/hour for 3 in Pembroke Pines, with a 3-hour minimum, plus a truck fee per day that matches the crew rate. Pembroke Pines spreads its housing across miles of master-planned communities, so the hidden variable is walking distance: from a townhouse door to visitor parking, from a gate to a cul-de-sac, from a 55+ building elevator to the lot. Short carries keep Pines moves near the bottom of their bands; long ones are billed as honest minutes, never as fees.',
   intro: 'Pricing a Pembroke Pines move starts with the usual arithmetic, $129 per hour for two movers, $179 for three, $219 for four, a three-hour minimum, and a truck day matching the crew rate, and then meets the city layout. Pines is horizontal: gated subdivisions off Pines Boulevard, townhouse rows with assigned parking, and large 55+ sections with their own movement rules. Trucks rarely struggle to reach the neighborhood; the question is how close they park to your actual door. A driveway at the threshold and a guest lot across the green are two different moves. We ask about that distance before quoting, because in this city the carry, not the drive, writes the estimate.',
   accessFactors: [
@@ -439,7 +439,7 @@ export const COST_PAGES: CostPageData[] = [
     },
     {
       q: 'How do I get an exact quote for my Pines address?',
-      a: 'Video-walk the house with us on WhatsApp at 786-305-1844 and include the outside: where a truck can park, the path to the door, the staircase. Exteriors decide Pembroke Pines estimates as much as furniture does. The owner replies with a written plan covering crew size, hours, and the truck day, and holding the date requires no deposit.',
+      a: 'Video-walk the house with us on WhatsApp at 786-305-1844 and include the outside: where a truck can park, the path to the door, the staircase. Exteriors decide Pembroke Pines estimates as much as furniture does. The owner replies with a written plan covering crew size, hours, and the truck day, and a $100 deposit, credited to the invoice, holds the date.',
     },
   ],
 },
@@ -519,7 +519,7 @@ export const COST_PAGES_RU: CostPageData[] = [
   citySlug: 'ru/sunny-isles-movers',
   metaDescription: 'Сколько стоит переезд в Санни-Айлс-Бич: $129/час за двух грузчиков, минимум 3 часа, трак за день, COI бесплатно. Без скрытых сборов. Звоните 786-305-1844.',
   answer: 'Переезд в Санни-Айлс-Бич с Easy Move Florida стоит $129 в час за двух грузчиков или $179 за трёх, минимум 3 часа, плюс трак за день по ставке бригады. Счёт в башнях на Collins Avenue растёт не от ставки, а от часов: в большинстве зданий грузовой лифт один на весь дом, окно на него бронируется заранее, и всё, что не влезло в окно, — это дополнительное время бригады. Квартира с одной спальней здесь обычно укладывается в $516–$774, две спальни — в $645–$1,253. Доплат за выходные, сезон, топливо, лифт и длинный пронос нет.',
-  intro: 'Цена переезда в Санни-Айлс-Бич считается по часам, и арифметика здесь открытая. Двое грузчиков — $129 в час, трое — $179, четверо — $219. Трак идёт отдельной строкой в смете, за день, по той же цифре, что и бригада: $129 при двух грузчиках, $179 при трёх, $219 при четверых. Минимум — три часа, дальше счёт идёт шагами по 15 минут. Депозита нет, отмена более чем за 48 часов бесплатная, страховой сертификат для здания оформляем за 24 часа после бронирования и денег за него не берём. Ставка одинаковая в субботу и во вторник, в январе и в августе. Меняются только часы — а в Санни-Айлс их определяет не квартира, а грузовой лифт и окно, которое вам дал менеджмент.',
+  intro: 'Цена переезда в Санни-Айлс-Бич считается по часам, и арифметика здесь открытая. Двое грузчиков — $129 в час, трое — $179, четверо — $219. Трак идёт отдельной строкой в смете, за день, по той же цифре, что и бригада: $129 при двух грузчиках, $179 при трёх, $219 при четверых. Минимум — три часа, дальше счёт идёт шагами по 15 минут. Дату закрепляет депозит $100 в счёт оплаты, отмена более чем за 48 часов бесплатная, страховой сертификат для здания оформляем за 24 часа после бронирования и денег за него не берём. Ставка одинаковая в субботу и во вторник, в январе и в августе. Меняются только часы — а в Санни-Айлс их определяет не квартира, а грузовой лифт и окно, которое вам дал менеджмент.',
   accessFactors: [
     {
       title: 'Один грузовой лифт на всю башню',
@@ -565,7 +565,7 @@ export const COST_PAGES_RU: CostPageData[] = [
     },
     {
       q: 'Нужен ли депозит и можно ли отменить бронь?',
-      a: 'Депозита нет, вы ничего не платите до дня переезда. Отмена более чем за 48 часов бесплатная и без объяснений. Оплата — по факту отработанного времени: сначала минимум в три часа, дальше шагами по 15 минут. Ставка не растёт из-за субботы, праздника или того, что работа затянулась до вечера, а топливного сбора у нас нет вообще.',
+      a: 'Дату закрепляет депозит $100, остальное оплачивается в день переезда. Отмена более чем за 48 часов бесплатная и без объяснений. Оплата — по факту отработанного времени: сначала минимум в три часа, дальше шагами по 15 минут. Ставка не растёт из-за субботы, праздника или того, что работа затянулась до вечера, а топливного сбора у нас нет вообще.',
     },
   ],
 },
@@ -574,7 +574,7 @@ export const COST_PAGES_RU: CostPageData[] = [
   cityName: 'Aventura',
   cityNameRu: 'Авентура',
   citySlug: 'ru/aventura-movers',
-  metaDescription: 'Цены на переезд в Авентуре: $129/час за двух грузчиков, $179 за трёх, минимум 3 часа, трак за день. Без депозита и скрытых сборов. WhatsApp 786-305-1844.',
+  metaDescription: 'Цены на переезд в Авентуре: $129/час за двух грузчиков, $179 за трёх, минимум 3 часа, трак за день. Без скрытых сборов, депозит $100 в счёт оплаты. WhatsApp 786-305-1844.',
   answer: 'Переезд в Авентуре с Easy Move Florida стоит $129 в час за двух грузчиков или $179 за трёх, минимум 3 часа, плюс трак за день по ставке бригады. Часы здесь съедает не квартира, а доступ: на въезде в закрытые комьюнити бригаду пускают только по списку, поданному заранее, а в башнях у Country Club Drive грузовой лифт работает по забронированным окнам. Двухкомнатная квартира в Авентуре обычно выходит в $645–$1,253, минимальный счёт — $516 за двоих. Доплат за выходные, топливо, лифт и лестницы нет.',
   intro: 'В Авентуре действует тот же прайс, что и по всей Южной Флориде: двое грузчиков $129 в час, трое $179, четверо $219, минимум три часа. Трак стоит отдельной строкой в смете, за день, по ставке бригады — при двух грузчиках это $129, при трёх $179, при четверых $219. После минимума время считается по 15 минут, так что за круглые часы вы не переплачиваете. Депозит мы не берём, отмена более чем за 48 часов бесплатная, COI для здания или ассоциации делаем за 24 часа после бронирования. Разница между $516 и $1,253 в Авентуре почти всегда объясняется одним: сколько времени бригада тратит между траком и вашей дверью — через КПП, паркинг, служебный вход и лифт.',
   accessFactors: [
@@ -633,7 +633,7 @@ export const COST_PAGES_RU: CostPageData[] = [
   citySlug: 'ru/hallandale-beach-movers',
   metaDescription: 'Сколько стоит переезд в Халландейл-Бич: $129/час за двоих, минимум 3 часа, трак за день. Платы за дорогу до вас нет. Звоните 786-305-1844.',
   answer: 'Переезд в Халландейл-Бич с Easy Move Florida стоит $129 в час за двух грузчиков или $179 за трёх, минимум 3 часа, плюс трак за день по ставке бригады. Платы за дорогу до вас нет: часы идут с момента, когда бригада приехала на первый адрес, и включают дорогу между двумя адресами. Океанские башни на A1A и кондо западнее Federal Highway ведут себя по-разному: в первых всё решает окно грузового лифта, во вторых дни и часы, в которые ассоциация разрешает переезд.',
-  intro: 'Прайс в Халландейл-Бич простой: $129 в час за двоих грузчиков, $179 за троих, $219 за четверых, минимум три часа, дальше шагами по 15 минут. Трак идёт в смете отдельной строкой, за день, по ставке бригады: $129 при двух грузчиках, $179 при трёх. Минимальный счёт получается $516 за двоих, $716 за троих. Депозита нет, бесплатная отмена более чем за 48 часов, COI для здания за 24 часа после брони. Дорога от нашей базы до вашего первого адреса не оплачивается: часы идут с приезда бригады. Город компактный, поэтому маленький переезд внутри него может целиком уложиться в минимум.',
+  intro: 'Прайс в Халландейл-Бич простой: $129 в час за двоих грузчиков, $179 за троих, $219 за четверых, минимум три часа, дальше шагами по 15 минут. Трак идёт в смете отдельной строкой, за день, по ставке бригады: $129 при двух грузчиках, $179 при трёх. Минимальный счёт получается $516 за двоих, $716 за троих. Депозит $100 в счёт оплаты, бесплатная отмена более чем за 48 часов, COI для здания за 24 часа после брони. Дорога от нашей базы до вашего первого адреса не оплачивается: часы идут с приезда бригады. Город компактный, поэтому маленький переезд внутри него может целиком уложиться в минимум.',
   accessFactors: [
     {
       title: 'С какого момента идут часы',
@@ -688,7 +688,7 @@ export const COST_PAGES_RU: CostPageData[] = [
   cityName: 'Hollywood',
   cityNameRu: 'Голливуд',
   citySlug: 'ru/hollywood-movers',
-  metaDescription: 'Сколько стоит переезд в Голливуде, Флорида: $129/час за двоих, $179 за троих, минимум 3 часа, трак за день. Без депозита. Звоните 786-305-1844.',
+  metaDescription: 'Сколько стоит переезд в Голливуде, Флорида: $129/час за двоих, $179 за троих, минимум 3 часа, трак за день. Депозит $100 в счёт оплаты. Звоните 786-305-1844.',
   answer: 'Переезд в Голливуде с Easy Move Florida стоит $129 в час за двух грузчиков или $179 за трёх, минимум 3 часа, плюс трак за день по ставке бригады. Наша бригада базируется в районе Голливуд - Форт-Лодердейл; дорога от базы до вашего первого адреса не оплачивается, часы идут с приезда бригады. Дом на материке, в Hollywood Hills или Emerald Hills, грузится прямо от двери и часто заканчивается по минимальному счёту в $516. Квартира в башне у Broadwalk добавляет лифт, служебный вход и пронос через лобби — обычно час-полтора сверху.',
   intro: 'Прайс в Голливуде тот же, что везде: двое грузчиков $129 в час, трое $179, четверо $219, минимум три часа, дальше по 15 минут. Трак — отдельной строкой, за день, по ставке бригады. Ни выходные, ни сезон, ни топливо цену не двигают; нет и сборов за лестницы, лифт или длинный пронос, потому что всё это просто время, уже посчитанное в часах. Пианино, сейф или мраморная вещь идут отдельной строкой в смете, о которой договариваемся до брони. Дорога от нашей базы до вашего первого адреса не оплачивается.',
   accessFactors: [
@@ -802,7 +802,7 @@ export const COST_PAGES_RU: CostPageData[] = [
   citySlug: 'ru/fort-lauderdale-movers',
   metaDescription: 'Цены на переезд в Форт-Лодердейле: $129/час за двоих грузчиков, $179 за троих, минимум 3 часа, трак за день. Без доплат за выходные. Звоните 786-305-1844.',
   answer: 'Переезд в Форт-Лодердейле с Easy Move Florida стоит $129 в час за двух грузчиков или $179 за трёх, минимум 3 часа, плюс трак за день по ставке бригады. Часы здесь диктует вода. На канальных улицах многое зависит от того, какой трак заедет к дому: иногда приходится работать 16-футовой машиной, а значит в две ходки. У башен на Las Olas и в даунтауне переезд идёт через док по забронированному окну. А гружёная машина, попавшая на развод моста, стоит на оплаченном времени.',
-  intro: 'Прайс в Форт-Лодердейле такой же, как по всей Южной Флориде: двое грузчиков — $129 в час, трое — $179, четверо — $219, минимум три часа, дальше по 15 минут. Трак — отдельной строкой в смете, за день, по ставке бригады. Минимальный счёт: $516 вдвоём, $716 втроём, $876 вчетвером. Депозита нет, отмена более чем за 48 часов бесплатная. Доплат за субботу, за высокий сезон и за топливо нет, как нет и сборов за лифт и лестницы: это время, уже заложенное в оценку часов. Пианино, сейф или мраморная вещь идут отдельной строкой в смете, о которой договариваемся до брони. Поэтому смета в Форт-Лодердейле начинается не с прайса, а с двух вопросов: какая машина заедет к вашему подъезду и в какое окно вас пускает здание.',
+  intro: 'Прайс в Форт-Лодердейле такой же, как по всей Южной Флориде: двое грузчиков — $129 в час, трое — $179, четверо — $219, минимум три часа, дальше по 15 минут. Трак — отдельной строкой в смете, за день, по ставке бригады. Минимальный счёт: $516 вдвоём, $716 втроём, $876 вчетвером. Депозит $100 в счёт оплаты, отмена более чем за 48 часов бесплатная. Доплат за субботу, за высокий сезон и за топливо нет, как нет и сборов за лифт и лестницы: это время, уже заложенное в оценку часов. Пианино, сейф или мраморная вещь идут отдельной строкой в смете, о которой договариваемся до брони. Поэтому смета в Форт-Лодердейле начинается не с прайса, а с двух вопросов: какая машина заедет к вашему подъезду и в какое окно вас пускает здание.',
   accessFactors: [
     {
       title: 'Канальные улицы и размер трака',
@@ -906,7 +906,7 @@ export const COST_PAGES_RU: CostPageData[] = [
     },
     {
       q: 'Можно ли оставить вещи на хранение, пока идёт ремонт квартиры?',
-      a: 'Да, хранение — от $200 в месяц, отдельной строкой в смете. На острове это частая история: ремонт в кондо согласуют с ассоциацией, сроки плывут на недели, и вещам нужно где-то переждать. Вывоз и последующий занос считаются по обычным почасовым ставкам, минимум те же три часа. Депозита нет ни за перевозку, ни за бронирование даты доставки, а перенести её можно бесплатно за 48 часов.',
+      a: 'Да, хранение — от $200 в месяц, отдельной строкой в смете. На острове это частая история: ремонт в кондо согласуют с ассоциацией, сроки плывут на недели, и вещам нужно где-то переждать. Вывоз и последующий занос считаются по обычным почасовым ставкам, минимум те же три часа. Дату закрепляет депозит $100 в счёт оплаты, а перенести её можно бесплатно за 48 часов.',
     },
     {
       q: 'Что будет со сметой, если переезд затянется дольше плана?',
@@ -922,9 +922,9 @@ export const COST_PAGES_UA: CostPageData[] = [
   cityName: 'Sunny Isles Beach',
   cityNameUa: 'Санні-Айлс-Біч',
   citySlug: 'ua/sunny-isles-movers',
-  metaDescription: 'Скільки коштує переїзд у Санні-Айлс-Біч: двоє вантажників $129/год, трак окремим рядком, мінімум 3 години, COI безкоштовно, без депозиту. WhatsApp 786-305-1844.',
+  metaDescription: 'Скільки коштує переїзд у Санні-Айлс-Біч: двоє вантажників $129/год, трак окремим рядком, мінімум 3 години, COI безкоштовно, депозит $100 у рахунок оплати. WhatsApp 786-305-1844.',
   answer: 'Переїзд у Санні-Айлс-Біч з Easy Move Florida коштує $129 на годину за двох вантажників або $179 за трьох, мінімум 3 години, плюс трак за день за ставкою бригади. Головна змінна тут не тариф, а вантажний ліфт: у більшості веж на Collins Avenue він один на весь будинок і видається на обмежене вікно. Через це квартира з двома спальнями частіше виходить у верхній частині діапазону $645–$1,253, ніж у нижній. Мінімальний рахунок — $516 із двома вантажниками, $716 із трьома.',
-  intro: 'Ціна переїзду в Санні-Айлс-Біч складається з двох рядків, і дрібного шрифту під ними немає. Перший рядок — бригада: двоє вантажників $129 за годину, троє $179, четверо $219. Другий — трак, який рахується за день за тією самою ставкою, що й бригада. Мінімум становить три години, далі час іде кроками по 15 хвилин, тож ви не платите за годину, яку не відпрацювали. Депозиту немає, скасування безкоштовне за 48 і більше годин, сертифікат страхування для менеджменту готуємо безкоштовно протягом доби після бронювання. Доплат за вихідні, сезон чи паливо не буває, як і зборів за сходи, ліфт або довге перенесення: усе це вимірюється годинами, а не окремими рядками в рахунку. Далі на сторінці — про те, що саме додає ці години у вежах на Collins Avenue.',
+  intro: 'Ціна переїзду в Санні-Айлс-Біч складається з двох рядків, і дрібного шрифту під ними немає. Перший рядок — бригада: двоє вантажників $129 за годину, троє $179, четверо $219. Другий — трак, який рахується за день за тією самою ставкою, що й бригада. Мінімум становить три години, далі час іде кроками по 15 хвилин, тож ви не платите за годину, яку не відпрацювали. Депозит $100 у рахунок оплати, скасування безкоштовне за 48 і більше годин, сертифікат страхування для менеджменту готуємо безкоштовно протягом доби після бронювання. Доплат за вихідні, сезон чи паливо не буває, як і зборів за сходи, ліфт або довге перенесення: усе це вимірюється годинами, а не окремими рядками в рахунку. Далі на сторінці — про те, що саме додає ці години у вежах на Collins Avenue.',
   accessFactors: [
     {
       title: 'Один вантажний ліфт на всю вежу',
@@ -970,7 +970,7 @@ export const COST_PAGES_UA: CostPageData[] = [
     },
     {
       q: 'Скільки коштує трак і чи потрібен депозит?',
-      a: 'Трак іде окремим рядком за день, за тією самою ставкою, що й бригада: $129 при двох вантажниках, $179 при трьох, $219 при чотирьох. Окремої фіксованої ціни за трак у нас немає — вона завжди привʼязана до розміру бригади. Депозит не потрібен: дата бронюється без передоплати, оплата на місці, приблизно за 45-60 хвилин до завершення роботи, скасування безкоштовне за 48 і більше годин.',
+      a: 'Трак іде окремим рядком за день, за тією самою ставкою, що й бригада: $129 при двох вантажниках, $179 при трьох, $219 при чотирьох. Окремої фіксованої ціни за трак у нас немає — вона завжди привʼязана до розміру бригади. Депозит не потрібен: дату закріплює депозит $100, решта оплачується на місці, приблизно за 45-60 хвилин до завершення роботи, скасування безкоштовне за 48 і більше годин.',
     },
   ],
 },
@@ -979,7 +979,7 @@ export const COST_PAGES_UA: CostPageData[] = [
   cityName: 'Hallandale Beach',
   cityNameUa: 'Халландейл-Біч',
   citySlug: 'ua/hallandale-beach-movers',
-  metaDescription: 'Ціни на переїзд у Халландейл-Біч: бригада від $129/год, трак за ставкою бригади, мінімум 3 години, без депозиту й доплат. Телефон і WhatsApp 786-305-1844.',
+  metaDescription: 'Ціни на переїзд у Халландейл-Біч: бригада від $129/год, трак за ставкою бригади, мінімум 3 години, без доплат, депозит $100 у рахунок оплати. Телефон і WhatsApp 786-305-1844.',
   answer: 'Переїзд у Халландейл-Біч з Easy Move Florida коштує $129 на годину за двох вантажників або $179 за трьох, мінімум 3 години, плюс трак за день за ставкою бригади. Дорога від нашої бази до вашої першої адреси не оплачується: години починаються, коли бригада приїхала до вас. Далі підсумок залежить від будинку: океанська вежа забирає більше годин, ніж двоповерхове кондо в західній частині міста.',
   intro: 'У Халландейл-Біч ставки ті самі, що й скрізь: двоє вантажників $129 за годину, троє $179, четверо $219, трак окремим рядком за день за ставкою бригади, мінімум три години. Мінімальний рахунок виходить $516, $716 або $876 залежно від того, скільки людей працює. Дорога від нашої бази до вашої першої адреси не оплачується: години починаються, коли бригада приїхала до вас. Далі все вирішує тип будинку: океанська вежа чи низьке кондо на заході.',
   accessFactors: [
@@ -1036,9 +1036,9 @@ export const COST_PAGES_UA: CostPageData[] = [
   cityName: 'Hollywood',
   cityNameUa: 'Голлівуд',
   citySlug: 'ua/hollywood-movers',
-  metaDescription: 'Скільки коштує переїзд у Голлівуді, Флорида: вантажники від $129/год, трак за ставкою бригади, мінімум 3 години. Без депозиту. WhatsApp 786-305-1844.',
+  metaDescription: 'Скільки коштує переїзд у Голлівуді, Флорида: вантажники від $129/год, трак за ставкою бригади, мінімум 3 години. Депозит $100 у рахунок оплати. WhatsApp 786-305-1844.',
   answer: 'Переїзд у Голлівуді з Easy Move Florida коштує $129 на годину за двох вантажників або $179 за трьох, мінімум 3 години, плюс трак за день за ставкою бригади. Наша бригада базується в районі Голлівуд - Форт-Лодердейл; дорога від бази до вашої першої адреси не оплачується. Найбільша різниця в підсумку буває між пляжною вежею біля Ocean Drive і будинком на материку з власним заїздом: перший варіант забирає години на ліфт і папери, другий вантажиться майже з порога.',
-  intro: 'Наша бригада базується в районі Голлівуд - Форт-Лодердейл. Дорога від бази до вашої першої адреси не оплачується: години починаються, коли бригада приїхала до вас. Ціни ті самі, що й по всій Південній Флориді: двоє вантажників $129 за годину, троє $179, четверо $219; трак рахується за день за ставкою бригади; мінімум три години, потім кроки по 15 хвилин. Мінімальний рахунок — $516, $716 або $876. Депозиту немає, скасування безкоштовне за 48 і більше годин, COI для будинку — безкоштовно протягом доби. Власник компанії Євгеній Романов сам відповідає на дзвінки.',
+  intro: 'Наша бригада базується в районі Голлівуд - Форт-Лодердейл. Дорога від бази до вашої першої адреси не оплачується: години починаються, коли бригада приїхала до вас. Ціни ті самі, що й по всій Південній Флориді: двоє вантажників $129 за годину, троє $179, четверо $219; трак рахується за день за ставкою бригади; мінімум три години, потім кроки по 15 хвилин. Мінімальний рахунок — $516, $716 або $876. Депозит $100 у рахунок оплати, скасування безкоштовне за 48 і більше годин, COI для будинку — безкоштовно протягом доби. Власник компанії Євгеній Романов сам відповідає на дзвінки.',
   accessFactors: [
     {
       title: 'Коли починаються години',
@@ -1093,7 +1093,7 @@ export const COST_PAGES_UA: CostPageData[] = [
   cityName: 'Miami',
   cityNameUa: 'Маямі',
   citySlug: 'ua/miami-movers',
-  metaDescription: 'Ціни на переїзд у Маямі: двоє вантажників $129/год, троє $179/год, трак окремим рядком, мінімум 3 години, без депозиту й доплат. WhatsApp 786-305-1844.',
+  metaDescription: 'Ціни на переїзд у Маямі: двоє вантажників $129/год, троє $179/год, трак окремим рядком, мінімум 3 години, без доплат, депозит $100 у рахунок оплати. WhatsApp 786-305-1844.',
   answer: 'Переїзд у Маямі з Easy Move Florida коштує $129 на годину за двох вантажників або $179 за трьох, мінімум 3 години, плюс трак за день за ставкою бригади. У Маямі підсумок майже завжди вирішує не квартира, а адреса: док у Brickell із бронюванням і сертифікатом страхування, спільний ліфт у лофті Wynwood, вузька вулиця в Коконат-Ґроуві. Додайте до цього дорогу по I-95 чи US-1 у годину пік — і однакові квартири з двома спальнями розходяться від $645 до $1,253.',
   intro: 'У Маямі найважче не перевезти речі, а потрапити до них. Тому ціна тут читається з двох рядків, а планується з третього — годин. Бригада коштує $129 за годину за двох, $179 за трьох, $219 за чотирьох; трак іде окремим рядком за день за тією ж ставкою; мінімум три години, тобто $516, $716 або $876. Далі все залежить від будинку: скільки триває бронь дока, чи один ліфт на весь поверх, чи стане трак ближче, ніж за квартал. Сертифікат страхування для менеджменту ми робимо безкоштовно протягом доби після бронювання, депозит не потрібен, скасування безкоштовне за 48 і більше годин. Доплат за вихідні, свята чи паливо в нас немає.',
   accessFactors: [
@@ -1137,7 +1137,7 @@ export const COST_PAGES_UA: CostPageData[] = [
     },
     {
       q: 'Чи потрібен депозит для бронювання дати в Маямі?',
-      a: 'Ні. Дата закріплюється без передоплати, а оплата відбувається на місці, приблизно за 45-60 хвилин до завершення роботи, коли вже зрозуміла кількість годин. Скасування безкоштовне, якщо попередити щонайменше за 48 годин. Письмовий кошторис ви отримуєте до бронювання й бачите в ньому обидва рядки — бригаду й трак — та очікувану кількість годин. Прихованих зборів за паливо чи вихідний день у підсумку не зʼявиться.',
+      a: 'Ні. Дату закріплює депозит $100, а решта оплачується на місці, приблизно за 45-60 хвилин до завершення роботи, коли вже зрозуміла кількість годин. Скасування безкоштовне, якщо попередити щонайменше за 48 годин. Письмовий кошторис ви отримуєте до бронювання й бачите в ньому обидва рядки — бригаду й трак — та очікувану кількість годин. Прихованих зборів за паливо чи вихідний день у підсумку не зʼявиться.',
     },
     {
       q: 'Скільки коштує пакування, якщо часу збиратися немає?',
@@ -1150,9 +1150,9 @@ export const COST_PAGES_UA: CostPageData[] = [
   cityName: 'Aventura',
   cityNameUa: 'Авентура',
   citySlug: 'ua/aventura-movers',
-  metaDescription: 'Скільки коштує переїзд в Авентурі: бригада від $129/год, трак за ставкою бригади, мінімум 3 години, COI безкоштовно, без депозиту. WhatsApp 786-305-1844.',
+  metaDescription: 'Скільки коштує переїзд в Авентурі: бригада від $129/год, трак за ставкою бригади, мінімум 3 години, COI безкоштовно, депозит $100 у рахунок оплати. WhatsApp 786-305-1844.',
   answer: 'Переїзд в Авентурі з Easy Move Florida коштує $129 на годину за двох вантажників або $179 за трьох, мінімум 3 години, плюс трак за день за ставкою бригади. Авентура додає до звичайного переїзду два свої кроки: список на КПП закритої громади, куди наші імена й номер трака мають потрапити заздалегідь, і вікно на вантажний ліфт у вежі. Обидва питання ми закриваємо до дня переїзду, бо десять хвилин біля шлагбаума — це теж оплачений час.',
-  intro: 'В Авентурі більшість адрес — це або вежа з вантажним ліфтом, або закрита громада з охороною на вʼїзді, а часто і те, і те одразу. На ціні це не позначається ніяк: година двох вантажників — $129, трьох — $179, чотирьох — $219, трак додається за день за тією ж ставкою, мінімум оплачується три години. Найменший можливий рахунок — відповідно $516, $716 чи $876. Змінюється підготовка: список на КПП, бронь ліфта, сертифікат страхування для менеджменту. Усе це ми беремо на себе й робимо до дати, а COI видаємо безкоштовно протягом доби після бронювання. Депозиту немає, скасування безкоштовне за 48 і більше годин, доплат за вихідні чи сезон не буває взагалі.',
+  intro: 'В Авентурі більшість адрес — це або вежа з вантажним ліфтом, або закрита громада з охороною на вʼїзді, а часто і те, і те одразу. На ціні це не позначається ніяк: година двох вантажників — $129, трьох — $179, чотирьох — $219, трак додається за день за тією ж ставкою, мінімум оплачується три години. Найменший можливий рахунок — відповідно $516, $716 чи $876. Змінюється підготовка: список на КПП, бронь ліфта, сертифікат страхування для менеджменту. Усе це ми беремо на себе й робимо до дати, а COI видаємо безкоштовно протягом доби після бронювання. Депозит $100 у рахунок оплати, скасування безкоштовне за 48 і більше годин, доплат за вихідні чи сезон не буває взагалі.',
   accessFactors: [
     {
       title: 'Списки на КПП закритих громад',

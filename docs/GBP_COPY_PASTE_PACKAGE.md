@@ -78,7 +78,7 @@ reachable on WhatsApp. Crews work in English and Russian.
 Local moves are hourly and published: $129/hr for 2 movers, $179/hr for 3,
 $219/hr for 4, with a 3-hour minimum and the truck as its own line at the crew
 rate. No weekend, fuel, stairs or elevator fees - access costs time, not
-surcharges. Written estimate before booking, no deposit.
+surcharges. Written estimate before booking, $100 deposit to hold the date.
 
 High-rise and condo specialists: Certificate of Insurance issued to building
 management within 24 hours of booking at no charge, freight elevator
@@ -143,7 +143,7 @@ website is published in both. Мы говорим по-русски.
 
 **Q: Do you do long-distance or out-of-state moves?**
 A: Inside Florida, yes — Orlando, Tampa, Naples, Jacksonville are quoted
-individually in writing, with no deposit. Out of state, no: moving household
+individually in writing, with a $100 deposit to hold the date. Out of state, no: moving household
 goods across a state line needs federal operating authority we do not hold, so
 we neither quote nor take those jobs. Call anyway and we will point you to a
 licensed carrier — packing and the Florida-side leg are still ours.
@@ -154,7 +154,7 @@ all-in. Towers take longer than houses because of the elevator and the walk
 from the unit to the truck, not because the rate changes.
 
 **Q: Do you take a deposit?**
-A: No deposit on any move. Cancel or reschedule free of charge more than 48
+A: A $100 deposit holds the date on every move and comes off the final invoice. Cancel or reschedule free of charge more than 48
 hours out.
 
 **Q: When do I pay?**

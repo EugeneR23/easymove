@@ -29,7 +29,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
   'residential-moving': {
     longIntro: [
       "Residential and high-rise moving in South Florida is its own discipline. A move from a Brickell tower has nothing in common with a move from a Coral Gables single-family home — different access, different paperwork, different timing rules. Easy Move Florida handles both with the same standard: the building's rules are checked before move day, the floor protection goes down before any furniture moves, and the owner stays reachable by phone from the moment you book until the last item is placed.",
-      "We move clients into and out of every type of South Florida residence: 50-story oceanfront condos, gated estate communities, historic Coral Gables and Coconut Grove homes, and standard single-family neighborhoods across Miami-Dade, Broward, and Palm Beach counties. Every move is hourly-billed at $129/hour for two movers or $179/hour for three, with a transparent written estimate before booking. No deposit. No surprise fees on move day.",
+      "We move clients into and out of every type of South Florida residence: 50-story oceanfront condos, gated estate communities, historic Coral Gables and Coconut Grove homes, and standard single-family neighborhoods across Miami-Dade, Broward, and Palm Beach counties. Every move is hourly-billed at $129/hour for two movers or $179/hour for three, with a transparent written estimate before booking. $100 deposit holds the date. No surprise fees on move day.",
     ],
     whyUs: [
       {
@@ -50,7 +50,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
     ],
     process: [
-      { step: 1, title: 'Free written estimate', body: 'Tell us your origin, destination, building details, and inventory. We send a written estimate within 24 hours with the hourly rate, expected duration, and the truck fee — charged per day at the crew rate — as its own line. COI goes to your building management within 24 hours of booking, free. No deposit required.' },
+      { step: 1, title: 'Free written estimate', body: 'Tell us your origin, destination, building details, and inventory. We send a written estimate within 24 hours with the hourly rate, expected duration, and the truck fee — charged per day at the crew rate — as its own line. COI goes to your building management within 24 hours of booking, free. A $100 deposit holds the date.' },
       { step: 2, title: 'Building coordination', body: 'After booking, we contact your building management directly to reserve the freight elevator, schedule the loading dock window, and submit the COI. You confirm the move date — we handle the rest.' },
       { step: 3, title: 'Pre-move call', body: '24-48 hours before move day, your coordinator confirms timing, walks through any last-minute changes, and confirms crew size. Crew receives building briefing before departure.' },
       { step: 4, title: 'Move day', body: 'Crew arrives within a one-hour window and calls 30 to 40 minutes before arriving. Floor protection laid first. Inventory walk-through with you. Loading begins. Transport. Unloading with placement guidance from you.' },
@@ -80,7 +80,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
 
   'long-distance-moving': {
     longIntro: [
-      "Easy Move Florida moves anywhere inside Florida. Orlando, Tampa, Naples, Jacksonville, the Panhandle - those are quoted individually on distance, volume and access at both ends rather than from the hourly card we use locally. You get the figure in writing before anything is booked, and there is no deposit.",
+      "Easy Move Florida moves anywhere inside Florida. Orlando, Tampa, Naples, Jacksonville, the Panhandle - those are quoted individually on distance, volume and access at both ends rather than from the hourly card we use locally. You get the figure in writing before anything is booked, and a $100 deposit holds the date.",
       "What we do not do is cross a state line. Moving household goods between states requires federal operating authority we do not hold, so we neither quote nor take interstate jobs. If you are leaving Florida, call 786-305-1844 anyway - we will point you toward a licensed carrier we would use ourselves, and we can still do the parts that are ours: packing your home before the long-haul truck arrives, or the local leg on the Florida side.",
     ],
     whyUs: [
@@ -99,18 +99,18 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
     ],
     process: [
       { step: 1, title: 'Tell us where you are going', body: 'Call or WhatsApp 786-305-1844. If the destination is outside Florida, we will say so on that first call rather than after you have booked.' },
-      { step: 2, title: 'Inside Florida: a written figure', body: 'Send photos or walk us through on a video call. We quote the job - loading, drive and unloading - in writing, with no deposit to hold the date.' },
+      { step: 2, title: 'Inside Florida: a written figure', body: 'Send photos or walk us through on a video call. We quote the job - loading, drive and unloading - in writing, with a $100 deposit to hold the date.' },
       { step: 3, title: 'Out of state: we point you somewhere real', body: 'We will name a licensed carrier rather than hand you a list. You can also check any mover yourself against the federal register before you pay anyone a deposit.' },
     ],
     pricingBreakdown: [
-      'Long-distance inside Florida: quoted individually, in writing, no deposit',
+      'Long-distance inside Florida: quoted individually, in writing, $100 deposit',
       'Interstate and out-of-state moves: not offered, not quoted',
       'Packing before a long-haul carrier arrives: from $99/hour for two packers',
       'Local move into storage on the Florida side: standard hourly rates, from $129/hour for two movers',
       'Storage coordination: from $200/month in a public self-storage unit',
     ],
     faqs: [
-      { q: 'Do you move within Florida but outside South Florida - say Miami to Orlando?', a: 'Yes. That is a long-distance move for us and it is quoted individually rather than by the hour: we look at the volume, the distance and the access at both ends, and send one written figure. No deposit to book.' },
+      { q: 'Do you move within Florida but outside South Florida - say Miami to Orlando?', a: 'Yes. That is a long-distance move for us and it is quoted individually rather than by the hour: we look at the volume, the distance and the access at both ends, and send one written figure. A $100 deposit books the date.' },
       { q: 'Can you move me from Miami to New York?', a: 'No. We do not hold the federal operating authority that interstate household moves require, so we do not quote or take them. Call us and we will point you toward a licensed carrier - that costs you nothing and saves you the round of calls.' },
       { q: 'Can you pack for me even if another company drives?', a: 'Yes, and it is common. Packing runs from $99 per hour for two packers, with a studio package from $297. We box, wrap and label so the long-haul crew loads a home that is ready, which usually saves you money on their end too.' },
       { q: 'How do I check that a long-distance mover is legitimate?', a: 'Ask for their USDOT number and look it up in the federal register before you pay a deposit. A carrier that will not give you the number over the phone has told you something useful.' },

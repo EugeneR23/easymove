@@ -99,7 +99,7 @@ const FAQS = [
   { ...SERVICE_SCOPE.en.faq },
   {
     q: `Do I need a deposit, and what if my plans change?`,
-    a: `No deposit is required to book, and cancellation is free with more than 48 hours' notice, which matters when a closing date shifts or a condo approval takes longer than promised. The written estimate you receive is what the crew works from on move day, with no weekend or fuel surcharges added later. Call 786-305-1844 and we will hold your date.`,
+    a: `A $100 deposit holds the date and comes off your final invoice, and cancellation is free, deposit refunded, with more than 48 hours' notice, which matters when a closing date shifts or a condo approval takes longer than promised. The written estimate you receive is what the crew works from on move day, with no weekend or fuel surcharges added later. Call 786-305-1844 and we will hold your date.`,
   },
 ];
 
