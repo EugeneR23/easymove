@@ -28,7 +28,7 @@ export const CITIES: CityData[] = [
     heroImage: '/images/Real/Miami.jpg',
     metaTitle: "Movers in Miami, FL from $129/hr | Easy Move Florida",
     metaDescription:
-      "Local movers in Miami for condos and houses. $129/hr for 2 movers, 3-hour minimum, truck as its own line. No deposit. Free COI. Call 786-305-1844.",
+      "Local movers in Miami for condos and houses. $129/hr for 2 movers, 3-hour minimum, truck as its own line. $100 deposit holds the date. Free COI. Call 786-305-1844.",
     intro:
       "Moving in Miami means navigating some of the most demanding logistics in the country — Brickell's loading dock windows, Coral Gables HOA requirements, South Beach elevator reservations, and I-95 at the wrong hour. Every crew we send is briefed on your building before they arrive.",
     neighborhoods: [
@@ -105,7 +105,7 @@ export const CITIES: CityData[] = [
     heroImage: '/images/Real/Fort-Lauderdale.jpg',
     metaTitle: "Movers in Fort Lauderdale from $129/hr | Easy Move Florida",
     metaDescription:
-      "Local movers in Fort Lauderdale and Broward. $129/hr for 2 movers, 3-hour minimum, truck as its own line. No deposit. Free COI. Call 786-305-1844.",
+      "Local movers in Fort Lauderdale and Broward. $129/hr for 2 movers, 3-hour minimum, truck as its own line. $100 deposit holds the date. Free COI. Call 786-305-1844.",
     intro:
       "Fort Lauderdale's mix of waterfront estates, mid-rise condos, and historic bungalows each require different expertise. Easy Move Florida serves all of Broward County, from Las Olas Boulevard high-rises to Plantation family homes, with the same crew, the same standards, and direct access to the founder.",
     neighborhoods: [
@@ -177,7 +177,7 @@ export const CITIES: CityData[] = [
     heroImage: '/images/Real/Boca-Raton.jpg',
     metaTitle: 'Boca Raton Movers, FL | Easy Move Florida',
     metaDescription:
-      'Boca Raton movers for Boca West, Mizner Park and gated communities. 2 movers $129/hr, no deposit, free COI in 24h, gate registration handled. Call 786-305-1844.',
+      'Boca Raton movers for Boca West, Mizner Park and gated communities. 2 movers $129/hr, $100 deposit holds the date, free COI in 24h, gate registration handled. Call 786-305-1844.',
     intro:
       "Boca Raton runs on gated communities, estate homes and condo associations, and each one has a gate procedure, a COI requirement and often a window when a truck is allowed in. We collect those from the association or management office when you book, rather than arriving and negotiating at the gate. Crates and padding for art and mirrors, floor protection from the entry to the room, and a photo inventory before anything moves.",
     neighborhoods: [
@@ -245,7 +245,7 @@ export const CITIES: CityData[] = [
     heroImage: '/images/Real/4.png',
     metaTitle: "Movers in Aventura, FL from $129/hr | Easy Move Florida",
     metaDescription:
-      "Local movers in Aventura, FL for condos and towers. $129/hr for 2 movers, 3-hour minimum, truck as its own line. No deposit. Free COI. Call 786-305-1844.",
+      "Local movers in Aventura, FL for condos and towers. $129/hr for 2 movers, 3-hour minimum, truck as its own line. $100 deposit holds the date. Free COI. Call 786-305-1844.",
     intro:
       "Aventura is a high-rise city. Almost every move here happens between the 15th and 50th floor of a building with strict COI rules, fixed elevator windows, and management offices that won't let a crew step on the loading dock without paperwork in hand. Williams Island, Porto Vita, Turnberry Isle and Hidden Bay each run their own version of that: a registered arrival, a reserved dock window, and a certificate of insurance naming the association. We collect those requirements from the management office at booking and issue the COI within 24 hours, in the format the building asks for. We also speak Russian, which matters in Aventura.",
     neighborhoods: [
@@ -327,7 +327,7 @@ export const CITIES: CityData[] = [
     heroImage: '/images/Real/5.png',
     metaTitle: 'Coral Gables Movers, FL | Easy Move Florida',
     metaDescription:
-      'Coral Gables movers for historic homes and gated estates: Gables Estates, Cocoplum, Old Cutler. 2 movers $129/hr, no deposit, free COI in 24h. Call 786-305-1844.',
+      'Coral Gables movers for historic homes and gated estates: Gables Estates, Cocoplum, Old Cutler. 2 movers $129/hr, $100 deposit holds the date, free COI in 24h. Call 786-305-1844.',
     intro:
       "Moving in Coral Gables is not the same as moving in Brickell. The streets are narrow, the trees are protected, the historic-preservation rules are real, and the HOAs in Cocoplum, Gables Estates, and Old Cutler are some of the strictest in South Florida. Easy Move Florida handles Coral Gables estates, historic single-family homes, and Miracle Mile condos with the patience and protocol they require.",
     neighborhoods: [
@@ -382,7 +382,7 @@ export const CITIES: CityData[] = [
     heroImage: '/images/Real/6.png',
     metaTitle: "Movers in Sunny Isles Beach from $129/hr | Easy Move Florida",
     metaDescription:
-      "Movers in Sunny Isles Beach for condos and towers. $129/hr for 2 movers, 3-hour minimum, truck as its own line. No deposit. Free COI. Call 786-305-1844.",
+      "Movers in Sunny Isles Beach for condos and towers. $129/hr for 2 movers, 3-hour minimum, truck as its own line. $100 deposit holds the date. Free COI. Call 786-305-1844.",
     intro:
       "Sunny Isles Beach is Miami's vertical city — a strip of oceanfront luxury towers where every move happens through a freight elevator on a fixed time window with a dock manager watching the clock. Trump Tower I, II, and III, Acqualina, Mansions at Acqualina, Jade Beach, Jade Ocean, Porsche Design Tower and Chateau Beach are all inside our service area. Each tower sets its own rules on weekend moves, COI limits (many here require $1M–$2M coverage — we confirm your building's exact requirements before move day), and crew presentation. We also speak Russian, which matters in this neighborhood.",
     neighborhoods: [
@@ -464,7 +464,7 @@ export const CITIES: CityData[] = [
     heroImage: '/images/Real/9.jpg',
     metaTitle: "Movers in Hollywood, FL from $129/hr | Easy Move Florida",
     metaDescription:
-      "Local movers in Hollywood, FL. $129/hr for 2 movers, 3-hour minimum, truck as its own line. No deposit. Free COI. Call 786-305-1844.",
+      "Local movers in Hollywood, FL. $129/hr for 2 movers, 3-hour minimum, truck as its own line. $100 deposit holds the date. Free COI. Call 786-305-1844.",
     intro:
       "Hollywood, Florida sits between Fort Lauderdale and Miami — close enough to both that most moves here are short hops, but with its own neighborhoods, building rules, and traffic quirks. Whether you're moving to Hollywood Beach, Emerald Hills, the Lakes, or one of the historic single-family neighborhoods west of US-1, Easy Move Florida handles your move with the same standards we apply in Brickell and Aventura. We're based in Hollywood — this is our home.",
     neighborhoods: [
@@ -540,7 +540,7 @@ export const CITIES: CityData[] = [
     heroImage: '/images/Real/10.png',
     metaTitle: 'Coconut Grove Movers, FL | Easy Move Florida',
     metaDescription:
-      'Coconut Grove movers for historic Grove homes and towers like Park Grove and Grove at Grand Bay. 2 movers $129/hr, no deposit, free COI in 24h. Call 786-305-1844.',
+      'Coconut Grove movers for historic Grove homes and towers like Park Grove and Grove at Grand Bay. 2 movers $129/hr, $100 deposit holds the date, free COI in 24h. Call 786-305-1844.',
     intro:
       "Coconut Grove is Miami's oldest neighborhood — banyan-lined streets, historic single-family homes from the 1920s, and a recent wave of luxury high-rises like Park Grove, One Park Grove, and Grove at Grand Bay. Moving here means planning for both worlds: the narrow residential streets of Center Grove, and the loading dock protocols of the new towers along South Bayshore Drive. Easy Move Florida handles both with the same standard.",
     neighborhoods: [
@@ -626,7 +626,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'Rates Are the Same Card as Everywhere Else',
-        body: "$129 an hour for two movers, $179 for three, $219 for four, three-hour minimum, with the truck as its own line at the crew's rate — fuel, tolls and mileage sit inside it. No weekend surcharge, no gate-community surcharge. A written estimate comes before anything is booked and there is no deposit.",
+        body: "$129 an hour for two movers, $179 for three, $219 for four, three-hour minimum, with the truck as its own line at the crew's rate — fuel, tolls and mileage sit inside it. No weekend surcharge, no gate-community surcharge. A written estimate comes before anything is booked, and a $100 deposit holds the date.",
       },
     ],
     faqs: [
@@ -670,7 +670,7 @@ export const CITIES: CityData[] = [
     heroImage: '/images/Real/6.png',
     metaTitle: "Movers in Hallandale Beach from $129/hr | Easy Move Florida",
     metaDescription:
-      "Movers in Hallandale Beach for condos and towers. $129/hr for 2 movers, 3-hour minimum, truck as its own line. No deposit. Free COI. Call 786-305-1844.",
+      "Movers in Hallandale Beach for condos and towers. $129/hr for 2 movers, 3-hour minimum, truck as its own line. $100 deposit holds the date. Free COI. Call 786-305-1844.",
     intro:
       "Hallandale Beach is a half-mile-wide strip of oceanfront towers, casino-adjacent condo complexes, and the dense snowbird buildings on the west side of the Intracoastal. Every move here is a high-rise move, whether it is Beach Club Towers, Hemispheres, Olympus or Three Islands, and every one of these buildings has its own COI requirements and freight elevator reservation system. We're based in Hollywood, ten minutes north. There is no travel fee: billable hours start when the crew arrives at your first address, and a same-day move is possible if a crew is free, at the same hourly rate. Russian-speaking residents from Sunny Isles and Aventura have been spilling north into Hallandale's oceanfront towers for years, и мы говорим по-русски.",
     neighborhoods: [
@@ -770,7 +770,7 @@ export const CITIES: CityData[] = [
     heroSub: 'South Beach · Mid-Beach · North Beach · Collins Avenue · West Avenue · Sunset Harbour',
     heroImage: '/images/Real/Miami.jpg',
     metaTitle: 'Miami Beach Movers | Easy Move Florida',
-    metaDescription: 'Movers in Miami Beach from $129/hour for 2 movers. Free COI, no weekend or fuel surcharge, no deposit. Call or WhatsApp 786-305-1844 for a written estimate.',
+    metaDescription: 'Movers in Miami Beach from $129/hour for 2 movers. Free COI, no weekend or fuel surcharge, $100 deposit holds the date. Call or WhatsApp 786-305-1844 for a written estimate.',
     // Street parking for moves: https://www.miamibeachfl.gov/city-hall/parking/permit-programs/space-rentals/ (checked 2026-11-09)
     intro: "Miami Beach is two moving jobs in one city. On the ocean side you have towers along Collins Avenue with freight elevators, loading docks and a building office that wants a certificate of insurance before anyone touches a hand truck. A few blocks west you have older walk-up buildings with no elevator at all, a narrow stair and a street where the parking space for the truck is rented from the City of Miami Beach in advance. We plan for both. Before your date we look at your street, your building rules and your elevator situation, then we quote hours that reflect what the job actually takes. Two movers are $129 per hour for the crew, with a three-hour minimum and the truck on its own line, and there is no weekend or seasonal surcharge on that rate. Our crew works in English and Russian. Owner Evgenii Romanov answers the phone at 786-305-1844.",
     neighborhoods: ['South Beach', 'Mid-Beach', 'North Beach', 'South of Fifth', 'Sunset Harbour', 'Flamingo Park', 'West Avenue', 'Belle Isle', 'Venetian Islands', 'La Gorce', 'Normandy Isle', 'Collins Park'],
@@ -795,7 +795,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'What a Miami Beach move actually costs',
-        body: 'Two movers are $129 per hour, three movers $179, four movers $219, with a three-hour minimum. The truck is a separate line at the same daily figure as your crew rate. A studio on the beach usually lands between $516 and $645 all in; a one-bedroom $516 to $774; a two-bedroom $645 to $1,253. After the minimum we bill in 15-minute increments. No deposit, and free cancellation more than 48 hours out.',
+        body: 'Two movers are $129 per hour, three movers $179, four movers $219, with a three-hour minimum. The truck is a separate line at the same daily figure as your crew rate. A studio on the beach usually lands between $516 and $645 all in; a one-bedroom $516 to $774; a two-bedroom $645 to $1,253. After the minimum we bill in 15-minute increments. A $100 deposit holds the date and comes off the final invoice, and cancellation is free more than 48 hours out.',
       },
       {
         title: 'Hurricane season and the summer calendar',
@@ -844,7 +844,7 @@ export const CITIES: CityData[] = [
     heroSub: 'Bal Harbour · Surfside · Bay Harbor Islands · Harbour Way · Kane Concourse',
     heroImage: '/images/Real/Miami.jpg',
     metaTitle: 'Bal Harbour Movers | Easy Move Florida',
-    metaDescription: 'Bal Harbour, Surfside and Bay Harbor Islands movers. From $129/hour, free COI for your building, no deposit. Call or WhatsApp 786-305-1844 for a written estimate.',
+    metaDescription: 'Bal Harbour, Surfside and Bay Harbor Islands movers. From $129/hour, free COI for your building, $100 deposit holds the date. Call or WhatsApp 786-305-1844 for a written estimate.',
     intro: "Bal Harbour runs on presentation. The towers along Collins have service entrances that residents never see, and management expects a moving crew to use them without being asked twice: shoe covers, floor protection, no cardboard in the lobby, no raised voices at the valet stand. Surfside sits a few blocks south with lower buildings and a mix of oceanfront condos and single-family homes. Bay Harbor Islands is different again - two small islands connected by the Broad Causeway, streets barely wide enough for a full-size truck, and low-rise buildings where the parking is under the structure. One quote covers all three, but the plan behind it is not the same. We survey the property, confirm what your association requires in writing, and give you a written number before your date. Our crew works in English and Russian. Reach Evgenii Romanov at 786-305-1844.",
     neighborhoods: ['Bal Harbour Village', 'Bal Harbour Shops district', 'Surfside', 'Bay Harbor Islands', 'East Island', 'West Island', 'Kane Concourse', 'Harbour Way', 'Harding Avenue', 'Collins Avenue oceanfront', 'Indian Creek Drive', 'Bal Bay Drive'],
     localFacts: [
@@ -870,7 +870,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'A transparent invoice, no surcharges',
-        body: 'Three movers are $179 per hour for the crew, four movers $219, with a three-hour minimum and 15-minute billing after that. The truck appears as its own line at the same daily figure as the crew rate. Nothing is added for weekends, high season, fuel, elevators or long carries from a service entrance to a unit at the far end of a corridor. No deposit is taken, and cancelling more than 48 hours out costs nothing.',
+        body: 'Three movers are $179 per hour for the crew, four movers $219, with a three-hour minimum and 15-minute billing after that. The truck appears as its own line at the same daily figure as the crew rate. Nothing is added for weekends, high season, fuel, elevators or long carries from a service entrance to a unit at the far end of a corridor. A $100 deposit holds the date, and cancelling more than 48 hours out costs nothing: it comes back in full.',
       },
     ],
     faqs: [
@@ -896,7 +896,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'Can you store our things between closings?',
-        a: 'Yes. Storage starts at $200 per month. Closing dates in this market slip often enough that we plan for it - furniture is inventoried, wrapped and held, then delivered when your new place is ready. You are quoted the outbound move, the storage period and the delivery separately so you can see what each stage costs. No deposit is required to reserve the space.',
+        a: 'Yes. Storage starts at $200 per month. Closing dates in this market slip often enough that we plan for it - furniture is inventoried, wrapped and held, then delivered when your new place is ready. You are quoted the outbound move, the storage period and the delivery separately so you can see what each stage costs. A $100 deposit reserves it and comes off your invoice.',
       },
       { ...SERVICE_SCOPE.en.faq },
       {
@@ -914,8 +914,8 @@ export const CITIES: CityData[] = [
     heroSub: 'Eastern Shores · Highland Village · Sunkist Grove · Fulford-by-the-Sea · Uleta',
     heroImage: '/images/Real/Miami.jpg',
     metaTitle: 'North Miami Beach Movers | Easy Move Florida',
-    metaDescription: 'North Miami Beach movers from $129/hour for two movers, truck on its own line. Free COI, no deposit, no hidden fees. Call or text 786-305-1844 for a written estimate.',
-    intro: "North Miami Beach has more housing stock built before 1975 than almost anywhere else in the county, and that shapes every move here. Eastern Shores is canal-front single-family homes on cul-de-sacs, where the question is whether a truck can turn around at the end of your street. West of Biscayne you have Highland Village and Sunkist Grove, older single-story houses with carports and mature trees over the driveway. In between sit the mid-century condo buildings along 163rd Street and Biscayne Boulevard - solid buildings with small elevators, tight lobbies and associations that still want paperwork on file before you move a stick of furniture. We look at yours before quoting. Two movers start at $129 per hour for the crew with a three-hour minimum, the truck on its own line, no deposit, and nothing added for weekends. The crew works in English and Russian. Call Evgenii Romanov on 786-305-1844.",
+    metaDescription: 'North Miami Beach movers from $129/hour for two movers, truck on its own line. Free COI, $100 deposit credited to your invoice, no hidden fees. Call or text 786-305-1844 for a written estimate.',
+    intro: "North Miami Beach has more housing stock built before 1975 than almost anywhere else in the county, and that shapes every move here. Eastern Shores is canal-front single-family homes on cul-de-sacs, where the question is whether a truck can turn around at the end of your street. West of Biscayne you have Highland Village and Sunkist Grove, older single-story houses with carports and mature trees over the driveway. In between sit the mid-century condo buildings along 163rd Street and Biscayne Boulevard - solid buildings with small elevators, tight lobbies and associations that still want paperwork on file before you move a stick of furniture. We look at yours before quoting. Two movers start at $129 per hour for the crew with a three-hour minimum, the truck on its own line, a $100 deposit credited to the invoice, and nothing added for weekends. The crew works in English and Russian. Call Evgenii Romanov on 786-305-1844.",
     neighborhoods: ['Eastern Shores', 'Highland Village', 'Sunkist Grove', 'Fulford-by-the-Sea', 'Uleta', 'Skylake', 'Greynolds Park area', 'Oak Grove', 'Biscayne Boulevard corridor', 'NE 163rd Street corridor', 'Maule Lake', 'Sans Souci Estates'],
     localFacts: [
       {
@@ -936,7 +936,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'What the hours actually cost',
-        body: 'Two movers are $129 per hour for the crew; three movers $179; four movers $219. Three-hour minimum, then 15-minute increments. The smallest invoice possible is $516 with a two-man crew. A typical NMB one-bedroom finishes between $516 and $774, a two-bedroom between $645 and $1,253, a three-bedroom house between $1,253 and $1,611. Nothing extra for stairs, weekends or fuel, and no deposit to book the date. A piano, safe or marble piece is a separate line on the estimate, agreed before you book.',
+        body: 'Two movers are $129 per hour for the crew; three movers $179; four movers $219. Three-hour minimum, then 15-minute increments. The smallest invoice possible is $516 with a two-man crew. A typical NMB one-bedroom finishes between $516 and $774, a two-bedroom between $645 and $1,253, a three-bedroom house between $1,253 and $1,611. Nothing extra for stairs, weekends or fuel, and a $100 deposit, credited to the invoice, books the date. A piano, safe or marble piece is a separate line on the estimate, agreed before you book.',
       },
       {
         title: 'Traffic on 163rd Street and Biscayne',
@@ -962,7 +962,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'How far in advance should I book?',
-        a: 'A week is comfortable, and end-of-month dates fill first because most leases here turn over on the first. If your building requires a reserved elevator window, book earlier - associations typically want the certificate of insurance and the elevator request days ahead. There is no deposit, so booking early costs you nothing, and cancelling more than 48 hours out is free. We do take same-week jobs when the calendar allows.',
+        a: 'A week is comfortable, and end-of-month dates fill first because most leases here turn over on the first. If your building requires a reserved elevator window, book earlier - associations typically want the certificate of insurance and the elevator request days ahead. A $100 deposit holds the date and comes off the final invoice, and cancelling more than 48 hours out is free, so booking early carries no risk. We do take same-week jobs when the calendar allows.',
       },
       { ...SERVICE_SCOPE.en.faq },
       {
@@ -984,8 +984,8 @@ export const CITIES: CityData[] = [
     heroSub: 'Chapel Trail · Silver Lakes · Pembroke Falls · Grand Palms · Towngate · Century Village',
     heroImage: '/images/Real/Fort-Lauderdale.jpg',
     // GSC 2026-10-01: position 1, zero clicks. The snippet now leads with the price.
-    metaTitle: 'Pembroke Pines Movers — $129/hr, No Deposit | Easy Move Florida',
-    metaDescription: 'Pembroke Pines movers for houses, townhouses and 55+ communities. 2 movers $129/hr, 3-hour minimum, no deposit, free COI, same-day if a crew is free. Call 786-305-1844.',
+    metaTitle: 'Pembroke Pines Movers — $129/hr, Free COI | Easy Move Florida',
+    metaDescription: 'Pembroke Pines movers for houses, townhouses and 55+ communities. 2 movers $129/hr, 3-hour minimum, $100 deposit holds the date, free COI, same-day if a crew is free. Call 786-305-1844.',
     intro: "Pembroke Pines is a city of master-planned communities, and a move here is usually a house move: a three or four bedroom single-family home or a two-storey townhouse inside a gated section with its own management office. That changes the job. There is more furniture than a condo carries, the garage is full, and the walk from the front door to where a 26-foot truck can legally park is often longer than the drive between the two addresses. We plan for that distance before quoting hours instead of discovering it on the day. Easy Move Florida is owned and run by Evgenii Romanov out of Hollywood, twenty minutes east. Two movers are $129 per hour, three are $179, four are $219, with a three-hour minimum and the truck billed per day at the same figure as the crew. A typical three-bedroom house runs six to eight hours with three movers, $1,253 to $1,611 all in. Call or WhatsApp 786-305-1844.",
     neighborhoods: [
       'Chapel Trail',
@@ -1024,7 +1024,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'Between closings, and during the school year',
-        body: 'Plenty of Pembroke Pines moves fall in a gap: the new house closes a week after the old one, or the family wants the move inside a school break. Storage starts at $200 per month, so we can load, hold and deliver without you renting a unit or hiring twice. Packing is from $99 per hour for two packers. Booking needs no deposit, and cancelling more than 48 hours out is free.',
+        body: 'Plenty of Pembroke Pines moves fall in a gap: the new house closes a week after the old one, or the family wants the move inside a school break. Storage starts at $200 per month, so we can load, hold and deliver without you renting a unit or hiring twice. Packing is from $99 per hour for two packers. Booking takes a $100 deposit that comes off the final invoice, and cancelling more than 48 hours out is free.',
       },
     ],
     faqs: [
@@ -1054,7 +1054,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'How much notice do you need, and do I pay a deposit?',
-        a: 'No deposit at any point, and cancelling more than 48 hours before the move is free. A week of notice is comfortable for a house move in Pembroke Pines because it gives the association time to process the certificate of insurance and put the crew on the gate list. We do take shorter notice when the calendar allows. The estimate is written and sent before you commit, so you know the crew size, the hours and the truck line in advance.',
+        a: 'A $100 deposit holds the date and comes off the final invoice, and cancelling more than 48 hours before the move is free, with the deposit returned. A week of notice is comfortable for a house move in Pembroke Pines because it gives the association time to process the certificate of insurance and put the crew on the gate list. We do take shorter notice when the calendar allows. The estimate is written and sent before you commit, so you know the crew size, the hours and the truck line in advance.',
       },
       {
         q: 'Does your crew speak Russian?',
@@ -1071,7 +1071,7 @@ export const CITIES: CityData[] = [
     heroSub: 'Weston Hills · Windmill Ranch Estates · Savanna · The Ridges · Bonaventure · Weston Isles',
     heroImage: '/images/Real/Fort-Lauderdale.jpg',
     metaTitle: 'Weston Movers | Easy Move Florida',
-    metaDescription: 'Weston movers for large gated single-family homes. Free COI for your HOA, 3 movers $179/hr, no deposit, no surcharges. Written estimate. Call 786-305-1844.',
+    metaDescription: 'Weston movers for large gated single-family homes. Free COI for your HOA, 3 movers $179/hr, $100 deposit credited to the invoice, no surcharges. Written estimate. Call 786-305-1844.',
     intro: "Weston runs on rules. Almost every address sits inside a gated community with an active association, and the paperwork around a move day here is stricter than anywhere else in Broward: an access list at the guard house, an approved window, an insurance certificate on file before a truck is allowed through. The homes are large too, mostly single-family with four bedrooms and up, garages, offices and outdoor furniture that has to travel. That combination punishes movers who show up unprepared and rewards planning. We deal with the association side first and treat move day as the easy part. Easy Move Florida is run by its owner, Evgenii Romanov, from a base in Hollywood, half an hour away. Three movers are $179 an hour, four are $219, with a three-hour minimum and the truck as its own daily line at the same figure. Large Weston houses commonly land between $1,611 and $2,327. Reach us on 786-305-1844.",
     neighborhoods: [
       'Weston Hills',
@@ -1110,7 +1110,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'Owner-led, and working in two languages',
-        body: 'Evgenii Romanov owns the company and runs the schedule, so the person quoting your move is the person answerable for it. Crews work in English and Russian, which is useful in Weston households where those are both spoken. There is no deposit to book, cancelling more than 48 hours out is free, and billing after the three-hour minimum is in 15-minute increments rather than rounded up to the hour.',
+        body: 'Evgenii Romanov owns the company and runs the schedule, so the person quoting your move is the person answerable for it. Crews work in English and Russian, which is useful in Weston households where those are both spoken. A $100 deposit books the date and comes off the final invoice, cancelling more than 48 hours out is free, and billing after the three-hour minimum is in 15-minute increments rather than rounded up to the hour.',
       },
     ],
     faqs: [
@@ -1154,7 +1154,7 @@ export const CITIES: CityData[] = [
     heroSub: 'Eagle Trace · Wyndham Lakes · Ramblewood · Turtle Run · Heron Bay · Coral Creek',
     heroImage: '/images/Real/Fort-Lauderdale.jpg',
     metaTitle: 'Coral Springs Movers | Easy Move Florida',
-    metaDescription: 'Coral Springs movers for family homes and townhouses. 3 movers $179/hr, 3-hour minimum, free HOA certificate, no deposit, no surcharges. Call 786-305-1844.',
+    metaDescription: 'Coral Springs movers for family homes and townhouses. 3 movers $179/hr, 3-hour minimum, free HOA certificate, $100 deposit credited to the invoice, no surcharges. Call 786-305-1844.',
     intro: "Coral Springs moves are family moves. The households we load here are usually three or four bedroom homes and townhouses with children in them, which shapes the whole day: the date is chosen around a school calendar, the kids’ rooms are packed last and unpacked first, and the garage holds a decade of bicycles, sports gear and holiday boxes that nobody counted when they thought about how big the job was. Townhouse sections add a second problem, because interior lanes and short driveways in this city were not laid out with a 26-foot truck in mind. We plan both before quoting. Easy Move Florida is owned by Evgenii Romanov and based in Hollywood. Three movers cost $179 an hour, the truck is a separate daily line at the same $179, and the minimum is three hours. A typical three-bedroom home takes six to eight hours, so $1,253 to $1,611 all in. Call 786-305-1844 or send the details over WhatsApp.",
     neighborhoods: [
       'Eagle Trace',
@@ -1177,7 +1177,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'Timing a move around the school calendar',
-        body: 'Most families here want the move inside a break or immediately after the last day of term, which means the good dates cluster and disappear early. Book as soon as your closing or lease end is firm; there is no deposit, and cancelling more than 48 hours out costs nothing, so an early booking carries no risk. If the closing slips, we move the date rather than charge for the change. The one exception: if the crew has already been dispatched to your address, the 3-hour minimum is charged.',
+        body: 'Most families here want the move inside a break or immediately after the last day of term, which means the good dates cluster and disappear early. Book as soon as your closing or lease end is firm; a $100 deposit holds the date, and cancelling more than 48 hours out returns it in full, so an early booking carries no risk. If the closing slips, we move the date rather than charge for the change. The one exception: if the crew has already been dispatched to your address, the 3-hour minimum is charged.',
       },
       {
         title: 'The garage is usually the surprise',
@@ -1199,7 +1199,7 @@ export const CITIES: CityData[] = [
     faqs: [
       {
         q: 'When should I book if we are moving between school terms?',
-        a: 'As early as your closing date or lease end is firm. Break weeks and the days right after term ends are the busiest dates in Coral Springs, and they fill first. Booking costs nothing to hold: there is no deposit at any stage, and cancelling more than 48 hours out is free. If your closing moves, tell us and we reschedule with no cancellation fee, even inside 48 hours; the one exception is a crew already dispatched to your address, when the 3-hour minimum is charged. Holding a good date early and adjusting later is the cheapest way to do this.',
+        a: 'As early as your closing date or lease end is firm. Break weeks and the days right after term ends are the busiest dates in Coral Springs, and they fill first. A $100 deposit holds the date and comes off the final invoice, and cancelling more than 48 hours out returns it in full. If your closing moves, tell us and we reschedule with no cancellation fee, even inside 48 hours; the one exception is a crew already dispatched to your address, when the 3-hour minimum is charged. Holding a good date early and adjusting later is the cheapest way to do this.',
       },
       {
         q: 'Our townhouse lane is narrow. Will your truck fit?',
@@ -1223,7 +1223,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'What happens if a storm lands on our move date?',
-        a: 'We reschedule, and the rate does not change because the calendar did. Between June and November this is a real possibility in Broward and we plan for it: no deposit means nothing is at risk if the date has to shift, and storage from $200 per month is available if your load needs somewhere safe while a closing or a road reopens. We watch the forecast for booked dates and will contact you before you have to chase us.',
+        a: 'We reschedule, and the rate does not change because the calendar did. Between June and November this is a real possibility in Broward and we plan for it: the $100 deposit moves with the date if it has to shift, and storage from $200 per month is available if your load needs somewhere safe while a closing or a road reopens. We watch the forecast for booked dates and will contact you before you have to chase us.',
       },
       {
         q: 'Who runs the company, and do the movers speak Russian?',
@@ -1279,7 +1279,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'What the invoice actually looks like',
-        body: 'Two movers are $129 an hour, three are $179, four are $219, with a three-hour minimum and billing in 15-minute increments after it. The truck is its own line at the same figure as the crew rate for the day, so $129 with two movers or $179 with three. The smallest possible invoice is $516 with a two-mover crew. There is no weekend, seasonal or fuel surcharge, no deposit, and free cancellation more than 48 hours out.',
+        body: 'Two movers are $129 an hour, three are $179, four are $219, with a three-hour minimum and billing in 15-minute increments after it. The truck is its own line at the same figure as the crew rate for the day, so $129 with two movers or $179 with three. The smallest possible invoice is $516 with a two-mover crew. There is no weekend, seasonal or fuel surcharge, a $100 deposit that comes off the final invoice, and free cancellation more than 48 hours out.',
       },
     ],
     faqs: [
@@ -1365,7 +1365,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'What you pay, in plain figures',
-        body: 'Two movers $129 an hour, three $179, four $219. Three-hour minimum, then billing in 15-minute increments. The truck is a separate line charged per day at the same figure as the crew rate. Typical all-in totals run $516 to $774 for a one-bedroom, $645 to $1,253 for a two-bedroom and $1,253 to $1,611 for a three-bedroom. No deposit, no weekend or fuel surcharge, and a written estimate before you commit.',
+        body: 'Two movers $129 an hour, three $179, four $219. Three-hour minimum, then billing in 15-minute increments. The truck is a separate line charged per day at the same figure as the crew rate. Typical all-in totals run $516 to $774 for a one-bedroom, $645 to $1,253 for a two-bedroom and $1,253 to $1,611 for a three-bedroom. No weekend or fuel surcharge, a $100 deposit credited to the invoice, and a written estimate before you commit.',
       },
     ],
     faqs: [
@@ -1379,7 +1379,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'My 55+ community has not approved my application yet. Should I book?',
-        a: "Book the date, but tell us it is pending. Many associations here will not allow a move-in until the applicant is approved, and their committee schedule is outside everyone's control. We hold the date, prepare the certificate of insurance so it is on file when approval lands, and move your booking without penalty if the letter is late. Cancellation more than 48 hours out is free and we take no deposit, so there is nothing at risk in reserving early.",
+        a: "Book the date, but tell us it is pending. Many associations here will not allow a move-in until the applicant is approved, and their committee schedule is outside everyone's control. We hold the date, prepare the certificate of insurance so it is on file when approval lands, and move your booking without penalty if the letter is late. Cancellation more than 48 hours out is free and the $100 deposit comes back in full, so there is nothing at risk in reserving early.",
       },
       {
         q: 'Do you provide a COI for a beachside condo association?',
@@ -1409,7 +1409,7 @@ export const CITIES: CityData[] = [
     heroSub: 'Valencia communities · Hunters Run · Indian Spring · Ocean Ridge side · Quantum Village · Renaissance Commons',
     heroImage: '/images/Real/Boca-Raton.jpg',
     metaTitle: 'Boynton Beach Movers | Easy Move Florida',
-    metaDescription: 'Boynton Beach movers for 55+, gated and beachside condo communities. $129/hr 2 movers, $179/hr 3, free COI, no deposit. Call or WhatsApp 786-305-1844.',
+    metaDescription: 'Boynton Beach movers for 55+, gated and beachside condo communities. $129/hr 2 movers, $179/hr 3, free COI, $100 deposit holds the date. Call or WhatsApp 786-305-1844.',
     intro: "More of Boynton Beach lives behind a gate than not. West of the turnpike the large 55+ and country-club communities set their own move rules, and those rules usually decide the day before the movers do: weekdays only in many of them, a vendor certificate on file before the gate will open, crew names left at the gate house, and quiet hours at both ends. East of Federal Highway the picture flips to beachside condo buildings with freight elevators, service entrances and a loading area shared with every other delivery in the building. Easy Move Florida is owner-run by Evgenii Romanov from a Hollywood base about 46 miles south, so Boynton jobs start early and we do not claim a local branch here. The rate does not change for the distance: $129 an hour for two movers, $179 for three, $219 for four, three-hour minimum, truck on its own line. Crew works in English and Russian.",
     neighborhoods: [
       'Hunters Run',
@@ -1448,7 +1448,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'Snowbird timing and storm season',
-        body: 'Boynton fills up from November and empties from April, which moves both demand and building availability. Winter dates book out first and association offices run slower under the load. Summer is easier to schedule but falls in hurricane season, when a building may suspend moves at short notice. We reschedule for that without a fee, take no deposit, and allow free cancellation more than 48 hours out, so a storm watch does not cost you money.',
+        body: 'Boynton fills up from November and empties from April, which moves both demand and building availability. Winter dates book out first and association offices run slower under the load. Summer is easier to schedule but falls in hurricane season, when a building may suspend moves at short notice. We reschedule for that without a fee, keep your $100 deposit on the new date, and allow free cancellation more than 48 hours out, so a storm watch does not cost you money.',
       },
     ],
     faqs: [
@@ -1501,8 +1501,8 @@ export const CITIES: CityData[] = [
     heroSub: 'Between Hollywood and Fort Lauderdale · the airport side and the ocean side',
     heroImage: '/images/Real/Fort-Lauderdale.jpg',
     // GSC 2026-10-01: position 1, zero clicks. The snippet now leads with the price.
-    metaTitle: 'Dania Beach Movers — $129/hr, No Deposit | Easy Move Florida',
-    metaDescription: 'Movers in Dania Beach FL for homes, condos and offices. 2 movers $129/hr, no deposit, free COI, same-day if a crew is free. English and Russian. Call 786-305-1844.',
+    metaTitle: 'Dania Beach Movers — $129/hr, Free COI | Easy Move Florida',
+    metaDescription: 'Movers in Dania Beach FL for homes, condos and offices. 2 movers $129/hr, $100 deposit holds the date, free COI, same-day if a crew is free. English and Russian. Call 786-305-1844.',
     intro: "Dania Beach sits between Fort Lauderdale to the north and Hollywood to the south, with the Atlantic on its east side and Fort Lauderdale-Hollywood International Airport inside the city. Easy Move Florida is owner-run by Evgenii Romanov and based in Hollywood, right across that southern line, so a Dania Beach job is a short drive for the crew rather than a trip. Residential moves, condo moves with a building that wants paperwork, and office moves all happen here. Rates are $129 an hour for two movers, $179 for three, $219 for four, with a three-hour minimum and the truck billed as its own line at the same figure as the crew rate. The crew works in English and Russian.",
     neighborhoods: [],
     localFacts: [
@@ -1528,7 +1528,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'What the invoice actually looks like',
-        body: 'Two movers are $129 an hour, three are $179, four are $219, with a three-hour minimum and billing in 15-minute increments after it. The truck is its own line at the same figure as the crew rate for the day, so $129 with two movers or $179 with three. The smallest possible invoice is $516 with a two-mover crew. There is no weekend, seasonal or fuel surcharge, no deposit, and free cancellation more than 48 hours out.',
+        body: 'Two movers are $129 an hour, three are $179, four are $219, with a three-hour minimum and billing in 15-minute increments after it. The truck is its own line at the same figure as the crew rate for the day, so $129 with two movers or $179 with three. The smallest possible invoice is $516 with a two-mover crew. There is no weekend, seasonal or fuel surcharge, a $100 deposit that comes off the final invoice, and free cancellation more than 48 hours out.',
       },
     ],
     faqs: [
@@ -1593,7 +1593,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'What the invoice actually looks like',
-        body: 'Two movers are $129 an hour, three are $179, four are $219, with a three-hour minimum and billing in 15-minute increments after it. The truck is its own line at the same figure as the crew rate for the day, so $129 with two movers or $179 with three. The smallest possible invoice is $516 with a two-mover crew. There is no weekend, seasonal or fuel surcharge, no deposit, and free cancellation more than 48 hours out.',
+        body: 'Two movers are $129 an hour, three are $179, four are $219, with a three-hour minimum and billing in 15-minute increments after it. The truck is its own line at the same figure as the crew rate for the day, so $129 with two movers or $179 with three. The smallest possible invoice is $516 with a two-mover crew. There is no weekend, seasonal or fuel surcharge, a $100 deposit that comes off the final invoice, and free cancellation more than 48 hours out.',
       },
     ],
     faqs: [
@@ -1650,7 +1650,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'What the invoice actually looks like',
-        body: 'Two movers are $129 an hour, three are $179, four are $219, with a three-hour minimum and billing in 15-minute increments after it. The truck is its own line at the same figure as the crew rate for the day. There is no weekend, seasonal or fuel surcharge, no deposit, and free cancellation more than 48 hours out.',
+        body: 'Two movers are $129 an hour, three are $179, four are $219, with a three-hour minimum and billing in 15-minute increments after it. The truck is its own line at the same figure as the crew rate for the day. There is no weekend, seasonal or fuel surcharge, a $100 deposit that comes off the final invoice, and free cancellation more than 48 hours out.',
       },
     ],
     faqs: [
@@ -1703,7 +1703,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'What the invoice actually looks like',
-        body: 'Two movers are $129 an hour, three are $179, four are $219, with a three-hour minimum and billing in 15-minute increments after it. The truck is its own line at the same figure as the crew rate for the day, so $129 with two movers or $179 with three. The smallest possible invoice is $516 with a two-mover crew. There is no weekend, seasonal or fuel surcharge, no deposit, and free cancellation more than 48 hours out.',
+        body: 'Two movers are $129 an hour, three are $179, four are $219, with a three-hour minimum and billing in 15-minute increments after it. The truck is its own line at the same figure as the crew rate for the day, so $129 with two movers or $179 with three. The smallest possible invoice is $516 with a two-mover crew. There is no weekend, seasonal or fuel surcharge, a $100 deposit that comes off the final invoice, and free cancellation more than 48 hours out.',
       },
     ],
     faqs: [
@@ -1774,7 +1774,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'What the invoice actually looks like',
-        body: 'Two movers are $129 an hour, three are $179, four are $219, with a three-hour minimum and billing in 15-minute increments after it. The truck is its own line at the same figure as the crew rate for the day, so $129 with two movers or $179 with three. The smallest possible invoice is $516 with a two-mover crew. There is no weekend, seasonal or fuel surcharge, no deposit, and free cancellation more than 48 hours out.',
+        body: 'Two movers are $129 an hour, three are $179, four are $219, with a three-hour minimum and billing in 15-minute increments after it. The truck is its own line at the same figure as the crew rate for the day, so $129 with two movers or $179 with three. The smallest possible invoice is $516 with a two-mover crew. There is no weekend, seasonal or fuel surcharge, a $100 deposit that comes off the final invoice, and free cancellation more than 48 hours out.',
       },
     ],
     faqs: [
@@ -1819,7 +1819,7 @@ export const CITIES: CityData[] = [
     heroImage: '/images/Real/Miami.jpg',
     metaTitle: 'Brickell Movers — $129/hr, Free COI | Easy Move Florida',
     metaDescription:
-      'Brickell movers for condo and apartment towers. Freight elevator and COI paperwork handled, 2 movers $129/hr, no deposit, free COI in 24h. Call 786-305-1844.',
+      'Brickell movers for condo and apartment towers. Freight elevator and COI paperwork handled, 2 movers $129/hr, $100 deposit holds the date, free COI in 24h. Call 786-305-1844.',
     // Brickell boundaries and Brickell Key: https://en.wikipedia.org/wiki/Brickell (checked 2026-11-09)
     intro:
       "Brickell runs from the Miami River south to SW 26th Road, and from I-95 east to Biscayne Bay. It is Miami's financial district and one of its densest neighborhoods: mostly condominium and apartment towers, with Brickell Key — an island of residential and hotel towers — just off its northeastern edge. That makes almost every Brickell move a tower move. The truck does not park where you would like it to; it parks where the building's loading dock allows, at the time the building gives you, and the freight elevator is booked in a window. We ask the management office for its move rules and its certificate-of-insurance wording as soon as your date is fixed, send the COI free within 24 hours of booking, and plan the crew around the elevator slot. Rates are the same hourly card we run everywhere, and only the loaded leg between your two addresses is billed as time.",
@@ -1845,7 +1845,7 @@ export const CITIES: CityData[] = [
     faqs: [
       {
         q: 'How much does a Brickell condo move cost?',
-        a: 'A Brickell one-bedroom typically runs $516–$774 and a two-bedroom $645–$1,253. That is 3–6 hours at $129 per hour with 2 movers or $179 with 3, a 3-hour minimum, and the truck on its own line, charged per day at the crew rate. Elevator waits and long carries cost time, never a fee. There is no deposit, and no surcharge for weekends or stairs.',
+        a: 'A Brickell one-bedroom typically runs $516–$774 and a two-bedroom $645–$1,253. That is 3–6 hours at $129 per hour with 2 movers or $179 with 3, a 3-hour minimum, and the truck on its own line, charged per day at the crew rate. Elevator waits and long carries cost time, never a fee. A $100 deposit holds the date, and there is no surcharge for weekends or stairs.',
       },
       {
         q: 'Will you send the certificate of insurance to my building?',

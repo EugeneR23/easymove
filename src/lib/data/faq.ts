@@ -60,7 +60,7 @@ export const HOME_FAQS: { q: string; a: string }[] = [
   },
   {
     q: "What's the cancellation and rescheduling policy?",
-    a: 'Free — cancel or reschedule at no charge any time more than 48 hours before the start time, and there is no deposit to book in the first place (deposit-required policies are one of the most common red flags among South Florida movers). A reschedule moves to the next date that works for both of us. Inside 48 hours there is still no cancellation fee and we move the date, with one exception: if the crew has already been dispatched to your address, the three-hour minimum is charged.',
+    a: 'Free — cancel or reschedule at no charge any time more than 48 hours before the start time, and the $100 deposit that holds your date is refunded in full when you do. A reschedule moves to the next date that works for both of us. Inside 48 hours there is still no cancellation fee and we move the date, with one exception: if the crew has already been dispatched to your address, the three-hour minimum is charged.',
   },
   {
     q: 'Is Easy Move Florida the same company as Easy Florida Moving?',
@@ -71,7 +71,7 @@ export const HOME_FAQS: { q: string; a: string }[] = [
   // Every fact here is one a reader can check; no licence is claimed.
   {
     q: "Who runs Easy Move Florida, and how can I check the company before I book?",
-    a: `Easy Move Florida is run by its owner, Evgenii Romanov, who answers the phone himself at 786-305-1844. The company has worked in South Florida since 2021, with a crew based in the Hollywood - Fort Lauderdale area serving Miami-Dade, Broward and Palm Beach. You can read ${THUMBTACK.reviewCount} customer reviews on its Thumbtack profile, rated ${THUMBTACK.rating} out of 5: ${THUMBTACK.url}. Before you book you get a written estimate with every line on it. There is no deposit, and payment is collected on site near the end of the job, so no money changes hands before the crew has done the work. For a condo building we send a certificate of insurance free of charge within 24 hours of booking.`,
+    a: `Easy Move Florida is run by its owner, Evgenii Romanov, who answers the phone himself at 786-305-1844. The company has worked in South Florida since 2021, with a crew based in the Hollywood - Fort Lauderdale area serving Miami-Dade, Broward and Palm Beach. You can read ${THUMBTACK.reviewCount} customer reviews on its Thumbtack profile, rated ${THUMBTACK.rating} out of 5: ${THUMBTACK.url}. Before you book you get a written estimate with every line on it. A $100 deposit holds the date and comes off the final invoice; the rest is collected on site near the end of the job, once the crew has done the work. For a condo building we send a certificate of insurance free of charge within 24 hours of booking.`,
   },
 ];
 
@@ -141,6 +141,6 @@ export const HOME_FAQS_RU: { q: string; a: string }[] = [
   },
   {
     q: "Кто ведёт Easy Move Florida и как проверить компанию до брони?",
-    a: `Easy Move Florida ведёт владелец, Евгений Романов. Он сам отвечает на звонки по номеру 786-305-1844. Компания работает в Южной Флориде с 2021 года, бригада базируется в районе Голливуд - Форт-Лодердейл и обслуживает Майами-Дейд, Бровард и Палм-Бич. Отзывы клиентов (${THUMBTACK.reviewCount}, оценка ${THUMBTACK.rating} из 5) можно прочитать в профиле на Thumbtack: ${THUMBTACK.url}. До брони вы получаете письменную смету со всеми строками. Депозита нет, оплата на месте ближе к концу работы, то есть вы ничего не платите, пока бригада не сделала работу. Для кондо мы бесплатно отправляем сертификат страхования (COI) в течение 24 часов после брони.`,
+    a: `Easy Move Florida ведёт владелец, Евгений Романов. Он сам отвечает на звонки по номеру 786-305-1844. Компания работает в Южной Флориде с 2021 года, бригада базируется в районе Голливуд - Форт-Лодердейл и обслуживает Майами-Дейд, Бровард и Палм-Бич. Отзывы клиентов (${THUMBTACK.reviewCount}, оценка ${THUMBTACK.rating} из 5) можно прочитать в профиле на Thumbtack: ${THUMBTACK.url}. До брони вы получаете письменную смету со всеми строками. Дату закрепляет депозит $100 в счёт оплаты, остальное оплачивается на месте ближе к концу работы, когда бригада уже сделала работу. Для кондо мы бесплатно отправляем сертификат страхования (COI) в течение 24 часов после брони.`,
   },
 ];

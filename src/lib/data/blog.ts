@@ -50,7 +50,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'High-Rise',
     heroImage: '/images/Real/Miami.jpg',
     body: [
-      { type: 'p', text: 'Moving into a Brickell condo is unlike any other move in South Florida. The buildings are dense, the loading docks are scheduled to the minute, and every building has its own paperwork — COI requirements, elevator reservations, parking permits, and approved move-in windows. Miss one requirement and your crew gets turned away at the dock with the truck loaded and the meter running.' },
+      { type: 'p', text: 'Moving into a Brickell condo is unlike any other move in South Florida. The buildings are dense, the loading docks are scheduled to the minute, and every building has its own paperwork — COI requirements, elevator reservations, parking permits, and approved move-in windows. Miss one requirement and your crew gets turned away at the dock with the truck loaded and the meter running. Easy Move Florida, an owner-operated mover in Hollywood, FL, sends the certificate of insurance to your building\'s management within 24 hours of booking, free of charge.' },
       { type: 'p', text: 'This is the checklist for a Brickell condo move. If you\'re moving in or out of a Brickell building yourself, work through this 2 weeks before your move date.' },
 
       { type: 'h2', text: '1. Confirm your building\'s COI requirements (do this first)' },
@@ -110,7 +110,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Pricing',
     heroImage: '/images/Real/Fort-Lauderdale.jpg',
     body: [
-      { type: 'p', text: 'If you\'ve searched "moving cost Miami" you\'ve probably found a dozen calculators that ask for your zip code and email and then hit you with a price 30-50% lower than what the move actually costs. There\'s a reason for that: lead-gen calculators are designed to get you on the phone with a sales team, not give you accurate pricing.' },
+      { type: 'p', text: 'If you\'ve searched "moving cost Miami" you\'ve probably found a dozen calculators that ask for your zip code and email and then hit you with a price 30-50% lower than what the move actually costs. There\'s a reason for that: lead-gen calculators are designed to get you on the phone with a sales team, not give you accurate pricing. Easy Move Florida, an owner-operated mover in Hollywood, FL, charges $129 an hour for two movers and $179 for three, with a three-hour minimum and the truck as its own line; the ranges below show where that sits in the Miami market.' },
       { type: 'p', text: 'Here\'s what moves in Miami actually cost in 2026, based on what we charge and what other reputable Miami movers charge.' },
 
       { type: 'h2', text: 'How Miami movers price local moves' },
@@ -167,7 +167,7 @@ export const BLOG_POSTS: BlogPost[] = [
         '"Volume-based" pricing without a specific cubic foot estimate',
       ]},
 
-      { type: 'callout', title: 'Get a real Miami moving estimate', text: 'Easy Move Florida gives written estimates, no deposit required. Call 786-305-1844 or fill out the online quote form for a written estimate within 24 hours.' },
+      { type: 'callout', title: 'Get a real Miami moving estimate', text: 'Easy Move Florida gives written estimates, $100 deposit holds the date. Call 786-305-1844 or fill out the online quote form for a written estimate within 24 hours.' },
     ],
     related: ['brickell-condo-move-checklist', 'what-is-coi-condo-move'],
   },
@@ -185,7 +185,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'High-Rise',
     heroImage: '/images/Real/4.png',
     body: [
-      { type: 'p', text: 'If you\'re moving into a Miami condo building, you\'ve probably heard the term "COI" from your building\'s move-in coordinator. They want it from your moving company before they\'ll let any move happen. Without it, your crew gets turned away at the loading dock with the truck loaded and the meter running. Here\'s what a COI actually is and how to make sure you have one in time.' },
+      { type: 'p', text: 'If you\'re moving into a Miami condo building, you\'ve probably heard the term "COI" from your building\'s move-in coordinator. They want it from your moving company before they\'ll let any move happen. Without it, your crew gets turned away at the loading dock with the truck loaded and the meter running. Here\'s what a COI actually is and how to make sure you have one in time. Easy Move Florida, an owner-operated mover in Hollywood, FL, sends it to your building\'s management within 24 hours of booking, free of charge.' },
 
       { type: 'h2', text: 'COI = Certificate of Insurance' },
       { type: 'p', text: 'A Certificate of Insurance (COI) is a one-page document from a moving company\'s insurance carrier that proves the mover has active liability insurance. It names your specific building (or building management company) as an "additional insured" on the mover\'s policy — meaning your building is protected if the mover damages common areas (elevators, hallways, lobbies) during the move.' },
@@ -240,7 +240,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Moving Guide',
     heroImage: '/images/Real/2.png',
     body: [
-      { type: 'p', text: 'Miami has hundreds of moving companies. A handful are excellent. Most are average. A meaningful number are scams or one-truck operations that disappear within a year. The difference between a good move and a nightmare is which one you booked — and you can usually tell which is which in 15 minutes of due diligence before signing anything.' },
+      { type: 'p', text: 'Miami has hundreds of moving companies. A handful are excellent. Most are average. A meaningful number are scams or one-truck operations that disappear within a year. The difference between a good move and a nightmare is which one you booked — and you can usually tell which is which in 15 minutes of due diligence before signing anything. Easy Move Florida, an owner-operated mover in Hollywood, FL, wrote this checklist, and every question on it applies to us as well.' },
       { type: 'p', text: 'Here\'s exactly how to vet a Miami mover before you book.' },
 
       { type: 'h2', text: '1. Verify the licenses actually exist' },
@@ -316,7 +316,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: 'p', text: 'If any of these break down, keep looking.' },
 
       // [TODO: FDACS IM# — add license number here once confirmed]
-      { type: 'callout', title: 'Talk to the owner', text: 'Easy Move Florida is owner-led — Eugene answers the phone himself. Written estimates standard, no deposits required, COI issued to your building within 24 hours of booking. Call 786-305-1844.' },
+      { type: 'callout', title: 'Talk to the owner', text: 'Easy Move Florida is owner-led — Eugene answers the phone himself. Written estimates standard, a $100 deposit credited to the invoice, COI issued to your building within 24 hours of booking. Call 786-305-1844.' },
     ],
     related: ['miami-moving-cost-2026', 'what-is-coi-condo-move'],
   },
@@ -442,7 +442,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Russian-Speaking',
     heroImage: '/images/Real/4.png',
     body: [
-      { type: 'p', text: 'Авентура и Санни-Айлс-Бич — два из крупнейших русскоязычных районов в США. Williams Island, Porto Vita, Acqualina, Trump Tower I/II/III, Mansions at Acqualina, Jade Beach, Jade Ocean: ниже разбираем, что обычно требуют такие здания. Переезды в эти высотки — это отдельная дисциплина: жёсткие правила управления, обязательные сертификаты страхования, бронирование лифтов за неделю вперёд, и контроль каждой минуты на погрузочном доке.' },
+      { type: 'p', text: 'Авентура и Санни-Айлс-Бич — два из крупнейших русскоязычных районов в США. Williams Island, Porto Vita, Acqualina, Trump Tower I/II/III, Mansions at Acqualina, Jade Beach, Jade Ocean: ниже разбираем, что обычно требуют такие здания. Переезды в эти высотки — это отдельная дисциплина: жёсткие правила управления, обязательные сертификаты страхования, бронирование лифтов за неделю вперёд, и контроль каждой минуты на погрузочном доке. Easy Move Florida, мувер из Холливуда, работает в этих зданиях: владелец и бригадир говорят по-русски, а сертификат страхования для управляющей компании мы оформляем бесплатно в течение 24 часов после брони.' },
       { type: 'p', text: 'Это руководство для тех, кто переезжает в один из этих премиум-домов или из него. Всё что нужно знать заранее, чтобы день переезда прошёл без неожиданностей.' },
 
       { type: 'h2', text: 'Сертификат страхования (COI) — главное требование' },
@@ -514,12 +514,12 @@ export const BLOG_POSTS: BlogPost[] = [
         'Защита дверных проёмов pad-wrapping',
         'Разборка и сборка стандартной мебели (кровати, столы, шкафы) — включено в стоимость',
         'COI выпускается за 24 часа, бесплатно, точно по требованиям здания',
-        'Письменная смета до бронирования, без депозита',
+        'Письменная смета до бронирования, депозит $100 в счёт оплаты',
         'Полный инвентарный список в день переезда',
         'Прямой контакт с Евгением (основателем) на протяжении всего процесса',
       ]},
 
-      { type: 'callout', title: 'Бесплатная смета', text: 'Звоните 786-305-1844: владелец сам ответит по-русски. Письменную смету пришлём в течение 24 часов. Без депозита.' },
+      { type: 'callout', title: 'Бесплатная смета', text: 'Звоните 786-305-1844: владелец сам ответит по-русски. Письменную смету пришлём в течение 24 часов. Депозит $100 в счёт оплаты.' },
     ],
     related: ['brickell-condo-move-checklist', 'what-is-coi-condo-move'],
   },
@@ -538,14 +538,14 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Moving Guide',
     heroImage: '/images/Real/3.png',
     body: [
-      { type: 'p', text: 'A South Florida move that goes smoothly on the day looks effortless. The reason it looks effortless: 4 weeks of structured preparation. Move-day chaos is almost always the result of last-week scrambling — and that scrambling is preventable with a clear timeline.' },
+      { type: 'p', text: 'A South Florida move that goes smoothly on the day looks effortless. The reason it looks effortless: 4 weeks of structured preparation. Move-day chaos is almost always the result of last-week scrambling — and that scrambling is preventable with a clear timeline. Easy Move Florida, an owner-operated mover in Hollywood, FL, put this four-week timeline together for South Florida moves.' },
       { type: 'p', text: 'Here\'s the exact week-by-week checklist we send to clients after they book.' },
 
       { type: 'h2', text: '4 weeks out: Decisions and bookings' },
       { type: 'ol', items: [
         'Confirm move date in writing with both your origin and destination buildings',
         'Get COI requirements from both buildings (written, by email)',
-        'Book your moving company. Get a written estimate. No deposit if avoidable.',
+        'Book your moving company. Get a written estimate, and ask whether the deposit comes off the final invoice and is refundable with notice.',
         'Reserve elevator/loading dock at both buildings if applicable',
         'Make a "bring vs leave" list. Realistically — what do you actually use?',
         'Schedule estate sale or donation pickup if downsizing',
@@ -627,7 +627,7 @@ export const BLOG_POSTS: BlogPost[] = [
         'You don\'t need to label every individual book or item — box-level room labels are enough.',
       ]},
 
-      { type: 'callout', title: 'Need a written estimate?', text: 'Ask for a free written estimate and get it within 24 hours, with no deposit and no obligation. Or call 786-305-1844 to talk through a custom move.' },
+      { type: 'callout', title: 'Need a written estimate?', text: 'Ask for a free written estimate and get it within 24 hours, with no obligation. Or call 786-305-1844 to talk through a custom move.' },
     ],
     related: ['brickell-condo-move-checklist', 'how-to-choose-moving-company-miami'],
   },
@@ -646,7 +646,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Specialty',
     heroImage: '/images/Real/5.png',
     body: [
-      { type: 'p', text: 'Most furniture survives a move with basic packing — moving blankets, padded transport, careful loading. Fine art and antiques are different. Oil paintings, antique wood, marble, bronze, mirrors, and high-value collectibles require specific protection — and the consequences of getting it wrong are usually permanent. A torn canvas, cracked veneer, or chipped marble corner can\'t be undone.' },
+      { type: 'p', text: 'Most furniture survives a move with basic packing — moving blankets, padded transport, careful loading. Fine art and antiques are different. Oil paintings, antique wood, marble, bronze, mirrors, and high-value collectibles require specific protection — and the consequences of getting it wrong are usually permanent. A torn canvas, cracked veneer, or chipped marble corner can\'t be undone. Easy Move Florida, an owner-operated mover in Hollywood, FL, wrote this guide for South Florida moves that include art and antiques.' },
       { type: 'p', text: 'This guide covers how art and antiques are packed and prepared for a move in and around Miami, where heat, humidity, and dense building access add complications most general movers don\'t plan for.' },
 
       { type: 'h2', text: 'Step 1: Inventory and document everything' },
@@ -774,7 +774,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Long-Distance',
     heroImage: '/images/Real/Miami.jpg',
     body: [
-      { type: 'p', text: 'Miami to Orlando is a common in-state long-distance move. About 235 miles depending on route, one tank of gas, an easy day of driving, but the move itself is rarely as simple as the drive. People make it for schools, cost of living or remote work, and retirees make it to step away from the coast. Here\'s what drives the cost in 2026 and what you need to know before booking.' },
+      { type: 'p', text: 'Miami to Orlando is a common in-state long-distance move. About 235 miles depending on route, one tank of gas, an easy day of driving, but the move itself is rarely as simple as the drive. People make it for schools, cost of living or remote work, and retirees make it to step away from the coast. Here\'s what drives the cost in 2026 and what you need to know before booking. Easy Move Florida, an owner-operated mover in Hollywood, FL, quotes a Miami to Orlando move individually, in writing, within 24 hours.' },
       { type: 'p', text: 'We publish no price range for this route. Long distance inside Florida is quoted per job, in writing, within 24 hours.' },
 
       { type: 'h2', text: 'How this route is priced' },
@@ -876,7 +876,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Moving Guide',
     heroImage: '/images/Real/3.png',
     body: [
-      { type: 'p', text: 'Atlantic hurricane season runs June 1 through November 30. That\'s six months of the year when any Florida move carries some level of weather risk. Most moves in that window go fine. Some don\'t, and the ones that don\'t usually go wrong because somebody didn\'t plan for the obvious: this is Florida, in summer, and storms happen.' },
+      { type: 'p', text: 'Atlantic hurricane season runs June 1 through November 30. That\'s six months of the year when any Florida move carries some level of weather risk. Most moves in that window go fine. Some don\'t, and the ones that don\'t usually go wrong because somebody didn\'t plan for the obvious: this is Florida, in summer, and storms happen. Easy Move Florida, an owner-operated mover in Hollywood, FL, reschedules a move for a storm watch without a fee.' },
       { type: 'p', text: 'Here\'s what actually happens to a move when a hurricane enters the picture, what we do about it, and what you should know before booking inside the June-November window.' },
 
       { type: 'h2', text: 'What happens if a storm threatens your move date' },
@@ -993,7 +993,7 @@ export const BLOG_POSTS: BlogPost[] = [
     category: 'Russian-Speaking',
     heroImage: '/images/Real/4.png',
     body: [
-      { type: 'p', text: 'Snowbird-сезон в Южной Флориде — это период с октября по март, когда десятки тысяч людей переезжают на зиму из Нью-Йорка, Нью-Джерси, Бостона, Чикаго, Торонто, Москвы и Тель-Авива. Пик — ноябрь, декабрь и январь. В Авентуре, Санни-Айлс и Холливуде в это время переезжают чаще, чем в любой другой период года. И всё это давит на одну инфраструктуру: грузовые лифты, ограниченные окна для переездов, и одни и те же дни недели, на которые все хотят попасть.' },
+      { type: 'p', text: 'Snowbird-сезон в Южной Флориде — это период с октября по март, когда десятки тысяч людей переезжают на зиму из Нью-Йорка, Нью-Джерси, Бостона, Чикаго, Торонто, Москвы и Тель-Авива. Пик — ноябрь, декабрь и январь. В Авентуре, Санни-Айлс и Холливуде в это время переезжают чаще, чем в любой другой период года. И всё это давит на одну инфраструктуру: грузовые лифты, ограниченные окна для переездов, и одни и те же дни недели, на которые все хотят попасть. Easy Move Florida, мувер из Холливуда, перевозит в этот сезон по той же ставке, что и летом: $129 в час за двух грузчиков, без сезонных доплат.' },
       { type: 'p', text: 'Этот гид — для тех, кто живёт сезонами: октябрь приехал, март-апрель уехал, и так из года в год. Что важно знать про логистику, цены и тайминг, чтобы не платить лишнего и не застрять без лифтового окна.' },
 
       { type: 'h2', text: 'Цены в сезон vs межсезонье' },
@@ -1012,7 +1012,7 @@ export const BLOG_POSTS: BlogPost[] = [
         '3 спальни: $1,253-$1,611 (6-8 часов, 3 грузчика)',
         'Упаковка, если мы пакуем всё: от $99 в час за двух упаковщиков, считается отдельно',
       ]},
-      { type: 'p', text: 'Это всё с прозрачной письменной сметой, без депозита и без сюрпризов в день переезда.' },
+      { type: 'p', text: 'Это всё с прозрачной письменной сметой, депозитом $100 в счёт оплаты и без сюрпризов в день переезда.' },
 
       { type: 'h2', text: 'Бронирование лифтов: ключевой момент сезона' },
       { type: 'p', text: 'У каждого здания свои правила брони грузового лифта и свои окна для переездов. Мы узнаём актуальные правила у управляющей компании до дня переезда.' },
@@ -1110,7 +1110,7 @@ export const BLOG_POSTS: BlogPost[] = [
       ]},
       { type: 'p', text: 'Владелец, Евгений Романов, сам отвечает на звонки по-русски, и старший бригады говорит по-русски.' },
 
-      { type: 'callout', title: 'Бесплатная смета на snowbird переезд', text: 'Звоните 786-305-1844: владелец сам ответит по-русски. Бесплатная письменная смета в течение 24 часов. Бронируем лифты, оформляем COI, координируем с management здания. Без депозита.' },
+      { type: 'callout', title: 'Бесплатная смета на snowbird переезд', text: 'Звоните 786-305-1844: владелец сам ответит по-русски. Бесплатная письменная смета в течение 24 часов. Бронируем лифты, оформляем COI, координируем с management здания. Депозит $100 в счёт оплаты.' },
     ],
     related: ['pereezd-aventura-sunny-isles-russkogovoryashchih', 'brickell-condo-move-checklist'],
   },
