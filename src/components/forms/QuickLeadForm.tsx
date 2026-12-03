@@ -40,7 +40,7 @@ const T = {
     okBody: 'We will call you to confirm the details and the price.',
     phoneRequired: 'Please enter a phone number we can call.',
     failed: 'We could not send the form. Please call or WhatsApp us:',
-    note: 'No obligation.',
+    note: 'No obligation. No deposit.',
   },
   ru: {
     titleFull: 'Заявка на расчёт переезда',
@@ -56,7 +56,7 @@ const T = {
     okBody: 'Мы перезвоним, уточним детали и назовём цену.',
     phoneRequired: 'Укажите телефон, по которому вам можно позвонить.',
     failed: 'Не удалось отправить форму. Позвоните или напишите в WhatsApp:',
-    note: 'Без обязательств.',
+    note: 'Без обязательств. Без депозита.',
   },
   ua: {
     titleFull: 'Заявка на розрахунок переїзду',
@@ -72,7 +72,7 @@ const T = {
     okBody: 'Ми передзвонимо, уточнимо деталі й назвемо ціну.',
     phoneRequired: 'Вкажіть телефон, за яким вам можна зателефонувати.',
     failed: 'Не вдалося надіслати форму. Зателефонуйте або напишіть у WhatsApp:',
-    note: 'Без зобовʼязань.',
+    note: 'Без зобовʼязань. Без депозиту.',
   },
 } as const;
 

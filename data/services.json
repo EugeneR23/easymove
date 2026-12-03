@@ -49,7 +49,7 @@
     "name": "Long-Distance Moving Within Florida",
     "sortOrder": 2,
     "tagline": "Moves to anywhere else in Florida, quoted per job. Out of state we refer a licensed carrier.",
-    "description": "Long-distance inside Florida - Orlando, Tampa, Naples, Jacksonville, the Panhandle - is quoted individually on distance, volume and access at both ends, not from a rate card. You get the figure in writing before anything is booked, and a $100 deposit holds the date. What we do not do is cross a state line: moving household goods between states requires federal operating authority we do not hold, so we neither quote nor take those jobs. If you are leaving Florida, call anyway - we will name a licensed carrier, and packing or the Florida-side leg is still ours.",
+    "description": "Long-distance inside Florida - Orlando, Tampa, Naples, Jacksonville, the Panhandle - is quoted individually on distance, volume and access at both ends, not from a rate card. You get the figure in writing before anything is booked, and there is no deposit. What we do not do is cross a state line: moving household goods between states requires federal operating authority we do not hold, so we neither quote nor take those jobs. If you are leaving Florida, call anyway - we will name a licensed carrier, and packing or the Florida-side leg is still ours.",
     "features": [
       {
         "icon": "MapPin",
@@ -61,7 +61,7 @@
       },
       {
         "icon": "Shield",
-        "label": "$100 deposit, credited"
+        "label": "No deposit to book"
       },
       {
         "icon": "Package",
@@ -79,7 +79,7 @@
     "priceUnit": "custom",
     "imageUrl": "/images/Long%20distance.png",
     "isActive": true,
-    "pricingNote": "Quoted individually by distance, volume and access at both ends.\n- Anywhere in Florida\n- Written estimate before booking, $100 deposit\n- Out of state: not offered - we refer a licensed carrier",
+    "pricingNote": "Quoted individually by distance, volume and access at both ends.\n- Anywhere in Florida\n- Written estimate before booking, no deposit\n- Out of state: not offered - we refer a licensed carrier",
     "startingPrice": 0
   },
   {

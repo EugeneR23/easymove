@@ -33,13 +33,13 @@ const SEARCH_COPY: Record<string, { h1: string; title: string; description: (sta
     h1: 'Apartment, Condo and House Movers',
     title: 'Apartment, Condo & House Movers | Easy Move Florida',
     description: () =>
-      `Apartment, condo and house moves across South Florida. From $${HOURLY_RATE[2]}/hr for 2 movers, ${MIN_HOURS}-hour minimum, truck as its own line. $100 deposit holds the date. Free COI.`,
+      `Apartment, condo and house moves across South Florida. From $${HOURLY_RATE[2]}/hr for 2 movers, ${MIN_HOURS}-hour minimum, truck as its own line. No deposit. Free COI.`,
   },
   'long-distance-moving': {
     h1: 'Long-Distance Movers Within Florida',
     title: 'Long-Distance Movers Within Florida | Easy Move Florida',
     description: () =>
-      'Moves from South Florida to anywhere else in Florida, quoted per job in writing within 24 hours. $100 deposit holds the date. Out of state we refer a licensed carrier.',
+      'Moves from South Florida to anywhere else in Florida, quoted per job in writing within 24 hours. No deposit. Out of state we refer a licensed carrier.',
   },
   'office-commercial': {
     h1: 'Office Movers in South Florida',
