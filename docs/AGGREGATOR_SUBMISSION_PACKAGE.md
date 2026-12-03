@@ -96,13 +96,13 @@ Categories:    Movers / Moving Company / Piano Movers / Packing Services
 > fuel or stairs fees: access costs time, not surcharges. Free COI issued to
 > building management within 24 hours of booking. High-rise and condo
 > specialists: freight elevator reservations, loading dock scheduling,
-> gate-community paperwork. $100 deposit holds the date.
+> gate-community paperwork. No deposit.
 
 Короткая версия (до 250 знаков):
 
 > Owner-led movers in Hollywood, FL. English & Russian crews. $129/hr for 2
 > movers + truck at the crew rate, 3-hr minimum. Free COI in 24h. High-rise
-> specialists. $100 deposit credited to the invoice, no hidden fees.
+> specialists. No deposit, no hidden fees.
 > (786) 305-1844
 
 ## Русскоязычные каталоги — найдены 2026-08-30
@@ -156,7 +156,7 @@ Email: romanov@easy-move-florida.com
 трак отдельной строкой по ставке бригады. Надбавок за выходные, сезон,
 топливо, лестницы и лифт нет. COI для здания — бесплатно за 24 часа.
 Специализация: высотки и кондо — бронь грузового лифта, доки, списки на КПП.
-Письменная смета за 24 часа, депозит $100 в счёт оплаты.
+Письменная смета за 24 часа, без депозита.
 ```
 
 Название в каталогах — **строго «Easy Move Florida»**, латиницей, без
@@ -185,7 +185,7 @@ Easy Move Florida — переїзди в Південній Флориді
 вихідні, сезон, паливо, сходи чи ліфт. COI для будинку безкоштовно за 24
 години. Серед наших вантажників є україномовні, тож бригаду,
 яка говоритиме українською, зберемо за попереднім запитом; кошторис і
-листування ведемо російською або англійською. Письмовий кошторис за 24 години, депозит $100 у рахунок оплати.
+листування ведемо російською або англійською. Письмовий кошторис за 24 години, без депозиту.
 ```
 ## Отзывы — что уже сделано в коде
 

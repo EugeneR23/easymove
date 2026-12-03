@@ -115,7 +115,7 @@ const PRICING_FAQS = [
   },
   {
     q: 'Do you charge a deposit?',
-    a: 'A $100 deposit holds the date on every move and comes off your final invoice. On a packing job the packing materials are paid at booking instead, because we buy them for you before the day, and that amount comes off your final invoice. You can cancel or reschedule free of charge more than 48 hours before the move.',
+    a: 'No deposit on any move. Packing jobs are the one exception: the packing materials are paid at booking, because we buy them for you before the day, and that amount comes off your final invoice. You can cancel or reschedule free of charge more than 48 hours before the move.',
   },
   {
     q: 'How do you bill — by the minute, quarter-hour, or hour?',

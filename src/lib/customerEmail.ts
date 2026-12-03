@@ -80,7 +80,7 @@ function copy(i: ConfirmationInput) {
           ? 'We do not move across state lines. We will reply and point you to a properly licensed carrier.'
           : '',
     facts: [
-      i.packing ? 'Packing materials are paid at booking and credited in full on your final invoice.' : 'Once you book, a $100 deposit holds the date and comes off your final invoice.',
+      i.packing ? 'Packing materials are paid at booking and credited in full on your final invoice.' : 'No deposit on a move.',
       `Free cancellation more than ${CANCELLATION.freeNoticeHours} hours ahead.`,
       'No surcharges for weekends, stairs or elevators.',
       `Certificate of insurance for your building — free, within ${COI.leadTimeHours} hours.`,

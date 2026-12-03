@@ -167,7 +167,7 @@ export const BLOG_POSTS: BlogPost[] = [
         '"Volume-based" pricing without a specific cubic foot estimate',
       ]},
 
-      { type: 'callout', title: 'Get a real Miami moving estimate', text: 'Easy Move Florida gives written estimates, $100 deposit holds the date. Call 786-305-1844 or fill out the online quote form for a written estimate within 24 hours.' },
+      { type: 'callout', title: 'Get a real Miami moving estimate', text: 'Easy Move Florida gives written estimates, no deposit required. Call 786-305-1844 or fill out the online quote form for a written estimate within 24 hours.' },
     ],
     related: ['brickell-condo-move-checklist', 'what-is-coi-condo-move'],
   },
@@ -316,7 +316,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: 'p', text: 'If any of these break down, keep looking.' },
 
       // [TODO: FDACS IM# — add license number here once confirmed]
-      { type: 'callout', title: 'Talk to the owner', text: 'Easy Move Florida is owner-led — Eugene answers the phone himself. Written estimates standard, a $100 deposit credited to the invoice, COI issued to your building within 24 hours of booking. Call 786-305-1844.' },
+      { type: 'callout', title: 'Talk to the owner', text: 'Easy Move Florida is owner-led — Eugene answers the phone himself. Written estimates standard, no deposits required, COI issued to your building within 24 hours of booking. Call 786-305-1844.' },
     ],
     related: ['miami-moving-cost-2026', 'what-is-coi-condo-move'],
   },
@@ -514,12 +514,12 @@ export const BLOG_POSTS: BlogPost[] = [
         'Защита дверных проёмов pad-wrapping',
         'Разборка и сборка стандартной мебели (кровати, столы, шкафы) — включено в стоимость',
         'COI выпускается за 24 часа, бесплатно, точно по требованиям здания',
-        'Письменная смета до бронирования, депозит $100 в счёт оплаты',
+        'Письменная смета до бронирования, без депозита',
         'Полный инвентарный список в день переезда',
         'Прямой контакт с Евгением (основателем) на протяжении всего процесса',
       ]},
 
-      { type: 'callout', title: 'Бесплатная смета', text: 'Звоните 786-305-1844: владелец сам ответит по-русски. Письменную смету пришлём в течение 24 часов. Депозит $100 в счёт оплаты.' },
+      { type: 'callout', title: 'Бесплатная смета', text: 'Звоните 786-305-1844: владелец сам ответит по-русски. Письменную смету пришлём в течение 24 часов. Без депозита.' },
     ],
     related: ['brickell-condo-move-checklist', 'what-is-coi-condo-move'],
   },
@@ -545,7 +545,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: 'ol', items: [
         'Confirm move date in writing with both your origin and destination buildings',
         'Get COI requirements from both buildings (written, by email)',
-        'Book your moving company. Get a written estimate, and ask whether the deposit comes off the final invoice and is refundable with notice.',
+        'Book your moving company. Get a written estimate. No deposit if avoidable.',
         'Reserve elevator/loading dock at both buildings if applicable',
         'Make a "bring vs leave" list. Realistically — what do you actually use?',
         'Schedule estate sale or donation pickup if downsizing',
@@ -627,7 +627,7 @@ export const BLOG_POSTS: BlogPost[] = [
         'You don\'t need to label every individual book or item — box-level room labels are enough.',
       ]},
 
-      { type: 'callout', title: 'Need a written estimate?', text: 'Ask for a free written estimate and get it within 24 hours, with no obligation. Or call 786-305-1844 to talk through a custom move.' },
+      { type: 'callout', title: 'Need a written estimate?', text: 'Ask for a free written estimate and get it within 24 hours, with no deposit and no obligation. Or call 786-305-1844 to talk through a custom move.' },
     ],
     related: ['brickell-condo-move-checklist', 'how-to-choose-moving-company-miami'],
   },
@@ -1012,7 +1012,7 @@ export const BLOG_POSTS: BlogPost[] = [
         '3 спальни: $1,253-$1,611 (6-8 часов, 3 грузчика)',
         'Упаковка, если мы пакуем всё: от $99 в час за двух упаковщиков, считается отдельно',
       ]},
-      { type: 'p', text: 'Это всё с прозрачной письменной сметой, депозитом $100 в счёт оплаты и без сюрпризов в день переезда.' },
+      { type: 'p', text: 'Это всё с прозрачной письменной сметой, без депозита и без сюрпризов в день переезда.' },
 
       { type: 'h2', text: 'Бронирование лифтов: ключевой момент сезона' },
       { type: 'p', text: 'У каждого здания свои правила брони грузового лифта и свои окна для переездов. Мы узнаём актуальные правила у управляющей компании до дня переезда.' },
@@ -1110,7 +1110,7 @@ export const BLOG_POSTS: BlogPost[] = [
       ]},
       { type: 'p', text: 'Владелец, Евгений Романов, сам отвечает на звонки по-русски, и старший бригады говорит по-русски.' },
 
-      { type: 'callout', title: 'Бесплатная смета на snowbird переезд', text: 'Звоните 786-305-1844: владелец сам ответит по-русски. Бесплатная письменная смета в течение 24 часов. Бронируем лифты, оформляем COI, координируем с management здания. Депозит $100 в счёт оплаты.' },
+      { type: 'callout', title: 'Бесплатная смета на snowbird переезд', text: 'Звоните 786-305-1844: владелец сам ответит по-русски. Бесплатная письменная смета в течение 24 часов. Бронируем лифты, оформляем COI, координируем с management здания. Без депозита.' },
     ],
     related: ['pereezd-aventura-sunny-isles-russkogovoryashchih', 'brickell-condo-move-checklist'],
   },

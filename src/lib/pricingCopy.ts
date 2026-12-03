@@ -96,6 +96,6 @@ export function offerDescription(): string {
     `A ${MIN_HOURS}-hour minimum, then 15-minute increments. ` +
     `The truck is its own line at the same daily figure as the crew rate ` +
     `($${TRUCK_FEE[2]}, $${TRUCK_FEE[3]}, $${TRUCK_FEE[4]}). ` +
-    'A $100 deposit holds the date and comes off the final invoice, and nothing is added for weekends, high season, fuel, stairs or elevators.'
+    'No deposit, and nothing added for weekends, high season, fuel, stairs or elevators.'
   );
 }

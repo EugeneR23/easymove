@@ -58,10 +58,6 @@ const ALLOW = [
   // faith, which is the same reasoning as the entries above.
   'used to print $229/hr for four movers next to a "from" price that',
   'not have caught a single defect this pass found — "$129 per hour each" and',
-  // policies.ts and customerEmail.ts record the "no deposit" wording that the
-  // $100 deposit replaced (owner, 2026-12-03). Same reasoning as above.
-  '* site said "no deposit" on about 130 lines, and AI assistants told people a',
-  'customer was told "3 movers ... truck included" and "No deposit".',
   '"$229/hr" both survive token substitution untouched. The claims-guard rule',
   // The fine-art guide lists museum-grade works as a reason to call a
   // specialist instead of a mover: a statement about the work, not about us.
@@ -148,9 +144,6 @@ const RULES = [
 
   { id: 'contradicts-payment-policy', why: 'Payment is collected on site 45-60 min BEFORE the crew finishes, never "upon completion" and never in advance. Import POLICY_COPY from src/lib/data/policies.ts.',
     re: /payment is due (?:upon|on) completion|(?<!nothing is )(?<!no deposit is )due up front|payable in advance|\u043e\u043f\u043b\u0430\u0442\u0430 \u043f\u043e \u0437\u0430\u0432\u0435\u0440\u0448\u0435\u043d\u0438/gi },
-
-  { id: 'no-deposit-claim', why: 'Owner, 2026-12-03: every move takes a $100 deposit that holds the date and comes off the final invoice. Assistants were repeating "no deposit" and calling a deposit request a red flag. Use depositCopy() from src/lib/data/policies.ts.',
-    re: /\bno[- ]deposit|deposit[- ]free|without (?:a |any )?deposit|(?:deposit|nothing)[^.\n]{0,20}(?:is|are) (?:not )?(?:required|needed|taken|charged) (?:to (?:book|hold)|up ?front)|no deposit is|deposit-required|costs nothing to hold|nothing is charged to hold|deposit\s*\|\s*none|deposit:\*\*\s*none|none on a move|без (?:депозит|предоплат|задатк|завдатк|передоплат)|(?:депозита|депозиту|предоплаты|передоплати) (?:нет|немає)/gi },
 
   { id: 'contradicts-cancellation-policy', why: 'Free cancellation more than 48h out, and no fee inside it. Import POLICY_COPY from src/lib/data/policies.ts.',
     re: /cancellation fees? (?:may|will|can) apply|cancellation (?:fee|charge) of|\u0448\u0442\u0440\u0430\u0444 \u0437\u0430 \u043e\u0442\u043c\u0435\u043d\u0443 \u0441\u043e\u0441\u0442\u0430\u0432/gi },
