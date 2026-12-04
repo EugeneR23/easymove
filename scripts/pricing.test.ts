@@ -4,6 +4,7 @@
  * Local hourly pricing, plus the rule added 2026-09-18: nothing crossing a state
  * line, and nothing long-distance at all, may come back carrying a dollar figure.
  */
+import { stairsFee } from '../src/lib/data/policies';
 import {
   calculatePricing,
   estimateLocalDistance,
@@ -147,14 +148,21 @@ check('minimum invoice $516 / $716 / $876 by crew',
   minInvoice(2) === 516 && minInvoice(3) === 716 && minInvoice(4) === 876,
   `${minInvoice(2)}/${minInvoice(3)}/${minInvoice(4)}`);
 
-// ── 6. Stairs cost time, not a fee ────────────────────────────────────────────
-console.log('\n[6] Stairs = hours, never a fee');
-const stairsInv: QuoteInventory = { ...inventory, hasStairs: true, stairsFlights: 2 };
-const stairsMove = calculatePricing({ moveType: 'local', estimatedDistance: 0, fromCity: 'Miami', toCity: 'Miami', inventory: stairsInv, addons });
-const flatMove   = calculatePricing({ moveType: 'local', estimatedDistance: 0, fromCity: 'Miami', toCity: 'Miami', inventory, addons });
-check('no access fee for stairs', stairsMove.accessFee === 0, stairsMove.accessFee);
-check('stairs add estimated hours (+1h for 2 flights)', stairsMove.estimatedHours === flatMove.estimatedHours + 1, stairsMove.estimatedHours);
-check('stairs raise labour, not fees', stairsMove.laborRate > flatMove.laborRate, stairsMove.laborRate);
+// ── 6. Stairs: free to the 2nd floor, then $25 per mover per floor ───────────
+// Owner, 2026-12-04. Until then stairs were +0.5 h per flight and no fee.
+console.log('\n[6] Stairs = fee by floor, no added hours');
+const at = (floor: number, crewSize: 2 | 3 | 4 = 2) => calculatePricing({
+  moveType: 'local', estimatedDistance: 0, fromCity: 'Miami', toCity: 'Miami',
+  inventory: { ...inventory, crewSize, hasStairs: floor > 1, stairsFlights: floor - 1 }, addons });
+const flatMove = at(1);
+check('2nd floor: no fee', at(2).accessFee === 0, at(2).accessFee);
+check('2nd floor: no added hours', at(2).estimatedHours === flatMove.estimatedHours, at(2).estimatedHours);
+check('3rd floor, 2 movers: +$50', at(3).accessFee === 50, at(3).accessFee);
+check('4th floor, 3 movers: +$150', at(4, 3).accessFee === 150, at(4, 3).accessFee);
+check('stairs fee is in the total', at(3).total === flatMove.total + 50, `${at(3).total} vs ${flatMove.total}`);
+check('stairs add no hours on any floor', at(4, 3).estimatedHours === at(1, 3).estimatedHours, at(4, 3).estimatedHours);
+check('stairsFee(floor, crew) agrees', stairsFee(1, 4) === 0 && stairsFee(2, 4) === 0 && stairsFee(3, 4) === 100 && stairsFee(5, 2) === 150,
+  `${stairsFee(3, 4)}/${stairsFee(5, 2)}`);
 
 // ── 7. Drive time is billed only when the route is actually known ─────────────
 // Every check below failed against the code that shipped before 2026-08-24.

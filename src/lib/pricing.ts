@@ -1,4 +1,5 @@
 import type { MoveType, HomeSize, CrewSize, QuoteInventory, QuoteAddons, QuotePricing, QuoteMode } from '@/types';
+import { stairsFee } from './data/policies';
 
 // ─── Rate Tables ──────────────────────────────────────────────────────────────
 // Updated 2026-08-24 per Evgenii's rate card. Two changes from 2026-07-30:
@@ -9,8 +10,8 @@ import type { MoveType, HomeSize, CrewSize, QuoteInventory, QuoteAddons, QuotePr
 //     2 movers → $129, 3 → $179, 4 → $219.
 // Unchanged: still a separate line item on every estimate, with fuel, tolls and
 // mileage inside it; never scaled by distance and never folded into the hourly
-// rate. No weekend or seasonal surcharge. Stairs and long carries cost TIME
-// (extra estimated hours), never a fee.
+// rate. No weekend or seasonal surcharge. Long carries cost TIME. Stairs, since
+// 2026-12-04, are a fee by floor: see STAIRS in lib/data/policies.
 export const HOURLY_RATE: Record<CrewSize, number>  = { 2: 129, 3: 179, 4: 219 };
 export const MIN_HOURS = 3;
 /**
@@ -51,8 +52,6 @@ export function normalizeMoveType(raw: unknown): MoveType {
 export const TRUCK_FEE: Record<CrewSize, number> = { 2: 129, 3: 179, 4: 219 };
 /** Smallest possible invoice for a crew: the 3-hour minimum plus that crew's truck. */
 export const minInvoice = (crew: CrewSize): number => MIN_HOURS * HOURLY_RATE[crew] + TRUCK_FEE[crew];
-// Stairs are billed as time, not a fee: each flight adds carry time per crew day
-export const STAIRS_EXTRA_HOURS_PER_FLIGHT = 0.5;
 
 // ─── South Florida city coordinates ──────────────────────────────────────────
 // [miles_north, miles_east] from a reference point near Homestead
@@ -253,10 +252,10 @@ export function calculatePricing(input: PricingInput): QuotePricing {
   // coordinator is told; the guess is never billed.
   let distanceConfirmed = true;
 
-  // Stairs cost time, not a fee — extra carry hours added to the labour estimate
-  const stairsHours = inventory.hasStairs
-    ? (inventory.stairsFlights ?? 1) * STAIRS_EXTRA_HOURS_PER_FLIGHT
-    : 0;
+  // Owner, 2026-12-04: stairs are a fee by floor (policies.ts STAIRS), no longer
+  // +0.5 h per flight. stairsFlights is floor minus one, as Step2 sets it.
+  const walkUpFloor = inventory.hasStairs ? (inventory.stairsFlights ?? 1) + 1 : 1;
+  const stairsHours = 0;
 
   switch (moveType) {
     case 'local':
@@ -313,9 +312,10 @@ export function calculatePricing(input: PricingInput): QuotePricing {
   }
 
   // ── 2. Access ─────────────────────────────────────────────────────────────
-  // No stairs fee, no elevator fee, no long-carry fee — access conditions are
-  // already priced into estimatedHours above. accessFee stays for type compat.
-  const accessFee = 0;
+  // Stairs: a fee from the 3rd floor up, per mover per floor (policies.ts).
+  // No elevator fee, no long-carry fee. Only where a crew actually carries:
+  // a packing job has no stairs fee, and an unpriced job has no money at all.
+  const accessFee = moveType === 'local' || moveType === 'office' ? stairsFee(walkUpFloor, crew) : 0;
 
   // ── 3. Add-ons ────────────────────────────────────────────────────────────
   let addonsFee = 0;

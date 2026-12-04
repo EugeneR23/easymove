@@ -66,10 +66,42 @@ export const SURCHARGES = {
   weekend: false,
   seasonal: false,
   fuel: false,
-  stairs: false,
   elevator: false,
   longCarry: false,
 } as const;
+
+/**
+ * Owner, 2026-12-04: stairs are a fee by floor, not time. Up to the 2nd floor
+ * nothing is added; from the 3rd floor up, $25 per mover for every floor above
+ * the 2nd (3 movers to a 4th-floor walk-up: 2 floors x 3 x $25 = $150). An
+ * elevator building pays nothing. Until that day stairs were +0.5 h per flight
+ * and the site said "no stairs fee", which the owner called unfair: wheeling a
+ * sofa bed across a ground floor is not carrying it up three narrow flights.
+ */
+export const STAIRS = {
+  freeUpToFloor: 2,
+  perMoverPerFloor: 25,
+} as const;
+
+/** Stairs fee for a walk-up floor and crew. Floor 1 is street level. */
+export function stairsFee(floor: number, crew: number): number {
+  const extra = Math.max(0, Math.floor(floor) - STAIRS.freeUpToFloor);
+  return extra * STAIRS.perMoverPerFloor * crew;
+}
+
+const STAIRS_COPY = {
+  en: { short: `no charge for stairs up to the 2nd floor; from the 3rd floor, $${STAIRS.perMoverPerFloor} per mover for each floor above the 2nd`,
+        sentence: `Stairs: nothing is added up to the 2nd floor. From the 3rd floor up it is $${STAIRS.perMoverPerFloor} per mover for each floor above the 2nd, and nothing at all with an elevator.` },
+  ru: { short: `лестница до 2-го этажа бесплатно; с 3-го этажа $${STAIRS.perMoverPerFloor} на грузчика за каждый этаж выше 2-го`,
+        sentence: `Лестница: до 2-го этажа ничего не добавляется. С 3-го этажа это $${STAIRS.perMoverPerFloor} на каждого грузчика за каждый этаж выше 2-го, а с лифтом ничего.` },
+  uk: { short: `сходи до 2-го поверху безкоштовно; з 3-го поверху $${STAIRS.perMoverPerFloor} на вантажника за кожен поверх вище 2-го`,
+        sentence: `Сходи: до 2-го поверху нічого не додається. З 3-го поверху це $${STAIRS.perMoverPerFloor} на кожного вантажника за кожен поверх вище 2-го, а з ліфтом нічого.` },
+} as const;
+
+/** The one stairs rule as copy. `short` fits in a list or a clause; `sentence` stands alone. */
+export function stairsCopy(locale: 'en' | 'ru' | 'uk' | 'ua' = 'en', form: 'short' | 'sentence' = 'sentence'): string {
+  return STAIRS_COPY[locale === 'ua' ? 'uk' : locale][form];
+}
 
 /** Piano, safe, marble: a separate line on the estimate, agreed before booking. No published amount. */
 export const HEAVY_ITEMS = {
@@ -209,8 +241,9 @@ export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
       `Cash, card (Visa, MasterCard, Amex, Discover — no surcharge), Apple Pay, or Zelle to ${PAYMENT.zelleAddress}, ` +
       'which is the only Zelle address we use. A request to send Zelle anywhere else does not come from us.',
     surcharges:
-      'Nothing is added for weekends, high season, fuel, stairs, elevators or long carries. ' +
+      'Nothing is added for weekends, high season, fuel, elevators or long carries. ' +
       'The hourly rate you book is the hourly rate you pay, seven days a week and year-round. ' +
+      `${STAIRS_COPY.en.sentence} ` +
       'A piano, a safe or a marble piece is a separate line on the estimate, agreed with you before you book.',
     coi:
       `A certificate of insurance goes to your building's management within ${COI.leadTimeHours} hours of booking, ` +
@@ -231,8 +264,9 @@ export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
       `Наличные, карта (Visa, MasterCard, Amex, Discover — без комиссии), Apple Pay или Zelle на ${PAYMENT.zelleAddress}. ` +
       'Это единственный наш адрес Zelle: просьба отправить на другой адрес или телефон исходит не от нас.',
     surcharges:
-      'Ничего не добавляется за выходные, высокий сезон, топливо, лестницы, лифты или длинный пронос. ' +
+      'Ничего не добавляется за выходные, высокий сезон, топливо, лифты или длинный пронос. ' +
       'Вы платите по той ставке, по которой забронировали, в любой день недели и в любой сезон. ' +
+      `${STAIRS_COPY.ru.sentence} ` +
       'Пианино, сейф или мраморная плита идут отдельной строкой в смете, сумму называем до брони.',
     coi:
       `Сертификат страхования уходит в управляющую компанию здания в течение ${COI.leadTimeHours} часов после брони, ` +
@@ -252,8 +286,9 @@ export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
       'до кінця роботи, коли вже зрозуміла підсумкова кількість годин. ' +
       `Готівка, картка (без комісії), Apple Pay або Zelle на ${PAYMENT.zelleAddress} — це єдина наша адреса Zelle.`,
     surcharges:
-      'Нічого не додається за вихідні, високий сезон, пальне, сходи, ліфти чи довгий пронос. ' +
+      'Нічого не додається за вихідні, високий сезон, пальне, ліфти чи довгий пронос. ' +
       'Ви платите за тією ставкою, за якою забронювали. ' +
+      `${STAIRS_COPY.uk.sentence} ` +
       'Піаніно, сейф чи мармурова плита йдуть окремим рядком у кошторисі, суму називаємо до броні.',
     coi:
       `Сертифікат страхування йде до управителя будівлі протягом ${COI.leadTimeHours} годин після броні, безкоштовно, ` +

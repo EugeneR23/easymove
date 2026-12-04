@@ -12,6 +12,7 @@ import type { CostPageData } from '@/lib/data/costPages';
 import { SITE_URL as siteUrl } from '@/lib/site';
 import { orgRef } from '@/lib/seo/schema';
 import { lastModified } from '@/lib/seo/lastmod';
+import { stairsCopy } from '@/lib/data/policies';
 
 /**
  * "How much do movers cost in {city}?" — the template behind every
@@ -56,7 +57,7 @@ const UI = {
     sizes: ['Studio', '1 bedroom', '2 bedrooms', '3 bedrooms', '4+ bedrooms'],
     crews: ['2 movers', '2 movers', '2–3 movers', '3 movers', '3–4 movers'],
     factorsTitle: (c: string) => `What moves the price in ${c}`,
-    factorsIntro: 'None of these are fees — there is no stairs fee, elevator fee, long-carry fee or fuel surcharge here. They cost time, and that time belongs in the written estimate before move day.',
+    factorsIntro: `There is no elevator fee, long-carry fee or fuel surcharge here. Those cost time, and that time belongs in the written estimate before move day. ${stairsCopy('en')}`,
     faqTitle: (c: string) => `${c} moving cost FAQ`,
     related: 'Related:', pricingLink: 'full pricing page with a worked example',
     cityLink: (c: string) => `${c} movers`, miamiLink: 'Miami moving costs',
@@ -82,7 +83,7 @@ const UI = {
     sizes: ['Студия', '1 спальня', '2 спальни', '3 спальни', '4+ спальни'],
     crews: ['2 грузчика', '2 грузчика', '2–3 грузчика', '3 грузчика', '3–4 грузчика'],
     factorsTitle: (c: string) => `Что влияет на сумму в ${c}`,
-    factorsIntro: 'Ничего из этого не является сбором: у нас нет платы за лестницы, лифт, длинный пронос или топливо. Это время, и оно попадает в письменную смету до дня переезда, а не в счёт после.',
+    factorsIntro: `У нас нет платы за лифт, длинный пронос или топливо. Это время, и оно попадает в письменную смету до дня переезда, а не в счёт после. ${stairsCopy('ru')}`,
     faqTitle: (c: string) => `Вопросы о ценах — ${c}`,
     related: 'Ещё:', pricingLink: 'полная страница цен с разбором примера',
     cityLink: (c: string) => `грузчики в ${c}`, miamiLink: 'цены на переезд в Майами',
@@ -108,7 +109,7 @@ const UI = {
     sizes: ['Студія', '1 спальня', '2 спальні', '3 спальні', '4+ спальні'],
     crews: ['2 вантажники', '2 вантажники', '2–3 вантажники', '3 вантажники', '3–4 вантажники'],
     factorsTitle: (c: string) => `Що впливає на суму в ${c}`,
-    factorsIntro: 'Нічого з цього не є збором: у нас немає плати за сходи, ліфт, довге перенесення чи пальне. Це час, і він потрапляє у письмовий кошторис до дня переїзду, а не в рахунок після.',
+    factorsIntro: `У нас немає плати за ліфт, довге перенесення чи пальне. Це час, і він потрапляє у письмовий кошторис до дня переїзду, а не в рахунок після. ${stairsCopy('ua')}`,
     faqTitle: (c: string) => `Питання про ціни — ${c}`,
     related: 'Ще:', pricingLink: 'повна сторінка цін із розбором прикладу',
     cityLink: (c: string) => `вантажники в ${c}`, miamiLink: 'ціни на переїзд у Маямі',

@@ -9,7 +9,7 @@ import Button from '@/components/ui/Button';
 import { CheckCircle, X, Phone, Shield, Clock, AlertCircle } from 'lucide-react';
 import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice } from '@/lib/pricing';
 import { bandHours, bandCrew, bandRange } from '@/lib/pricingCopy';
-import { POLICY_COPY } from '@/lib/data/policies';
+import { POLICY_COPY, stairsCopy } from '@/lib/data/policies';
 import { alternatesFor } from '@/lib/seo/routes';
 import { lastModified } from '@/lib/seo/lastmod';
 import { TWITTER_CARD_URL, ogCard } from '@/lib/seo/og';
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Moving Costs in South Florida — Transparent Pricing',
-    description: 'From $129/hr with a 3-hour minimum plus a matching truck fee per day. No fuel surcharge, no stairs fee.',
+    description: 'From $129/hr with a 3-hour minimum plus a matching truck fee per day. No fuel surcharge, no weekend surcharge.',
     images: [TWITTER_CARD_URL],
   },
 };
@@ -84,7 +84,7 @@ const FACTORS = [
   },
   {
     title: 'Building access',
-    body: 'Stairs, long carries and freight elevators cost time, not fees. A high-rise with a single freight elevator and a 2-hour window takes more hours than a walk-up with a driveway — we put those hours in the estimate before move day, not after. Tell us about access up front and the estimate will be accurate.',
+    body: `Long carries and freight elevators cost time, not fees. A high-rise with a single freight elevator and a 2-hour window takes more hours than a walk-up with a driveway — we put those hours in the estimate before move day, not after. ${stairsCopy('en')} Tell us about access up front and the estimate will be accurate.`,
   },
   {
     title: 'Packing scope',
@@ -123,7 +123,7 @@ const PRICING_FAQS = [
   },
   {
     q: 'Are there fuel, stairs, or heavy-item fees?',
-    a: 'Fuel and stairs: no. There is no fuel surcharge, no stairs fee, no elevator fee and no long carry fee. On an hourly job those things cost time, not extra fees, so they are priced into the hours we estimate. Tell us about stairs, long carries and freight elevator rules up front and the estimate will be accurate. If we find out on move day, the hours go up, but the rate never changes. Heavy items are different: a piano, safe or marble piece is a separate line on the estimate, agreed before you book.',
+    a: `Fuel: no. There is no fuel surcharge, no elevator fee and no long carry fee. On an hourly job those things cost time, not extra fees, so they are priced into the hours we estimate. ${stairsCopy('en')} Tell us about stairs, long carries and freight elevator rules up front and the estimate will be accurate. If we find out on move day, the hours go up, but the rate never changes. Heavy items are different: a piano, safe or marble piece is a separate line on the estimate, agreed before you book.`,
   },
   {
     q: 'When and how do I pay?',
@@ -240,7 +240,7 @@ export default function PricingPage() {
               ${HOURLY_RATE[2]}/hour for 2 movers or ${HOURLY_RATE[3]}/hour for 3, with a 3-hour minimum, plus a truck fee per day at the same figure as the crew rate. A typical 1-bedroom runs $516–$774 all-in.
             </p>
             <p className="text-gray-400 text-sm leading-relaxed max-w-2xl mx-auto mb-8">
-              The rate is locked before we start and never changes on move day. No fuel surcharge, no stairs fee, nothing on the invoice you didn&rsquo;t approve first.{' '}
+              The rate is locked before we start and never changes on move day. No fuel surcharge, no weekend surcharge, nothing on the invoice you didn&rsquo;t approve first.{' '}
               <Link href="/moving-cost" className="text-gold underline">See worked examples by route</Link>.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
@@ -340,7 +340,7 @@ export default function PricingPage() {
             <div className="mt-6 flex items-start gap-3 text-xs text-gray-500 max-w-3xl">
               <AlertCircle size={14} className="text-gold shrink-0 mt-0.5" />
               <p className="leading-relaxed">
-                Every range is the same arithmetic: hours × hourly rate, plus the truck at that same crew rate. Buildings with strict elevator windows, 4th-floor walk-ups, or heavy specialty pieces add hours and push the upper end of the band. We put those hours in your written estimate before booking.
+                Every range is the same arithmetic: hours × hourly rate, plus the truck at that same crew rate. Buildings with strict elevator windows or heavy specialty pieces add hours and push the upper end of the band. We put those hours in your written estimate before booking. {stairsCopy('en')}
               </p>
             </div>
           </div>
@@ -464,7 +464,7 @@ export default function PricingPage() {
                 },
                 {
                   title: 'The lines on your estimate are the only lines on your invoice.',
-                  desc: 'No fuel surcharge, no stairs fee, no elevator fee, no long carry fee. Nothing appears that you did not already see and approve.',
+                  desc: `No fuel surcharge, no elevator fee, no long carry fee, and ${stairsCopy('en', 'short')}. Nothing appears that you did not already see and approve.`,
                 },
                 {
                   title: 'You pay for hours worked.',

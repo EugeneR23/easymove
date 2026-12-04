@@ -26,14 +26,12 @@ export default function QuoteSummary({ quote, data, embedded = false }: Props) {
   const hasPrice  = pricing.quoteMode === 'priced';
 
   // ── Labor label ────────────────────────────────────────────────────────────
-  // Stairs are billed as time, never a fee — when present, the extra carry
-  // hours are already inside estimatedHours, so the label says so.
+  // Stairs are a separate line since 2026-12-04 (policies.ts STAIRS), not hours.
   // Drive time between the two addresses is billable on an hourly job, so it is
   // inside estimatedHours too. Naming both keeps the label honest about what the
   // hours are made of.
   const travelHours = pricing.travelHours ?? 0;
   const inclusions = [
-    data.inventory.hasStairs ? 'stairs' : null,
     travelHours > 0 ? `${travelHours}h drive` : null,
   ].filter(Boolean);
   const stairsNote = inclusions.length > 0 ? ` (incl. ${inclusions.join(' + ')} time)` : '';
@@ -72,6 +70,10 @@ export default function QuoteSummary({ quote, data, embedded = false }: Props) {
       value: pricing.truckFee,
     } : null,
     pricing.travelFee > 0 ? { label: travelLabel, value: pricing.travelFee } : null,
+    pricing.accessFee > 0 ? {
+      label: `Stairs, ${(data.inventory.stairsFlights ?? 1) + 1}${['th', 'st', 'nd', 'rd'][(data.inventory.stairsFlights ?? 1) + 1] ?? 'th'} floor walk-up`,
+      value: pricing.accessFee,
+    } : null,
     ...addonLines,
     pricing.discount  > 0 ? { label: 'Discount', value: -pricing.discount } : null,
   ].filter(Boolean) as { label: string; value: number }[];

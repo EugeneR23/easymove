@@ -10,6 +10,7 @@ import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice } from '@/lib/pricing';
 import { alternatesFor } from '@/lib/seo/routes';
 import { lastModified } from '@/lib/seo/lastmod';
 import { ogCard } from '@/lib/seo/og';
+import { stairsCopy } from '@/lib/data/policies';
 
 const siteUrl = 'https://www.easy-move-florida.com';
 
@@ -51,8 +52,8 @@ const TOTALS = [
 
 const HIDDEN_FEES = [
   { fee: 'Fuel surcharge', us: false, note: 'Fuel, tolls and mileage are inside the truck fee.' },
-  { fee: 'Stairs fee per flight', us: false, note: 'Stairs cost time, so they are priced into the estimated hours.' },
-  { fee: 'Elevator fee', us: false, note: 'Same — a freight elevator window costs hours, not a fee.' },
+  { fee: 'Stairs above the 2nd floor', us: true, note: stairsCopy('en') },
+  { fee: 'Elevator fee', us: false, note: 'A freight elevator window costs hours, not a fee.' },
   { fee: 'Long carry fee', us: false, note: 'Same. Tell us the distance up front and the estimate is accurate.' },
   { fee: 'Heavy item line (piano, safe, marble)', us: true, note: 'A piano, safe or marble piece is a separate line on the estimate, agreed before you book.' },
   { fee: 'Weekend surcharge', us: false, note: 'The rate is the same seven days a week.' },
@@ -75,7 +76,7 @@ const FAQS = [
   },
   {
     q: 'What hidden fees do moving companies add in Miami?',
-    a: 'The common ones are a fuel surcharge, a per-flight stairs fee, an elevator or long-carry fee, and weekend or peak-season percentage uplifts. None of those exist here: the two lines on a local invoice are labour and the truck fee, and a piano, safe or marble piece is a separate line on the estimate, agreed before you book. Ask any mover you are comparing to send the estimate in writing with every line named — the ones that add fees on move day are usually the ones who will not.',
+    a: `The common ones are a fuel surcharge, an elevator or long-carry fee, and weekend or peak-season percentage uplifts. None of those exist here: the two lines on most local invoices are labour and the truck fee, and a piano, safe or marble piece is a separate line on the estimate, agreed before you book. ${stairsCopy('en')} Ask any mover you are comparing to send the estimate in writing with every line named — the ones that add fees on move day are usually the ones who will not.`,
   },
   {
     q: 'Do movers charge more on weekends or in summer in Miami?',

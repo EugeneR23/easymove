@@ -1,4 +1,4 @@
-import { arrivalPromise } from './policies';
+import { arrivalPromise, stairsCopy, stairsFee } from './policies';
 import { SERVICE_SCOPE } from './scope';
 
 export interface CityData {
@@ -495,7 +495,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'Young Circle & Downtown Walk-Ups',
-        body: 'The apartments around Young Circle and along Hollywood Blvd are often walk-ups with street loading. Stairs cost time, not surcharges — the rate stays $129 or $179 per hour, and the crew brings shoulder straps and door protection sized for older stairwells.',
+        body: `The apartments around Young Circle and along Hollywood Blvd are often walk-ups with street loading. The rate stays $129 or $179 per hour, with ${stairsCopy('en', 'short')}. The crew brings shoulder straps and door protection sized for older stairwells.`,
       },
     ],
     faqs: [
@@ -577,7 +577,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'How does pricing work for a Coconut Grove move?',
-        a: "Expect $645–$1,253 all-in for a typical 2-bedroom Grove home — that's 4–6 hours at $129/hr (2 movers) or $179/hr (3 movers), 3-hour minimum, plus the truck on its own estimate line, charged per day at that crew's rate ($129 with two movers, $179 with three) (fuel, tolls, and mileage included in it). A 1-bedroom runs 3–5 hours: $516–$774. Stairs, long carries from narrow streets, and elevator waits cost time, not fees — they're priced into the hours we estimate. Estate-sized moves get a custom written estimate.",
+        a: `Expect $645–$1,253 all-in for a typical 2-bedroom Grove home — that's 4–6 hours at $129/hr (2 movers) or $179/hr (3 movers), 3-hour minimum, plus the truck on its own estimate line, charged per day at that crew's rate ($129 with two movers, $179 with three) (fuel, tolls, and mileage included in it). A 1-bedroom runs 3–5 hours: $516–$774. Long carries from narrow streets and elevator waits cost time, not fees — they're priced into the hours we estimate. ${stairsCopy('en')} Estate-sized moves get a custom written estimate.`,
       },
       {
         q: 'Do you serve Coral Gables and Brickell as well?',
@@ -787,7 +787,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'Older walk-ups have no elevator',
-        body: 'Many older South Beach buildings are walk-ups with no elevator. Landings are tight, stairwells turn hard, and a queen box spring often will not make the corner. We measure before we quote, bring wardrobe boxes and disassembly tools, and add crew rather than hours where a third mover makes the carry faster. There is no stairs fee on our estimate. Stairs cost time, and time is already in the number you were quoted.',
+        body: `Many older South Beach buildings are walk-ups with no elevator. Landings are tight, stairwells turn hard, and a queen box spring often will not make the corner. We measure before we quote, bring wardrobe boxes and disassembly tools, and add crew rather than hours where a third mover makes the carry faster. ${stairsCopy('en')}`,
       },
       {
         title: 'Certificates of insurance, issued free',
@@ -814,7 +814,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'My building is a 1940s walk-up with three flights. Is there a stairs charge?',
-        a: 'No. We do not charge for stairs, elevators or long carries; a piano, safe or marble piece is a separate line on the estimate, agreed before you book. Stairs and carries cost time, and the time is already built into the hours we estimate for you. What we do instead is look at your stairwell before quoting - a turn that a sofa cannot make changes the plan, not the rate. Sometimes the cheaper answer is three movers at $179 an hour rather than two at $129 taking twice as long.',
+        a: `Yes, at that height. ${stairsCopy('en')} Three flights up is the 4th floor, so that is $${stairsFee(4, 2)} with two movers or $${stairsFee(4, 3)} with three. We do not charge for elevators or long carries; a piano, safe or marble piece is a separate line on the estimate, agreed before you book. What we do instead is look at your stairwell before quoting - a turn that a sofa cannot make changes the plan, not the rate. Sometimes the cheaper answer is three movers at $179 an hour rather than two at $129 taking twice as long.`,
       },
       {
         q: 'How much does it cost to move within Miami Beach?',
@@ -936,7 +936,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'What the hours actually cost',
-        body: 'Two movers are $129 per hour for the crew; three movers $179; four movers $219. Three-hour minimum, then 15-minute increments. The smallest invoice possible is $516 with a two-man crew. A typical NMB one-bedroom finishes between $516 and $774, a two-bedroom between $645 and $1,253, a three-bedroom house between $1,253 and $1,611. Nothing extra for stairs, weekends or fuel, and no deposit to book the date. A piano, safe or marble piece is a separate line on the estimate, agreed before you book.',
+        body: `Two movers are $129 per hour for the crew; three movers $179; four movers $219. Three-hour minimum, then 15-minute increments. The smallest invoice possible is $516 with a two-man crew. A typical NMB one-bedroom finishes between $516 and $774, a two-bedroom between $645 and $1,253, a three-bedroom house between $1,253 and $1,611. Nothing extra for weekends or fuel, and no deposit to book the date. ${stairsCopy('en')} A piano, safe or marble piece is a separate line on the estimate, agreed before you book.`,
       },
       {
         title: 'Traffic on 163rd Street and Biscayne',
@@ -958,7 +958,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'Do you charge for stairs in a walk-up building?',
-        a: 'No. There is no stairs fee, no elevator fee and no long-carry fee anywhere on our estimates; a piano, safe or marble piece is a separate line, agreed before you book. Stairs and carries cost time, and the time is already priced into the hours we quote you. A second-floor walk-up with a straight run of stairs may cost nothing extra at all; one with a hard landing turn may add an hour. We tell you which when we survey, not after.',
+        a: `Only above the 2nd floor. ${stairsCopy('en')} There is no elevator fee and no long-carry fee anywhere on our estimates; a piano, safe or marble piece is a separate line, agreed before you book. We tell you the total when we survey, not after.`,
       },
       {
         q: 'How far in advance should I book?',
@@ -1030,7 +1030,7 @@ export const CITIES: CityData[] = [
     faqs: [
       {
         q: 'What does a three-bedroom house in Pembroke Pines usually cost to move?',
-        a: 'Most three-bedroom houses here run six to eight hours with three movers, which is $1,253 to $1,611 including the truck. Three movers are $179 per hour and the truck is billed at $179 for the day as its own line. A four-bedroom or larger house is generally $1,611 to $2,327. The variables that move you inside that range are the carry distance from the truck to your door, stairs in a two-storey townhouse, and how much of the garage is coming.',
+        a: 'Most three-bedroom houses here run six to eight hours with three movers, which is $1,253 to $1,611 including the truck. Three movers are $179 per hour and the truck is billed at $179 for the day as its own line. A four-bedroom or larger house is generally $1,611 to $2,327. The variables that move you inside that range are the carry distance from the truck to your door and how much of the garage is coming.',
       },
       {
         q: 'My community requires a certificate of insurance. How fast can you send one?',
@@ -1038,7 +1038,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'The truck cannot reach my door in Silver Lakes. Do you charge extra for the walk?',
-        a: 'No. There is no long-carry fee and no stairs fee on our estimates; a piano, safe or marble piece is a separate line, agreed before you book. A long walk costs time, and time is already what you are paying for at the hourly rate. What we do is measure that walk before quoting, so the hours we give you reflect it. Where the run is very long we bring extra equipment or park a smaller vehicle closer and shuttle, which usually costs less in hours than carrying the whole load by hand.',
+        a: 'No. There is no long-carry fee on our estimates; a piano, safe or marble piece is a separate line, agreed before you book. A long walk costs time, and time is already what you are paying for at the hourly rate. What we do is measure that walk before quoting, so the hours we give you reflect it. Where the run is very long we bring extra equipment or park a smaller vehicle closer and shuttle, which usually costs less in hours than carrying the whole load by hand.',
       },
       {
         q: 'Can you work inside a 55+ community’s move-in window?',
@@ -1132,7 +1132,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'Do you charge for stairs, heavy items or a long walk from the truck?',
-        a: 'Not for stairs, elevators or a long walk, and a piano, safe or marble piece is a separate line on the estimate, agreed before you book. There is no weekend, seasonal or fuel surcharge either. Stairs and carries cost time, and time is already what the hourly rate covers, so we build them into the estimated hours instead of adding lines at the end. Three movers are $179 per hour, four are $219, three-hour minimum, then 15-minute increments. The rate is locked at booking.',
+        a: `Not for elevators or a long walk, and a piano, safe or marble piece is a separate line on the estimate, agreed before you book. ${stairsCopy('en')} There is no weekend, seasonal or fuel surcharge either. Carries cost time, and time is already what the hourly rate covers, so we build them into the estimated hours instead of adding lines at the end. Three movers are $179 per hour, four are $219, three-hour minimum, then 15-minute increments. The rate is locked at booking.`,
       },
       { ...SERVICE_SCOPE.en.faq },
       {
@@ -1193,7 +1193,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'What the price does and does not include',
-        body: 'Two movers are $129 an hour, three $179, four $219, and the truck is billed per day at the same figure as the crew - $179 with three movers - shown as its own line. After the three-hour minimum we bill in 15-minute increments. There is no weekend, seasonal or fuel surcharge, and no stairs or long-carry fee. Crews work in English and Russian, and there is a Russian version of this page.',
+        body: `Two movers are $129 an hour, three $179, four $219, and the truck is billed per day at the same figure as the crew - $179 with three movers - shown as its own line. After the three-hour minimum we bill in 15-minute increments. There is no weekend, seasonal or fuel surcharge, and no long-carry fee. ${stairsCopy('en')} Crews work in English and Russian, and there is a Russian version of this page.`,
       },
     ],
     faqs: [
@@ -1207,7 +1207,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'What does a three-bedroom Coral Springs home cost to move?',
-        a: 'Six to eight hours with three movers is typical, which is $1,253 to $1,611 including the truck. Three movers are $179 an hour and the truck is a separate daily line at $179. A two-bedroom townhouse more often lands between $645 and $1,253. The garage, the number of stairs and the carry distance from the truck decide where you sit in the range, which is why we look at all three before writing the estimate.',
+        a: 'Six to eight hours with three movers is typical, which is $1,253 to $1,611 including the truck. Three movers are $179 an hour and the truck is a separate daily line at $179. A two-bedroom townhouse more often lands between $645 and $1,253. The garage and the carry distance from the truck decide where you sit in the range, which is why we look at both before writing the estimate.',
       },
       {
         q: 'Do you move the contents of the garage and the shed?',
@@ -1267,7 +1267,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'Welleby houses are a truck-access question, not a stairs question',
-        body: 'Single-family streets in Welleby and Springtree usually take a full-size truck, but cul-de-sacs, low branches and narrow swale strips catch people out. Before we schedule we look at your street and driveway by map and by a short video you send from your phone. If the approach is tight we bring a 16-footer or plan a short shuttle. There is no stairs fee and no long-carry fee — access affects the hours, and the hours are in the estimate.',
+        body: 'Single-family streets in Welleby and Springtree usually take a full-size truck, but cul-de-sacs, low branches and narrow swale strips catch people out. Before we schedule we look at your street and driveway by map and by a short video you send from your phone. If the approach is tight we bring a 16-footer or plan a short shuttle. There is no long-carry fee — access affects the hours, and the hours are in the estimate.',
       },
       {
         title: 'Sawgrass traffic decides your start time',
@@ -1297,7 +1297,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'Is there an extra charge for stairs or a long carry from visitor parking?',
-        a: 'No. Stairs, elevators and long carries from visitor parking do not have their own fees on our estimates; a piano, safe or marble piece is a separate line, agreed before you book. Stairs and carries cost time, and time is already priced into the estimated hours. That is why we ask about the walk from the loading area to your door before quoting - a 200-foot carry across a parking lot is a real difference in hours, and we would rather show it in the estimate than surprise you with a line item.',
+        a: `Not for the carry. Elevators and long carries from visitor parking do not have their own fees on our estimates; a piano, safe or marble piece is a separate line, agreed before you book. ${stairsCopy('en')} A long carry costs time, and time is already priced into the estimated hours. That is why we ask about the walk from the loading area to your door before quoting - a 200-foot carry across a parking lot is a real difference in hours, and we would rather show it in the estimate than surprise you with a line item.`,
       },
       {
         q: 'What does a typical Sunrise move cost?',
@@ -1349,7 +1349,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'Downtown lofts often have one narrow interior stair',
-        body: 'Apartments above the shopfronts on and around the Avenue frequently have a single stair, a turn at the landing and no elevator at all. Sofas and king mattresses have to be measured against that turn rather than against the doorway. We ask for photos of the stairwell and the landing before quoting, plan hoisting or disassembly if needed, and staff the job so nobody is carrying alone. Stairs cost time, which is in the estimate, not a fee.',
+        body: `Apartments above the shopfronts on and around the Avenue frequently have a single stair, a turn at the landing and no elevator at all. Sofas and king mattresses have to be measured against that turn rather than against the doorway. We ask for photos of the stairwell and the landing before quoting, plan hoisting or disassembly if needed, and staff the job so nobody is carrying alone. ${stairsCopy('en')}`,
       },
       {
         title: 'Barrier island buildings run on dock and elevator windows',
@@ -1387,7 +1387,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'What if my loft has a narrow stair and no elevator?',
-        a: 'Common on and around the Avenue, and workable. Send photos of the stair, the landing turn and the doorway before we quote. We measure large pieces against the turn rather than the door, plan disassembly or a balcony hoist where that is the only way, and add crew so the carry stays safe. There is no stairs fee. A tight stair shows up as more estimated hours, which you see in writing beforehand.',
+        a: `Common on and around the Avenue, and workable. Send photos of the stair, the landing turn and the doorway before we quote. We measure large pieces against the turn rather than the door, plan disassembly or a balcony hoist where that is the only way, and add crew so the carry stays safe. ${stairsCopy('en')}`,
       },
       {
         q: 'Can you hold my things between closings?',
@@ -1470,7 +1470,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'The visitor parking is a long way from my villa. Is there a surcharge?',
-        a: 'No. Long carries, stairs and elevators carry no separate fee with us; a piano, safe or marble piece is a separate line on the estimate, agreed before you book. Carries and stairs cost time, and time is what the estimate is built from. So we would rather know about the 250-foot walk from vendor parking in advance, because that is the difference between an accurate quoted range and a bad surprise. A photo or a map pin of where the truck can actually stop is enough for us to price it properly.',
+        a: 'No. Long carries and elevators carry no separate fee with us; a piano, safe or marble piece is a separate line on the estimate, agreed before you book. Carries cost time, and time is what the estimate is built from. So we would rather know about the 250-foot walk from vendor parking in advance, because that is the difference between an accurate quoted range and a bad surprise. A photo or a map pin of where the truck can actually stop is enough for us to price it properly.',
       },
       {
         q: 'What will a two-bedroom in Boynton Beach cost?',
@@ -1546,7 +1546,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'Is there an extra charge for stairs or a long carry?',
-        a: 'No. Stairs, elevators and long carries do not have their own fees on our estimates; a piano, safe or marble piece is a separate line, agreed before you book. Stairs and carries cost time, and time is already priced into the estimated hours. That is why we ask about access before quoting: we would rather show it in the estimate than surprise you with a line item.',
+        a: `Not for a long carry. Elevators and long carries do not have their own fees on our estimates; a piano, safe or marble piece is a separate line, agreed before you book. ${stairsCopy('en')} A long carry costs time, and time is already priced into the estimated hours. That is why we ask about access before quoting: we would rather show it in the estimate than surprise you with a line item.`,
       },
       {
         q: 'What does a typical Dania Beach move cost?',
@@ -1581,7 +1581,7 @@ export const CITIES: CityData[] = [
       },
       {
         title: 'Houses are a truck-access question, not a stairs question',
-        body: 'A house with a driveway usually takes a full-size truck, but cul-de-sacs, gates and low branches catch people out. Before we schedule we look at your street by map and by a short video you send from your phone. If the approach is tight we bring a smaller truck or plan a short shuttle. There is no stairs fee and no long-carry fee — access affects the hours, and the hours are in the estimate.',
+        body: 'A house with a driveway usually takes a full-size truck, but cul-de-sacs, gates and low branches catch people out. Before we schedule we look at your street by map and by a short video you send from your phone. If the approach is tight we bring a smaller truck or plan a short shuttle. There is no long-carry fee — access affects the hours, and the hours are in the estimate.',
       },
       {
         title: 'Community rules come first',
@@ -1607,7 +1607,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'Is there an extra charge for stairs or a long carry?',
-        a: 'No. Stairs, elevators and long carries do not have their own fees on our estimates; a piano, safe or marble piece is a separate line, agreed before you book. Stairs and carries cost time, and time is already priced into the estimated hours. That is why we ask about access before quoting.',
+        a: `Not for a long carry. Elevators and long carries do not have their own fees on our estimates; a piano, safe or marble piece is a separate line, agreed before you book. ${stairsCopy('en')} A long carry costs time, and time is already priced into the estimated hours. That is why we ask about access before quoting.`,
       },
       {
         q: 'What does a typical Miramar move cost?',
@@ -1668,7 +1668,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'Is there an extra charge for stairs or a long carry?',
-        a: 'No. Stairs and long carries do not have their own fees on our estimates; a piano, safe or marble piece is a separate line, agreed before you book. Stairs and carries cost time, and time is already priced into the estimated hours.',
+        a: `Not for a long carry. Long carries do not have their own fees on our estimates; a piano, safe or marble piece is a separate line, agreed before you book. ${stairsCopy('en')} A long carry costs time, and time is already priced into the estimated hours.`,
       },
       {
         q: 'Do you speak Russian?',
@@ -1796,7 +1796,7 @@ export const CITIES: CityData[] = [
       },
       {
         q: 'Is there an extra charge for stairs or a long carry?',
-        a: 'No. Stairs, elevators and long carries do not have their own fees on our estimates; a piano, safe or marble piece is a separate line, agreed before you book. Stairs and carries cost time, and time is already priced into the estimated hours.',
+        a: `Not for a long carry. Elevators and long carries do not have their own fees on our estimates; a piano, safe or marble piece is a separate line, agreed before you book. ${stairsCopy('en')} A long carry costs time, and time is already priced into the estimated hours.`,
       },
       {
         q: 'Do you speak Russian?',
@@ -1845,7 +1845,7 @@ export const CITIES: CityData[] = [
     faqs: [
       {
         q: 'How much does a Brickell condo move cost?',
-        a: 'A Brickell one-bedroom typically runs $516–$774 and a two-bedroom $645–$1,253. That is 3–6 hours at $129 per hour with 2 movers or $179 with 3, a 3-hour minimum, and the truck on its own line, charged per day at the crew rate. Elevator waits and long carries cost time, never a fee. There is no deposit, and no surcharge for weekends or stairs.',
+        a: 'A Brickell one-bedroom typically runs $516–$774 and a two-bedroom $645–$1,253. That is 3–6 hours at $129 per hour with 2 movers or $179 with 3, a 3-hour minimum, and the truck on its own line, charged per day at the crew rate. Elevator waits and long carries cost time, never a fee. There is no deposit, and no surcharge for weekends.',
       },
       {
         q: 'Will you send the certificate of insurance to my building?',

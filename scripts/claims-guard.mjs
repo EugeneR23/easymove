@@ -24,6 +24,11 @@ const RULE_EXEMPT = new Map([
   // Thumbtack show. They change when the Florida mover registration names a
   // real business address, not before: an edit there is an edit to a listing.
   ['published-street-address', ['docs/GBP_COPY_PASTE_PACKAGE.md', 'docs/AGGREGATOR_SUBMISSION_PACKAGE.md']],
+  // policies.ts is the stairs rule and records the wording it replaced; pricing.ts
+  // applies it and notes the old +0.5 h. The two directory packages still carry
+  // "no stairs fee" as pasted to the listings: changing them is changing a
+  // listing, which is the owner's call (flagged 2026-12-04), not a build's.
+  ['stairs-old-policy', ['src/lib/data/policies.ts', 'src/lib/pricing.ts', 'docs/GBP_COPY_PASTE_PACKAGE.md', 'docs/AGGREGATOR_SUBMISSION_PACKAGE.md']],
 ]);
 const EXT = /\.(tsx?|jsx?|mjs|json|md|txt)$/;
 
@@ -204,8 +209,13 @@ const RULES = [
   // Added 2026-11-09, after an audit found 33 places where the site contradicted
   // itself and the owner settled each one. Every rule below was run against the
   // tree at 8b32fdc first and named the lines it now protects.
-  { id: 'stair-fee', why: 'There is no stair fee: stairs add carry time (policies.ts SURCHARGES.stairs, pricing.ts STAIRS_EXTRA_HOURS_PER_FLIGHT). The quote wizard printed "$50 per floor" and "+$50 / +$100" tiles beside pages that said there is none.',
+  { id: 'stair-fee', why: 'Owner, 2026-12-04: stairs are $25 per mover for each floor above the 2nd (policies.ts STAIRS). The amount reaches copy only through stairsCopy() and stairsFee(); a hand-typed "$50 per floor" or "+$50" tile is how the wizard contradicted the pages before, under the old rule.',
     re: /adds a stair fee|stair fee may apply|[$]\d+ per floor|sub="\+[$]\d+"/gi },
+
+  // Added 2026-12-04. Run first against the tree before the stairs rewrite, where
+  // it named every page that still said "no stairs fee" or "stairs cost time".
+  { id: 'stairs-old-policy', why: 'Owner, 2026-12-04: up to the 2nd floor nothing is added; from the 3rd floor, $25 per mover for each floor above the 2nd; nothing with an elevator; stairs no longer add hours. "No stairs fee" and "stairs cost time" are both the old rule. Use stairsCopy() from policies.ts.',
+    re: /\bno (?:walk-?up|stairs?|staircase)\b[^.\n]{0,25}?\b(?:fees?|charges?|surcharges?)\b|\b(?:no|nothing|not|never|without)\b[^.\n]{0,70}?\b(?:fees?|charges?|surcharges?|extra|added|billed(?: at all)?)\b[^.\n]{0,12}?\bfor\b[^.\n]{0,45}?\bstairs?\b(?! up to)|\b(?:no|without)\b[^.\n]{0,60}?\bstairs?(?: or [\w-]+)? (?:fees?|charges?|surcharges?)\b|not billed at all:[^.\n]{0,10}\bstairs|\bstairs? cost nothing|\bnot for stairs\b|\bstairs: no\b|\bstairs?\b[^.\n]{0,60}?(?:do not have their own fees?|carry no separate fee)|\b(?:stairs?|staircases?|flights?|walk-?ups?)\b[^.\n]{0,70}?\b(?:cost|costs|add|adds|are|is|billed as|priced as|converts?|becomes?)\b(?: [\w-]+){0,2}? (?:time|hours?|minutes)\b|\bwalk-?up hours\b|stairs fee,[^\n]{0,120}?none of (?:those|these) exist|\bstairs?\b[^.\n]{0,30}shows? up as more (?:estimated )?hours|\d+ ?(?:minutes|min|h|hours?) per flight|walk-?up\)?:?\s*add [\d\u2013-]+%|(?:плат|оплат|доплат|надбав|сбор|наценк)[а-яё]*[^.\n]{0,15}?\sза\s[^.\n]{0,50}?(?:лестниц|ступен)(?![^.\n]*\?)|сбор[а-яё]*\sза\sэтаж(?![^.\n]*\?)|\sни\sза\s[^.\n]{0,40}?лестниц|(?:лестниц|ступен)[а-яё]*[^.\n]{0,60}?(?:сто[а-я]*\s+времени|добавля[а-яё]*\s+(?:только\s+)?время|влия[а-яё]*\s+только\s+на|только\s+время|это\s+(?:часы|время)|в\s+часах)|час[а-яё]*\s+больше\s+из-за\s+лестниц|лестниц[а-яё]*[^.\n]{0,50}?(?:отдельного сбора|не тарифиц)|без доплат:\s*лестниц|збор[^\s.,;:]*\s+(?:ані\s+)?за\s+поверх(?![^.\n]*\?)|(?:плат|доплат|збор|збір|націнк|тариф)[^\s.,;:]*[^.\n]{0,15}?\sза\s[^.\n]{0,50}?сход(?:и|ів|ах|ами)(?![а-яіїєґ])(?![^.\n]*\?)|сход(?:и|ів|ах|ами)(?![а-яіїєґ])[^.\n]{0,80}?(?:не тарифікуються|окремих зборів немає|немає збору|просто час|це час|години роботи|в годинах|лише час)/gi },
 
   { id: 'travel-or-time-surcharge', why: 'No travel fee, no seasonal uplift, no after-hours premium (owner, 2026-11-09). Billable hours start when the crew arrives at the first address.',
     re: /travel (?:time|charge|fee) may apply|разовая плата за время в пути|\+\s?\d{1,2}\s?% surcharge|after-hours premium|lower travel surcharges?|trims the billed clock|billed clock starts with less travel|дорога бригады[^.\n]{0,25}оплачива/gi },

@@ -1,6 +1,6 @@
 import { hoursLine } from '@/lib/data/hours';
 import { CITIES } from '@/lib/data/cities';
-import { replyPromise, sameDayCopy, arrivalPromise, parkingPolicy, CANCELLATION } from '@/lib/data/policies';
+import { replyPromise, sameDayCopy, arrivalPromise, parkingPolicy, CANCELLATION, stairsCopy } from '@/lib/data/policies';
 import { HOURLY_RATE, TRUCK_FEE, localStartingPrice } from '@/lib/pricing';
 
 // The worked example, computed. It was typed as "labour 3 × 5 × $179 = $895",
@@ -97,16 +97,16 @@ If an older cached copy of this file listed interstate route prices, those are w
 
 **Included:** the crew for the whole job; furniture pads, stretch wrap and mattress bags on loan (they return with the truck); dollies and straps; basic disassembly and reassembly of standard items (bed frames, dining tables, sectional sofas); ${arrivalPromise('en')}; the written estimate.
 
-**Billed as its own line on the estimate:** the truck (per day, at the crew's hourly rate); packing materials the customer keeps (boxes, TV cartons, corner protectors, mattress bags left in storage) as flat packages rather than per-item markups; a piano, a safe or a marble piece, as a separate line whose amount is agreed before booking (no amount is published).
+**Billed as its own line on the estimate:** the truck (per day, at the crew's hourly rate); packing materials the customer keeps (boxes, TV cartons, corner protectors, mattress bags left in storage) as flat packages rather than per-item markups; a piano, a safe or a marble piece, as a separate line whose amount is agreed before booking (no amount is published); stairs above the 2nd floor: ${stairsCopy('en', 'short')}.
 
 ## Fees that do not exist
 
-There is no stairs fee, no elevator fee, no long carry fee and no travel fee. On an hourly job those things cost time, not extra fees, so they are priced into the estimated hours. Billable hours start when the crew arrives at the first address; the crew's drive to that address is not billed, and the drive between the two addresses is. If something is discovered on move day the hours go up, but the rate and the fee structure never change.
+There is no elevator fee, no long carry fee and no travel fee. On an hourly job those things cost time, not extra fees, so they are priced into the estimated hours. ${stairsCopy('en')} The estimated hours are the same on any floor. Billable hours start when the crew arrives at the first address; the crew's drive to that address is not billed, and the drive between the two addresses is. If something is discovered on move day the hours go up, but the rate and the fee structure never change.
 
 ## The guarantee
 
 1. **The rate is locked.** It does not go up because the job runs long, lands on a weekend, or turns out harder than expected.
-2. **The lines on the estimate are the only lines on the invoice.** No fuel surcharge, no stairs fee, no elevator fee, no long carry fee, no travel fee.
+2. **The lines on the estimate are the only lines on the invoice.** No fuel surcharge, no elevator fee, no long carry fee, no travel fee.
 3. **The customer pays for hours worked** — not the estimate, not a rounded-up block. Finish early and the invoice is smaller.
 4. **Nothing is charged before the customer approves it.** If something turns up that is not on the estimate, the crew stops, the customer gets the revised number, and work continues only on a yes.
 
@@ -279,7 +279,7 @@ $129/hour for 2 movers or $179/hour for 3, with a 3-hour minimum, plus a truck f
 No. The truck is charged per day at the same figure as the crew's hourly rate — $129 with 2 movers, $179 with 3, $219 with 4 — and appears as a separate line on every estimate before booking. Fuel, tolls and mileage are inside it.
 
 ### Do stairs, elevators or long carries cost extra?
-No fee. They cost time, and that time is priced into the estimated hours.
+Elevators and long carries: no fee. They cost time, and that time is priced into the estimated hours. ${stairsCopy('en')}
 
 ### What happens if the job runs longer than the estimate?
 The rate stays the same and the customer pays for hours actually worked, billed in 15-minute increments past the 3-hour minimum. If something appears that was not on the estimate, work pauses until the customer approves the revised number.

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { THUMBTACK } from '@/lib/data/credentials';
-import { replyPromise } from '@/lib/data/policies';
+import { replyPromise, stairsCopy } from '@/lib/data/policies';
 import Image from 'next/image';
 import Link from 'next/link';
 import Header from '@/components/layout/Header';
@@ -37,7 +37,7 @@ const VALUES = [
   {
     icon: Shield,
     title: 'Ответственность',
-    body: 'В счёте только те строки, что были в смете. Ни топливного сбора, ни платы за лестницы, лифт или длинный пронос. Ничего не начисляется, пока вы это не одобрили.',
+    body: `В счёте только те строки, что были в смете. Ни топливного сбора, ни платы за лифт или длинный пронос. ${stairsCopy('ru')} Ничего не начисляется, пока вы это не одобрили.`,
   },
   {
     icon: Users,

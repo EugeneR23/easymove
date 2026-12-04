@@ -118,7 +118,7 @@ const NO_FEES = [
     note: 'We do not charge to issue the certificate.',
   },
   {
-    fee: 'An elevator fee, a stairs fee or a long-carry fee',
+    fee: 'An elevator fee or a long-carry fee',
     us: false,
     note: 'None of these exist here. On an hourly job those things cost time, and that time is already in the estimated hours.',
   },

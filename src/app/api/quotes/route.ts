@@ -282,7 +282,7 @@ export async function POST(req: NextRequest) {
             ${quote.pricing.truckFee > 0 ? row(quote.pricing.isLongDistance ? 'Linehaul (truck · fuel · driver)' : 'Truck fee', `$${quote.pricing.truckFee}`) : ''}
             ${(quote.pricing.travelHours ?? 0) > 0 ? row('Drive time (inside labour)', `${quote.pricing.travelHours}h — ~${quote.pricing.travelMiles} mi · ~${quote.pricing.travelMinutes} min`) : ''}
             ${quote.pricing.distanceConfirmed === false && !quote.pricing.isLongDistance ? row('⚠ Distance', 'City not recognised — mileage NOT verified and NOT billed. Confirm the route before quoting.') : ''}
-            ${quote.pricing.accessFee > 0 ? row('Access fee', `$${quote.pricing.accessFee}`) : ''}
+            ${quote.pricing.accessFee > 0 ? row('Stairs fee', `$${quote.pricing.accessFee}`) : ''}
             ${quote.pricing.addonsFee > 0 ? row('Add-ons fee', `$${quote.pricing.addonsFee}`) : ''}
             ${quote.pricing.discount > 0 ? row('Discount', `-$${quote.pricing.discount}`) : ''}
             ${row('Est. hours', `${quote.pricing.estimatedHours} hrs`)}

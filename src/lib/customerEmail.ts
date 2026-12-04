@@ -9,7 +9,7 @@
  * Nothing is typed by hand, so the email cannot promise what the site does not.
  */
 import { sendEmail, senderVerified, customerFromEmail } from './notify';
-import { CANCELLATION, COI, PAYMENT, replyPromise } from './data/policies';
+import { CANCELLATION, COI, PAYMENT, replyPromise, stairsCopy } from './data/policies';
 import { PHONE } from './data/contact';
 
 export type CustomerLocale = 'en' | 'ru' | 'ua';
@@ -33,6 +33,14 @@ export interface ConfirmationInput {
   ref: string;
 }
 
+/**
+ * Owner, 2026-12-04: the confirmation no longer says "No deposit". $99 holds the
+ * date and comes off the invoice, the figure every estimate since 2026-12-02 uses
+ * (Krystyna, Ruben). The site itself still says "No deposit" by the owner's
+ * choice of 2026-12-03; this email is where the booking payment is first named.
+ */
+const BOOKING_PAYMENT = 99;
+
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
@@ -51,16 +59,26 @@ function copy(i: ConfirmationInput) {
           : `Предварительный расчёт: <b>${money(est.total)}</b> — ${est.crewSize} упаковщика, около ${est.estimatedHours} ч работы. Материалы для упаковки считаются отдельно. Итоговую сумму координатор подтвердит письменно.`)
         : est && i.mode === 'priced'
         ? (ua
-          ? `Попередній розрахунок: <b>${money(est.total)}</b> — ${est.crewSize} вантажники, близько ${est.estimatedHours} год, трак включено. Остаточну суму координатор підтвердить письмово.`
-          : `Предварительный расчёт: <b>${money(est.total)}</b> — ${est.crewSize} грузчика, около ${est.estimatedHours} ч, грузовик включён. Итоговую сумму координатор подтвердит письменно.`)
+          ? `Попередній розрахунок: <b>${money(est.total)}</b>, ${est.crewSize} вантажники, близько ${est.estimatedHours} год, трак включено. Це відправна точка з форми: важкі меблі й реальний обсяг можуть її змінити, тому остаточну суму координатор підтвердить письмово, коли побачить фото або коротке відео. Нам краще одразу назвати реальну цифру, ніж низьку, яка росте в день переїзду.`
+          : `Предварительный расчёт: <b>${money(est.total)}</b>, ${est.crewSize} грузчика, около ${est.estimatedHours} ч, грузовик включён. Это отправная точка из формы: тяжёлая мебель и реальный объём могут её изменить, поэтому итоговую сумму координатор подтвердит письменно, когда увидит фото или короткое видео. Нам лучше сразу назвать реальную цифру, чем низкую, которая растёт в день переезда.`)
         : i.mode === 'custom'
           ? (ua ? 'Далекі переїзди по Флориді рахуємо вручну: письмовий кошторис протягом 24 годин.' : 'Дальние переезды по Флориде считаем вручную: письменная смета в течение 24 часов.')
           : i.mode === 'referral'
             ? (ua ? 'Ми не перевозимо між штатами. Відповімо й підкажемо перевізника з потрібною ліцензією.' : 'Мы не перевозим между штатами. Ответим и подскажем перевозчика с нужной лицензией.')
             : '',
       facts: ua
-        ? [i.packing ? 'Матеріали для пакування оплачуються під час бронювання й зараховуються в підсумковий рахунок.' : 'Депозиту на переїзд немає.', `Скасування безкоштовне більш ніж за ${CANCELLATION.freeNoticeHours} години.`, 'Без доплат за вихідні, сходи й ліфт.', `COI для будинку — безкоштовно протягом ${COI.leadTimeHours} годин.`]
-        : [i.packing ? 'Материалы для упаковки оплачиваются при брони и засчитываются в итоговый счёт.' : 'Депозита на переезд нет.', `Отмена бесплатно больше чем за ${CANCELLATION.freeNoticeHours} часа.`, 'Без доплат за выходные, лестницы и лифт.', `COI для здания — бесплатно в течение ${COI.leadTimeHours} часов.`],
+        ? [
+            'Кожну статтю витрат ми називаємо до бронювання: ставка бригади, трак, матеріали, сходи. Ви платите за фактично відпрацьовані години, і більше нічого не додається.',
+            `Дату закріплюють $${BOOKING_PAYMENT} або вартість пакувальних матеріалів, якщо вони потрібні для вашого переїзду. Ми зателефонуємо, щоб уточнити всі деталі. Ця сума йде в підсумковий рахунок і повертається при скасуванні більш ніж за ${CANCELLATION.freeNoticeHours} годин, за вирахуванням уже куплених матеріалів.`,
+            `Без доплат за вихідні й ліфт, ${stairsCopy('ua', 'short')}.`,
+            `COI для будинку безкоштовно, протягом ${COI.leadTimeHours} годин.`,
+          ]
+        : [
+            'Каждую статью расходов мы называем до брони: ставка бригады, грузовик, материалы, лестница. Вы платите за фактически отработанные часы, и больше ничего не добавляется.',
+            `Дату закрепляют $${BOOKING_PAYMENT} или стоимость упаковочных материалов, если они нужны для вашего переезда. Мы перезвоним, чтобы уточнить все детали. Эта сумма идёт в итоговый счёт и возвращается при отмене больше чем за ${CANCELLATION.freeNoticeHours} часов, за вычетом уже купленных материалов.`,
+            `Без доплат за выходные и лифт, ${stairsCopy('ru', 'short')}.`,
+            `COI для здания бесплатно, в течение ${COI.leadTimeHours} часов.`,
+          ],
       questions: ua ? `Питання? Телефон або WhatsApp: ${PHONE.display}` : `Вопросы? Телефон или WhatsApp: ${PHONE.display}`,
       sign: ua ? 'Євгеній Романов, Easy Move Florida' : 'Евгений Романов, Easy Move Florida',
       ref: 'Номер заявки',
@@ -73,17 +91,17 @@ function copy(i: ConfirmationInput) {
     estimate: est && i.mode === 'priced' && i.packing
       ? `Your preliminary estimate: <b>${money(est.total)}</b> — ${est.crewSize} packers, about ${est.estimatedHours} hours of packing. Packing materials are quoted separately. A coordinator confirms the final figure in writing.`
       : est && i.mode === 'priced'
-      ? `Your preliminary estimate: <b>${money(est.total)}</b> — ${est.crewSize} movers, about ${est.estimatedHours} hours, truck included. A coordinator confirms the final figure in writing.`
+      ? `Your preliminary estimate: <b>${money(est.total)}</b>, ${est.crewSize} movers, about ${est.estimatedHours} hours, truck included. This is a starting point from the form: heavy furniture and the real volume can change it, so a coordinator confirms the final figure in writing once we see photos or a short video. We would rather give you the real number now than a low one that grows on the day.`
       : i.mode === 'custom'
         ? 'Long-distance moves inside Florida are quoted by hand: a written quote within 24 hours.'
         : i.mode === 'referral'
           ? 'We do not move across state lines. We will reply and point you to a properly licensed carrier.'
           : '',
     facts: [
-      i.packing ? 'Packing materials are paid at booking and credited in full on your final invoice.' : 'No deposit on a move.',
-      `Free cancellation more than ${CANCELLATION.freeNoticeHours} hours ahead.`,
-      'No surcharges for weekends, stairs or elevators.',
-      `Certificate of insurance for your building — free, within ${COI.leadTimeHours} hours.`,
+      'Every charge is named before you book: crew rate, truck, materials, stairs. You pay for the hours actually worked, and nothing else is added.',
+      `Your date is held with $${BOOKING_PAYMENT}, or with the cost of packing materials if your move needs them; we will call you to go over the details. It comes off your final invoice and is refunded if you cancel more than ${CANCELLATION.freeNoticeHours} hours ahead, less any materials already bought.`,
+      `No extra fees for weekends or elevators, and ${stairsCopy('en', 'short')}.`,
+      `Certificate of insurance for your building, free, within ${COI.leadTimeHours} hours.`,
     ],
     questions: `Questions? Call or WhatsApp ${PHONE.display}`,
     sign: 'Evgenii Romanov, Easy Move Florida',

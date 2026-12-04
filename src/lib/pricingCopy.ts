@@ -23,6 +23,7 @@
  */
 import { HOURLY_RATE, TRUCK_FEE, MIN_HOURS, PACKING_HOURLY_RATE, CREW_SIZES } from './pricing';
 import type { CrewSize } from '@/types';
+import { stairsCopy } from './data/policies';
 
 export type CopyLocale = 'en' | 'ru' | 'ua';
 
@@ -96,6 +97,7 @@ export function offerDescription(): string {
     `A ${MIN_HOURS}-hour minimum, then 15-minute increments. ` +
     `The truck is its own line at the same daily figure as the crew rate ` +
     `($${TRUCK_FEE[2]}, $${TRUCK_FEE[3]}, $${TRUCK_FEE[4]}). ` +
-    'No deposit, and nothing added for weekends, high season, fuel, stairs or elevators.'
+    'No deposit, and nothing added for weekends, high season, fuel or elevators. ' +
+    stairsCopy('en')
   );
 }

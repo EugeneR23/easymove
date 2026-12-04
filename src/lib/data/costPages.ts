@@ -1,5 +1,6 @@
 import { hoursSentence } from './hours';
 import { SERVICE_SCOPE } from './scope';
+import { stairsCopy, stairsFee } from './policies';
 
 /**
  * "How much do movers cost in {city}?" page content.
@@ -55,7 +56,7 @@ export const COST_PAGES: CostPageData[] = [
   cityName: 'Fort Lauderdale',
   citySlug: 'fort-lauderdale-movers',
   metaDescription: 'Fort Lauderdale movers cost $129–$219/hr with a 3-hour minimum and no hidden fees. Real local rates, no deposit. Call or WhatsApp 786-305-1844 for a quote.',
-  answer: 'Easy Move Florida charges $129/hour for 2 movers or $179/hour for 3 in Fort Lauderdale, with a 3-hour minimum, plus a truck fee per day that matches the crew rate. Expect the hours, not the rate, to vary: canal-side streets where a smaller truck may be needed, Las Olas towers with their own dock and elevator bookings, and drawbridges on the route can all add time. A typical two-bedroom in Fort Lauderdale finishes between $645 and $1,253 all-in, and there are no weekend, fuel, or stairs surcharges on top.',
+  answer: `Easy Move Florida charges $129/hour for 2 movers or $179/hour for 3 in Fort Lauderdale, with a 3-hour minimum, plus a truck fee per day that matches the crew rate. Expect the hours, not the rate, to vary: canal-side streets where a smaller truck may be needed, Las Olas towers with their own dock and elevator bookings, and drawbridges on the route can all add time. A typical two-bedroom in Fort Lauderdale finishes between $645 and $1,253 all-in, and there are no weekend or fuel surcharges on top. ${stairsCopy('en')}`,
   intro: 'Fort Lauderdale pricing is simple to state and easy to predict once you know how your address loads. Two movers cost $129 per hour, three cost $179, four cost $219, and the truck is billed per day at the same figure as the crew rate: $129 with two movers, $179 with three, $219 with four. Every job carries a three-hour minimum, after which time is billed in 15-minute increments. There is no deposit, cancellation is free more than 48 hours before the move, and a certificate of insurance for your building is free within 24 hours of booking. The variable is hours, and in Fort Lauderdale hours are set by water: canals decide truck size, bridges decide timing, and tower docks decide when you can start.',
   accessFactors: [
     {
@@ -103,7 +104,7 @@ export const COST_PAGES: CostPageData[] = [
     },
     {
       q: 'What is included in the hourly rate?',
-      a: 'The crew, blankets, wrap, tape, dollies, tools, furniture disassembly and reassembly, and all the loading work. The truck is the one separate line, billed per day at the crew rate. There are no charges for stairs, long carries, weekends, or fuel; when access is hard we quote more hours, not more fees. A piano, safe or marble piece is a separate line on the estimate, agreed before you book. Packing service is separate, from $99 per hour for two packers.',
+      a: `The crew, blankets, wrap, tape, dollies, tools, furniture disassembly and reassembly, and all the loading work. The truck is the one separate line, billed per day at the crew rate. There are no charges for long carries, weekends, or fuel; when access is hard we quote more hours, not more fees. ${stairsCopy('en')} A piano, safe or marble piece is a separate line on the estimate, agreed before you book. Packing service is separate, from $99 per hour for two packers.`,
     },
   ],
 },
@@ -133,7 +134,7 @@ export const COST_PAGES: CostPageData[] = [
     },
     {
       title: 'Older low-rise condos',
-      body: 'The mid-century two- and three-story buildings scattered between Federal Highway and the beach often have one small passenger elevator or none. Stairs cost nothing as a fee, but a walk-up third floor adds minutes to every carry, so we quote it as time and usually recommend three movers over two.',
+      body: `The mid-century two- and three-story buildings scattered between Federal Highway and the beach often have one small passenger elevator or none. ${stairsCopy('en')} On a walk-up we usually recommend three movers over two.`,
     },
   ],
   faqs: [
@@ -155,7 +156,7 @@ export const COST_PAGES: CostPageData[] = [
     },
     {
       q: 'What does the hourly rate cover?',
-      a: 'Everything except the truck line: the crew, wrapping materials, blankets, dollies, disassembly and reassembly, loading and unloading. The truck bills per day at the same figure as your crew rate, $129 alongside two movers or $179 alongside three. There are no weekend, fuel, or stair charges; a piano, safe or marble piece is a separate line on the estimate, agreed before you book. After the three-hour minimum billing moves in 15-minute steps.',
+      a: `Everything except the truck line: the crew, wrapping materials, blankets, dollies, disassembly and reassembly, loading and unloading. The truck bills per day at the same figure as your crew rate, $129 alongside two movers or $179 alongside three. There are no weekend or fuel charges; a piano, safe or marble piece is a separate line on the estimate, agreed before you book. ${stairsCopy('en')} After the three-hour minimum billing moves in 15-minute steps.`,
     },
     {
       q: 'How do I get an exact number instead of a range?',
@@ -267,7 +268,7 @@ export const COST_PAGES: CostPageData[] = [
     },
     {
       q: 'What is included, and what costs extra?',
-      a: 'Included: the crew, all wrapping and padding, dollies, floor protection, disassembly and reassembly, and the loading work itself. Billed separately: the truck day at your crew rate, packing from $99 per hour for two packers if you want us boxing, and storage from $200 per month. Not billed at all: stairs, long carries, fuel, weekends. A piano, safe or marble piece is a separate line on the estimate, agreed before you book.',
+      a: `Included: the crew, all wrapping and padding, dollies, floor protection, disassembly and reassembly, and the loading work itself. Billed separately: the truck day at your crew rate, packing from $99 per hour for two packers if you want us boxing, and storage from $200 per month. Not billed at all: long carries, fuel, weekends. A piano, safe or marble piece is a separate line on the estimate, agreed before you book. ${stairsCopy('en')}`,
     },
     {
       q: 'Does Sunny Isles building management need insurance paperwork from you?',
@@ -379,7 +380,7 @@ export const COST_PAGES: CostPageData[] = [
     },
     {
       q: 'Which fees should I expect on top of the hourly rate?',
-      a: 'From us, one line beyond labor: the truck day, billed at your crew rate. Wrapping, blankets, tools, dollies, disassembly, and reassembly live inside the hourly price, and there are no charges for stairs, long carries, weekends, or fuel. A piano, safe or marble piece is a separate line on the estimate, agreed before you book. Your community may have its own deposits or elevator fees payable to the association; those are theirs, not ours, and we flag them when we collect your building requirements.',
+      a: `From us, one line beyond labor: the truck day, billed at your crew rate. Wrapping, blankets, tools, dollies, disassembly, and reassembly live inside the hourly price, and there are no charges for long carries, weekends, or fuel. ${stairsCopy('en')} A piano, safe or marble piece is a separate line on the estimate, agreed before you book. Your community may have its own deposits or elevator fees payable to the association; those are theirs, not ours, and we flag them when we collect your building requirements.`,
     },
     {
       q: 'How should I get a Boca Raton quote that will hold?',
@@ -391,7 +392,7 @@ export const COST_PAGES: CostPageData[] = [
   slug: 'moving-cost-pembroke-pines',
   cityName: 'Pembroke Pines',
   citySlug: 'pembroke-pines-movers',
-  metaDescription: 'Pembroke Pines movers cost $129–$219/hr with a 3-hour minimum and no stair or long-carry fees. No deposit required. Call or WhatsApp 786-305-1844 to book.',
+  metaDescription: 'Pembroke Pines movers cost $129–$219/hr with a 3-hour minimum and no long-carry fees. No deposit required. Call or WhatsApp 786-305-1844 to book.',
   answer: 'Easy Move Florida charges $129/hour for 2 movers or $179/hour for 3 in Pembroke Pines, with a 3-hour minimum, plus a truck fee per day that matches the crew rate. Pembroke Pines spreads its housing across miles of master-planned communities, so the hidden variable is walking distance: from a townhouse door to visitor parking, from a gate to a cul-de-sac, from a 55+ building elevator to the lot. Short carries keep Pines moves near the bottom of their bands; long ones are billed as honest minutes, never as fees.',
   intro: 'Pricing a Pembroke Pines move starts with the usual arithmetic, $129 per hour for two movers, $179 for three, $219 for four, a three-hour minimum, and a truck day matching the crew rate, and then meets the city layout. Pines is horizontal: gated subdivisions off Pines Boulevard, townhouse rows with assigned parking, and large 55+ sections with their own movement rules. Trucks rarely struggle to reach the neighborhood; the question is how close they park to your actual door. A driveway at the threshold and a guest lot across the green are two different moves. We ask about that distance before quoting, because in this city the carry, not the drive, writes the estimate.',
   accessFactors: [
@@ -405,7 +406,7 @@ export const COST_PAGES: CostPageData[] = [
     },
     {
       title: 'Two-story layouts',
-      body: 'The classic Pines house is a two-story with bedrooms upstairs, and stairs are the slowest part of any carry. We charge no stair fee; a staircase simply converts to added minutes per trip, and on a full house those minutes are the argument for a third mover, whose rate difference is usually repaid in finishing earlier.',
+      body: `The classic Pines house is a two-story with bedrooms upstairs, and stairs are the slowest part of any carry. On a two-story house they add nothing to the bill (${stairsCopy('en', 'short')}), and on a full house the slow carry is the argument for a third mover, whose rate difference is usually repaid in finishing earlier.`,
     },
     {
       title: '55+ communities',
@@ -427,7 +428,7 @@ export const COST_PAGES: CostPageData[] = [
     },
     {
       q: 'Do stairs in a two-story Pines house cost extra?',
-      a: 'Not as a fee. Nothing on our price list charges for stairs or elevators. Stairs cost time: each upstairs bedroom adds minutes per carry, and a full two-story home typically runs an hour or so longer than the same volume on one level. We count that into the estimate, so the number you approve already contains your staircase.',
+      a: `No. In a two-story house the stairs add nothing. ${stairsCopy('en')} Nothing on our price list charges for elevators. A full house with bedrooms upstairs is still a slower carry, which is why we often suggest a third mover.`,
     },
     {
       q: 'What is the cheapest Pembroke Pines move possible?',
@@ -461,7 +462,7 @@ export const COST_PAGES: CostPageData[] = [
     },
     {
       title: 'Art Deco walk-ups',
-      body: 'The historic low-rises of South Beach and the MiMo district often have no elevator, tight switchback stairs, and doorways drawn for 1940s furniture. Large pieces come apart, get wrapped, and travel slowly; a third-floor walk-up can double the carry time of the same apartment at ground level. We count that honestly into the hours.',
+      body: `The historic low-rises of South Beach and the MiMo district often have no elevator, tight switchback stairs, and doorways drawn for 1940s furniture. Large pieces come apart, get wrapped, and travel slowly. ${stairsCopy('en')}`,
     },
     {
       title: 'Freight elevator scarcity in the towers',
@@ -479,7 +480,7 @@ export const COST_PAGES: CostPageData[] = [
     },
     {
       q: 'How much more does a third-floor Art Deco walk-up cost?',
-      a: 'There is no walk-up fee, only walk-up hours. As a rule, expect noticeably more time than a comparable elevator move, since stairs slow every carry and old doorways force disassembly. A one-bedroom that might finish near the minimum at ground level typically runs an extra hour or more from a third floor. We quote it from your video walkthrough, so the number is visible up front.',
+      a: `${stairsCopy('en')} So a third floor is $${stairsFee(3, 2)} with two movers or $${stairsFee(3, 3)} with three. Old doorways can still force disassembly, and we quote that from your video walkthrough, so the number is visible up front.`,
     },
     {
       q: 'When is the best time to cross the causeways with a moving truck?',
@@ -495,7 +496,7 @@ export const COST_PAGES: CostPageData[] = [
     },
     {
       q: 'Are there surcharges for beach addresses, weekends, or heavy furniture?',
-      a: 'None for beach addresses or weekends. The rate card has no zone pricing, no weekend or seasonal premium, no fuel line, and no charges for stairs or long carries. A piano, safe or marble piece is a separate line on the estimate, agreed before you book. Difficult access is priced as estimated hours you see before booking, not as fees after. The truck day at your crew rate is the only line beyond labor, and billing after the minimum moves in 15-minute increments.',
+      a: `None for beach addresses or weekends. The rate card has no zone pricing, no weekend or seasonal premium, no fuel line, and no charges for long carries. A piano, safe or marble piece is a separate line on the estimate, agreed before you book. ${stairsCopy('en')} Difficult access is priced as estimated hours you see before booking, not as fees after. The truck day at your crew rate is the only other line beyond labor, and billing after the minimum moves in 15-minute increments.`,
     },
   ],
 },
@@ -557,7 +558,7 @@ export const COST_PAGES_RU: CostPageData[] = [
     },
     {
       q: 'Берёте ли вы доплату за COI, бронирование лифта или высокий этаж?',
-      a: 'Нет. Страховой сертификат бесплатный, делаем его в течение 24 часов после бронирования и отправляем в менеджмент по их форме — во многих зданиях требуют лимиты в диапазоне $1–2 млн, точные требования вашего дома уточняем заранее. Переписка с офисом здания и бронирование лифта тоже входят в нашу работу. Отдельных сборов за этаж, лестницы или лифт у нас не бывает.',
+      a: `Нет. Страховой сертификат бесплатный, делаем его в течение 24 часов после бронирования и отправляем в менеджмент по их форме — во многих зданиях требуют лимиты в диапазоне $1–2 млн, точные требования вашего дома уточняем заранее. Переписка с офисом здания и бронирование лифта тоже входят в нашу работу. Отдельных сборов за лифт у нас не бывает. ${stairsCopy('ru')}`,
     },
     {
       q: 'Сколько стоит вывезти квартиру в хранение на лето?',
@@ -575,7 +576,7 @@ export const COST_PAGES_RU: CostPageData[] = [
   cityNameRu: 'Авентура',
   citySlug: 'ru/aventura-movers',
   metaDescription: 'Цены на переезд в Авентуре: $129/час за двух грузчиков, $179 за трёх, минимум 3 часа, трак за день. Без депозита и скрытых сборов. WhatsApp 786-305-1844.',
-  answer: 'Переезд в Авентуре с Easy Move Florida стоит $129 в час за двух грузчиков или $179 за трёх, минимум 3 часа, плюс трак за день по ставке бригады. Часы здесь съедает не квартира, а доступ: на въезде в закрытые комьюнити бригаду пускают только по списку, поданному заранее, а в башнях у Country Club Drive грузовой лифт работает по забронированным окнам. Двухкомнатная квартира в Авентуре обычно выходит в $645–$1,253, минимальный счёт — $516 за двоих. Доплат за выходные, топливо, лифт и лестницы нет.',
+  answer: `Переезд в Авентуре с Easy Move Florida стоит $129 в час за двух грузчиков или $179 за трёх, минимум 3 часа, плюс трак за день по ставке бригады. Часы здесь съедает не квартира, а доступ: на въезде в закрытые комьюнити бригаду пускают только по списку, поданному заранее, а в башнях у Country Club Drive грузовой лифт работает по забронированным окнам. Двухкомнатная квартира в Авентуре обычно выходит в $645–$1,253, минимальный счёт — $516 за двоих. Доплат за выходные, топливо и лифт нет. ${stairsCopy('ru')}`,
   intro: 'В Авентуре действует тот же прайс, что и по всей Южной Флориде: двое грузчиков $129 в час, трое $179, четверо $219, минимум три часа. Трак стоит отдельной строкой в смете, за день, по ставке бригады — при двух грузчиках это $129, при трёх $179, при четверых $219. После минимума время считается по 15 минут, так что за круглые часы вы не переплачиваете. Депозит мы не берём, отмена более чем за 48 часов бесплатная, COI для здания или ассоциации делаем за 24 часа после бронирования. Разница между $516 и $1,253 в Авентуре почти всегда объясняется одним: сколько времени бригада тратит между траком и вашей дверью — через КПП, паркинг, служебный вход и лифт.',
   accessFactors: [
     {
@@ -649,7 +650,7 @@ export const COST_PAGES_RU: CostPageData[] = [
     },
     {
       title: 'Старые дома у Three Islands Boulevard',
-      body: 'Возле Three Islands и Golden Isles много кондо семидесятых-восьмидесятых: узкие подъезды, небольшие лифты, парковка, рассчитанная на легковые машины. Крупная мебель в такой лифт не входит и идёт по лестнице, а это время. Отдельного сбора за лестницы у нас нет — просто в смете на такой адрес мы закладываем на час больше, чем на новую башню.',
+      body: 'Возле Three Islands и Golden Isles много кондо семидесятых-восьмидесятых: узкие подъезды, небольшие лифты, парковка, рассчитанная на легковые машины. Крупная мебель в такой лифт не входит и идёт по лестнице. В доме с лифтом лестница ничего не добавляет к счёту, даже если диван идёт по ней.',
     },
     {
       title: 'Сезонные квартиры и высокий сезон',
@@ -671,7 +672,7 @@ export const COST_PAGES_RU: CostPageData[] = [
     },
     {
       q: 'Какой минимальный счёт и из чего он складывается?',
-      a: 'Из трёх часов минимума и трака за день по ставке бригады. Двое грузчиков — $516, трое — $716, четверо — $876. Всё, что дольше минимума, считается шагами по 15 минут, и вы платите за фактическое время. Никаких сборов за лифт, лестницы или длинный пронос сверху не появляется: это время, а не отдельные строки. Пианино, сейф или мраморная вещь идут отдельной строкой в смете, о которой договариваемся до брони.',
+      a: `Из трёх часов минимума и трака за день по ставке бригады. Двое грузчиков — $516, трое — $716, четверо — $876. Всё, что дольше минимума, считается шагами по 15 минут, и вы платите за фактическое время. Никаких сборов за лифт или длинный пронос сверху не появляется: это время, а не отдельные строки. ${stairsCopy('ru')} Пианино, сейф или мраморная вещь идут отдельной строкой в смете, о которой договариваемся до брони.`,
     },
     {
       q: 'Можно заказать только упаковку, без перевозки?',
@@ -690,7 +691,7 @@ export const COST_PAGES_RU: CostPageData[] = [
   citySlug: 'ru/hollywood-movers',
   metaDescription: 'Сколько стоит переезд в Голливуде, Флорида: $129/час за двоих, $179 за троих, минимум 3 часа, трак за день. Без депозита. Звоните 786-305-1844.',
   answer: 'Переезд в Голливуде с Easy Move Florida стоит $129 в час за двух грузчиков или $179 за трёх, минимум 3 часа, плюс трак за день по ставке бригады. Наша бригада базируется в районе Голливуд - Форт-Лодердейл; дорога от базы до вашего первого адреса не оплачивается, часы идут с приезда бригады. Дом на материке, в Hollywood Hills или Emerald Hills, грузится прямо от двери и часто заканчивается по минимальному счёту в $516. Квартира в башне у Broadwalk добавляет лифт, служебный вход и пронос через лобби — обычно час-полтора сверху.',
-  intro: 'Прайс в Голливуде тот же, что везде: двое грузчиков $129 в час, трое $179, четверо $219, минимум три часа, дальше по 15 минут. Трак — отдельной строкой, за день, по ставке бригады. Ни выходные, ни сезон, ни топливо цену не двигают; нет и сборов за лестницы, лифт или длинный пронос, потому что всё это просто время, уже посчитанное в часах. Пианино, сейф или мраморная вещь идут отдельной строкой в смете, о которой договариваемся до брони. Дорога от нашей базы до вашего первого адреса не оплачивается.',
+  intro: `Прайс в Голливуде тот же, что везде: двое грузчиков $129 в час, трое $179, четверо $219, минимум три часа, дальше по 15 минут. Трак — отдельной строкой, за день, по ставке бригады. Ни выходные, ни сезон, ни топливо цену не двигают; нет и сборов за лифт или длинный пронос, потому что всё это просто время, уже посчитанное в часах. ${stairsCopy('ru')} Пианино, сейф или мраморная вещь идут отдельной строкой в смете, о которой договариваемся до брони. Дорога от нашей базы до вашего первого адреса не оплачивается.`,
   accessFactors: [
     {
       title: 'С какого момента идут часы',
@@ -706,7 +707,7 @@ export const COST_PAGES_RU: CostPageData[] = [
     },
     {
       title: 'Старые дома без лифта у Young Circle',
-      body: 'В кварталах вокруг Young Circle и по Hollywood Boulevard много двух- и трёхэтажных домов тридцатых-шестидесятых годов, где лифта нет вообще. Диван и матрас идут по узкой лестнице, иногда с разборкой на месте. Сбора за лестницы у нас нет — это часы. На третий этаж без лифта мы обычно закладываем от сорока минут до часа сверху.',
+      body: `В кварталах вокруг Young Circle и по Hollywood Boulevard много двух- и трёхэтажных домов тридцатых-шестидесятых годов, где лифта нет вообще. Диван и матрас идут по узкой лестнице, иногда с разборкой на месте. ${stairsCopy('ru')}`,
     },
     {
       title: 'Правила ассоциаций на пляжной стороне',
@@ -728,7 +729,7 @@ export const COST_PAGES_RU: CostPageData[] = [
     },
     {
       q: 'У меня третий этаж без лифта. Будет доплата за лестницы?',
-      a: 'Нет. Отдельных сборов за лестницы, этажность и длинный пронос у нас не бывает: всё это входит в почасовую работу. Пианино, сейф или мраморная вещь идут отдельной строкой в смете, о которой договариваемся до брони. Лестница влияет только на количество часов: подъём на третий этаж без лифта обычно добавляет от сорока минут до часа на квартиру с одной спальней. Мы говорим об этом в смете заранее, а не после переезда.',
+      a: `Да, с третьего этажа. ${stairsCopy('ru')} За третий этаж это $${stairsFee(3, 2)} с двумя грузчиками или $${stairsFee(3, 3)} с тремя. Сборов за длинный пронос у нас нет. Пианино, сейф или мраморная вещь идут отдельной строкой в смете, о которой договариваемся до брони. Мы говорим об этом в смете заранее, а не после переезда.`,
     },
     { ...SERVICE_SCOPE.ru.faq },
     {
@@ -802,7 +803,7 @@ export const COST_PAGES_RU: CostPageData[] = [
   citySlug: 'ru/fort-lauderdale-movers',
   metaDescription: 'Цены на переезд в Форт-Лодердейле: $129/час за двоих грузчиков, $179 за троих, минимум 3 часа, трак за день. Без доплат за выходные. Звоните 786-305-1844.',
   answer: 'Переезд в Форт-Лодердейле с Easy Move Florida стоит $129 в час за двух грузчиков или $179 за трёх, минимум 3 часа, плюс трак за день по ставке бригады. Часы здесь диктует вода. На канальных улицах многое зависит от того, какой трак заедет к дому: иногда приходится работать 16-футовой машиной, а значит в две ходки. У башен на Las Olas и в даунтауне переезд идёт через док по забронированному окну. А гружёная машина, попавшая на развод моста, стоит на оплаченном времени.',
-  intro: 'Прайс в Форт-Лодердейле такой же, как по всей Южной Флориде: двое грузчиков — $129 в час, трое — $179, четверо — $219, минимум три часа, дальше по 15 минут. Трак — отдельной строкой в смете, за день, по ставке бригады. Минимальный счёт: $516 вдвоём, $716 втроём, $876 вчетвером. Депозита нет, отмена более чем за 48 часов бесплатная. Доплат за субботу, за высокий сезон и за топливо нет, как нет и сборов за лифт и лестницы: это время, уже заложенное в оценку часов. Пианино, сейф или мраморная вещь идут отдельной строкой в смете, о которой договариваемся до брони. Поэтому смета в Форт-Лодердейле начинается не с прайса, а с двух вопросов: какая машина заедет к вашему подъезду и в какое окно вас пускает здание.',
+  intro: `Прайс в Форт-Лодердейле такой же, как по всей Южной Флориде: двое грузчиков — $129 в час, трое — $179, четверо — $219, минимум три часа, дальше по 15 минут. Трак — отдельной строкой в смете, за день, по ставке бригады. Минимальный счёт: $516 вдвоём, $716 втроём, $876 вчетвером. Депозита нет, отмена более чем за 48 часов бесплатная. Доплат за субботу, за высокий сезон и за топливо нет, как нет и сборов за лифт: это время, уже заложенное в оценку часов. ${stairsCopy('ru')} Пианино, сейф или мраморная вещь идут отдельной строкой в смете, о которой договариваемся до брони. Поэтому смета в Форт-Лодердейле начинается не с прайса, а с двух вопросов: какая машина заедет к вашему подъезду и в какое окно вас пускает здание.`,
   accessFactors: [
     {
       title: 'Канальные улицы и размер трака',
@@ -845,7 +846,7 @@ export const COST_PAGES_RU: CostPageData[] = [
     },
     {
       q: 'Что входит в почасовую ставку?',
-      a: 'Бригада, одеяла и стретч-плёнка для мебели, разборка и сборка кроватей, столов и шкафов, защита полов на входе, а также дорога между адресами. Трак идёт отдельной строкой, за день, по ставке бригады; топливо, платные дороги и пробег уже внутри неё. Сверху появляются только упаковочные материалы, если мы пакуем ваши вещи, и хранение, если оно нужно. Сборов за лифт, лестницы и длинный пронос не бывает вообще: это часы, а не отдельные строки в счёте. Пианино, сейф или мраморная вещь идут отдельной строкой в смете, о которой договариваемся до брони.',
+      a: `Бригада, одеяла и стретч-плёнка для мебели, разборка и сборка кроватей, столов и шкафов, защита полов на входе, а также дорога между адресами. Трак идёт отдельной строкой, за день, по ставке бригады; топливо, платные дороги и пробег уже внутри неё. Сверху появляются только упаковочные материалы, если мы пакуем ваши вещи, и хранение, если оно нужно. Сборов за лифт и длинный пронос не бывает вообще: это часы, а не отдельные строки в счёте. ${stairsCopy('ru')} Пианино, сейф или мраморная вещь идут отдельной строкой в смете, о которой договариваемся до брони.`,
     },
     {
       q: 'Можно ли забронировать дату, не платя вперёд?',
@@ -872,7 +873,7 @@ export const COST_PAGES_RU: CostPageData[] = [
     },
     {
       title: 'Ар-деко дома без лифта в Саут-Бич',
-      body: 'В историческом квартале много трёх- и четырёхэтажных домов тридцатых годов, где лифта нет и не будет: лестницы узкие, площадки маленькие, крупную мебель иногда приходится разбирать на месте. Сбора за лестницы у нас нет, это часы. На квартиру с одной спальней на третьем этаже мы обычно закладываем около часа сверху.',
+      body: `В историческом квартале много трёх- и четырёхэтажных домов тридцатых годов, где лифта нет и не будет: лестницы узкие, площадки маленькие, крупную мебель иногда приходится разбирать на месте. ${stairsCopy('ru')}`,
     },
     {
       title: 'Новые башни South of Fifth и Sunset Harbour',
@@ -894,7 +895,7 @@ export const COST_PAGES_RU: CostPageData[] = [
     },
     {
       q: 'У меня третий этаж в ар-деко доме без лифта. Сколько это добавит?',
-      a: 'Как правило, около часа на квартиру с одной спальней и полтора-два на две спальни. Отдельного сбора за лестницы нет: они влияют только на количество часов. Иногда быстрее выходит бригада из трёх человек по $179 в час, потому что на лестнице выигрывает не сила, а поток. Мы посчитаем оба варианта и покажем, какой дешевле.',
+      a: `${stairsCopy('ru')} За третий этаж это $${stairsFee(3, 2)} с двумя грузчиками или $${stairsFee(3, 3)} с тремя. Иногда быстрее выходит бригада из трёх человек по $179 в час, потому что на лестнице выигрывает не сила, а поток. Мы посчитаем оба варианта и покажем, какой дешевле.`,
     },
     {
       q: 'Почему переезд с острова на материк дороже, чем внутри Майами-Бич?',
@@ -902,7 +903,7 @@ export const COST_PAGES_RU: CostPageData[] = [
     },
     {
       q: 'Есть ли доплата за выходные или за высокий сезон?',
-      a: 'Нет. $129 за двоих в час — это и вторник в сентябре, и суббота в феврале, и день перед праздником. Топливного сбора, сезонной наценки и надбавки за остров у нас тоже нет. Меняется только количество часов, а его определяет доступ: лестница, лифт, расстояние до трака. Минимальный счёт при этом фиксирован: $516 за двоих, $716 за троих, $876 за четверых.',
+      a: `Нет. $129 за двоих в час — это и вторник в сентябре, и суббота в феврале, и день перед праздником. Топливного сбора, сезонной наценки и надбавки за остров у нас тоже нет. Меняется количество часов, а его определяет доступ: лифт, расстояние до трака. ${stairsCopy('ru')} Минимальный счёт при этом фиксирован: $516 за двоих, $716 за троих, $876 за четверых.`,
     },
     {
       q: 'Можно ли оставить вещи на хранение, пока идёт ремонт квартиры?',
@@ -924,7 +925,7 @@ export const COST_PAGES_UA: CostPageData[] = [
   citySlug: 'ua/sunny-isles-movers',
   metaDescription: 'Скільки коштує переїзд у Санні-Айлс-Біч: двоє вантажників $129/год, трак окремим рядком, мінімум 3 години, COI безкоштовно, без депозиту. WhatsApp 786-305-1844.',
   answer: 'Переїзд у Санні-Айлс-Біч з Easy Move Florida коштує $129 на годину за двох вантажників або $179 за трьох, мінімум 3 години, плюс трак за день за ставкою бригади. Головна змінна тут не тариф, а вантажний ліфт: у більшості веж на Collins Avenue він один на весь будинок і видається на обмежене вікно. Через це квартира з двома спальнями частіше виходить у верхній частині діапазону $645–$1,253, ніж у нижній. Мінімальний рахунок — $516 із двома вантажниками, $716 із трьома.',
-  intro: 'Ціна переїзду в Санні-Айлс-Біч складається з двох рядків, і дрібного шрифту під ними немає. Перший рядок — бригада: двоє вантажників $129 за годину, троє $179, четверо $219. Другий — трак, який рахується за день за тією самою ставкою, що й бригада. Мінімум становить три години, далі час іде кроками по 15 хвилин, тож ви не платите за годину, яку не відпрацювали. Депозиту немає, скасування безкоштовне за 48 і більше годин, сертифікат страхування для менеджменту готуємо безкоштовно протягом доби після бронювання. Доплат за вихідні, сезон чи паливо не буває, як і зборів за сходи, ліфт або довге перенесення: усе це вимірюється годинами, а не окремими рядками в рахунку. Далі на сторінці — про те, що саме додає ці години у вежах на Collins Avenue.',
+  intro: `Ціна переїзду в Санні-Айлс-Біч складається з двох рядків, і дрібного шрифту під ними немає. Перший рядок — бригада: двоє вантажників $129 за годину, троє $179, четверо $219. Другий — трак, який рахується за день за тією самою ставкою, що й бригада. Мінімум становить три години, далі час іде кроками по 15 хвилин, тож ви не платите за годину, яку не відпрацювали. Депозиту немає, скасування безкоштовне за 48 і більше годин, сертифікат страхування для менеджменту готуємо безкоштовно протягом доби після бронювання. Доплат за вихідні, сезон чи паливо не буває, як і зборів за ліфт або довге перенесення: усе це вимірюється годинами, а не окремими рядками в рахунку. ${stairsCopy('ua')} Далі на сторінці — про те, що саме додає ці години у вежах на Collins Avenue.`,
   accessFactors: [
     {
       title: 'Один вантажний ліфт на всю вежу',
@@ -944,7 +945,7 @@ export const COST_PAGES_UA: CostPageData[] = [
     },
     {
       title: 'Довге перенесення — це години, а не збір',
-      body: 'Від вантажної зони до дверей квартири в океанській вежі буває сотня метрів коридорів і два повороти. Окремої плати за це немає: у нас не існує зборів ані за поверх, ані за ліфт; піаніно, сейф або мармурова річ ідуть окремим рядком у кошторисі, про який домовляємося до бронювання. Але кожен поворот додає хвилини на кожному рейсі, і в підсумку це видно в годинах. Тому список великих меблів наперед робить кошторис точнішим.',
+      body: 'Від вантажної зони до дверей квартири в океанській вежі буває сотня метрів коридорів і два повороти. Окремої плати за це немає: у вежі з ліфтом поверх нічого не додає, і зборів за ліфт у нас немає; піаніно, сейф або мармурова річ ідуть окремим рядком у кошторисі, про який домовляємося до бронювання. Але кожен поворот додає хвилини на кожному рейсі, і в підсумку це видно в годинах. Тому список великих меблів наперед робить кошторис точнішим.',
     },
   ],
   faqs: [
@@ -1015,7 +1016,7 @@ export const COST_PAGES_UA: CostPageData[] = [
     },
     {
       q: 'У будинку немає вантажного ліфта, а квартира на третьому поверсі. Скільки додасться?',
-      a: 'Окремої плати за сходи не існує, додається лише час. Зазвичай підйом на два-три поверхи додає приблизно годину до типової однокімнатної квартири, тобто рахунок частіше йде до $645–$774, ніж до мінімальних $516. Точніше скажемо, коли побачимо список великих меблів і зрозуміємо, що піде сходами.',
+      a: `Якщо є звичайний ліфт, нічого: з ліфтом сходи нічого не додають. Якщо ліфта немає зовсім, рахуємо за поверхом. ${stairsCopy('ua')} За третій поверх це $${stairsFee(3, 2)} із двома вантажниками або $${stairsFee(3, 3)} із трьома. Точніше скажемо, коли побачимо список великих меблів.`,
     },
     {
       q: 'Якою мовою ви відповідаєте?',
@@ -1103,7 +1104,7 @@ export const COST_PAGES_UA: CostPageData[] = [
     },
     {
       title: 'Лофти Wynwood зі спільними ліфтами',
-      body: 'Перероблені склади й нові будинки Wynwood часто мають один ліфт на всіх мешканців, а деякі поверхи взагалі обслуговуються лише сходами. Високі стелі означають громіздкі меблі й високі шафи, які треба розбирати. Плати за сходи чи ліфт у нас немає, але саме тут години ростуть найшвидше, тому ми зазвичай пропонуємо трьох вантажників замість двох.',
+      body: `Перероблені склади й нові будинки Wynwood часто мають один ліфт на всіх мешканців, а деякі поверхи взагалі обслуговуються лише сходами. Високі стелі означають громіздкі меблі й високі шафи, які треба розбирати. Плати за ліфт у нас немає, але саме тут години ростуть найшвидше, тому ми зазвичай пропонуємо трьох вантажників замість двох. ${stairsCopy('ua')}`,
     },
     {
       title: 'Вузькі вулиці Коконат-Ґроуву',

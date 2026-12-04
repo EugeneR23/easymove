@@ -8,6 +8,7 @@ import { COST_PAGES } from '@/lib/data/costPages';
 import { SERVICE_CONTENT } from '@/lib/data/serviceContent';
 import { getAllBlogPosts } from '@/lib/data/blog';
 import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice } from '@/lib/pricing';
+import { stairsCopy } from '@/lib/data/policies';
 
 const siteUrl = 'https://www.easy-move-florida.com';
 
@@ -47,7 +48,8 @@ export async function GET() {
       SERVICE_SCOPE.en.llms,
       '- No weekend surcharge, no seasonal surcharge, no fuel surcharge',
       '- No same-day (rush) surcharge: same-day moves are taken when a crew is free, at the normal rate',
-      '- No stairs fee, elevator fee, long carry fee or travel fee: those cost time, priced into the estimated hours',
+      '- No elevator fee, long carry fee or travel fee: those cost time, priced into the estimated hours',
+      `- Stairs: ${stairsCopy('en', 'short')}; nothing with an elevator. The estimated hours are the same on any floor`,
       '- A piano, a safe or a marble piece is a separate line on the estimate, agreed before booking; no amount is published',
       '- Billing in 15-minute increments after the minimum; customers pay for hours worked',
       '- No deposit on any move. Packing jobs: the packing materials are paid at booking and credited on the final invoice. Free cancellation or reschedule more than 48 hours out',

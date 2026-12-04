@@ -5,6 +5,7 @@
 import { SERVICE_SCOPE } from '@/lib/data/scope';
 import { hoursSentence } from '@/lib/data/hours';
 import { THUMBTACK } from '@/lib/data/credentials';
+import { stairsCopy } from '@/lib/data/policies';
 
 export const HOME_FAQS: { q: string; a: string }[] = [
   {
@@ -17,7 +18,7 @@ export const HOME_FAQS: { q: string; a: string }[] = [
   },
   {
     q: 'Do stairs, elevators or a long carry cost extra?',
-    a: 'No. There is no stairs fee, no elevator fee and no long carry fee. On an hourly job those things cost time, not extra fees, so they are priced into the hours we estimate. Tell us about stairs, long carries and freight elevator rules up front and the estimate will be accurate. If we find out on move day the hours go up, but the rate and the fee structure never change. A piano, safe or marble piece is different: it is a separate line on the estimate, agreed before you book.',
+    a: `Elevators and long carries: no. There is no elevator fee and no long carry fee. On an hourly job those things cost time, not extra fees, so they are priced into the hours we estimate. ${stairsCopy('en')} Tell us about stairs, long carries and freight elevator rules up front and the estimate will be accurate. If we find out on move day the hours go up, but the rate and the fee structure never change. A piano, safe or marble piece is different: it is a separate line on the estimate, agreed before you book.`,
   },
   {
     q: 'What happens if the job runs longer than the estimate?',
@@ -92,7 +93,7 @@ export const HOME_FAQS_RU: { q: string; a: string }[] = [
   },
   {
     q: "Лестницы, лифт или долгий перенос стоят дороже?",
-    a: "Нет. Платы за лестницы, за лифт и за долгий перенос нет. При почасовой оплате всё это стоит времени, а не отдельных сборов, поэтому учитывается в часах, которые мы закладываем в смету. Расскажите о лестницах, долгом переносе и правилах грузового лифта заранее, и смета будет точной. Если мы узнаем об этом только в день переезда, часов станет больше, но ставка и порядок оплаты не меняются. Другое дело пианино, сейф или мраморная плита: они идут отдельной строкой в смете, сумму называем до брони.",
+    a: `Лифт и долгий перенос: нет. Платы за лифт и за долгий перенос нет. При почасовой оплате это стоит времени, а не отдельных сборов, поэтому учитывается в часах, которые мы закладываем в смету. ${stairsCopy('ru')} Расскажите о лестницах, долгом переносе и правилах грузового лифта заранее, и смета будет точной. Если мы узнаем об этом только в день переезда, часов станет больше, но ставка и порядок оплаты не меняются. Другое дело пианино, сейф или мраморная плита: они идут отдельной строкой в смете, сумму называем до брони.`,
   },
   {
     q: "Что будет, если работа займёт больше времени, чем в смете?",

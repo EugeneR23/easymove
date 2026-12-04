@@ -9,6 +9,8 @@
  * no MDX runtime needed. Migrate to MDX later if post count grows past ~15.
  */
 
+import { stairsCopy } from './policies';
+
 export interface BlogPost {
   slug: string;
   title: string;
@@ -143,7 +145,7 @@ export const BLOG_POSTS: BlogPost[] = [
       { type: 'p', text: 'The base hourly rate is the floor. Several factors increase the total:' },
       { type: 'ul', items: [
         'High-rise / condo move: add 30-90 minutes for elevator and dock wait times',
-        'No elevator (3rd floor walk-up): add 25-40% to hourly time',
+        `No elevator (walk-up): ${stairsCopy('en', 'short')}`,
         'Long carry from truck to door (>75 feet): add 20-40 minutes',
         'Packing service (full pack): add 25-40% of move cost',
         'Disassembly/reassembly of complex furniture (Murphy beds, modular wall units, heavy safes): hourly time applies',
@@ -796,7 +798,7 @@ export const BLOG_POSTS: BlogPost[] = [
         'Access at origin — Brickell high-rise with COI and elevator slot vs single family with driveway parking is a 1-3 hour difference in load time, which shows up in the quote.',
         'Access at destination — Lake Nona house with wide driveway vs Winter Park historic with no truck-friendly street parking',
         'Long carries (over 75 ft from truck to door) at either end',
-        'Stairs (they add carry time, and there is no stair fee)',
+        `Stairs at either end: ${stairsCopy('en', 'short')}`,
         'Season: May through August is peak demand, so scheduling is tighter. We add no seasonal surcharge',
         'Heavy specialty items (pianos, safes over 400 lbs, marble tables, treadmills)',
         'Full-pack service vs you packing your own boxes',

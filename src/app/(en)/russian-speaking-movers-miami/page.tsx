@@ -12,6 +12,7 @@ import { CITIES_RU } from '@/lib/data/citiesRu';
 import { alternatesFor } from '@/lib/seo/routes';
 import { lastModified } from '@/lib/seo/lastmod';
 import { TWITTER_CARD_URL, ogCard } from '@/lib/seo/og';
+import { stairsCopy } from '@/lib/data/policies';
 
 const siteUrl = 'https://www.easy-move-florida.com';
 
@@ -59,7 +60,7 @@ const SECTIONS = [
   },
   {
     title: `Pricing in plain terms`,
-    body: `The rate is set by crew size: $129 per hour for two movers, $179 for three, $219 for four, with a three-hour minimum on every job. The truck is billed once per day at the same rate as your crew, $129, $179 or $219, so the smallest possible invoice is $516 with a two-mover crew. There are no weekend, fuel or stairs fees. Typical totals: a studio runs $516–$645, a one-bedroom $516–$774, a two-bedroom $645–$1,253, a three-bedroom $1,253–$1,611, and larger homes from $1,611. Packing help is available from $99 per hour, or $297 for a complete studio packing package, and storage starts at $200 per month.`,
+    body: `The rate is set by crew size: $129 per hour for two movers, $179 for three, $219 for four, with a three-hour minimum on every job. The truck is billed once per day at the same rate as your crew, $129, $179 or $219, so the smallest possible invoice is $516 with a two-mover crew. There are no weekend or fuel fees. ${stairsCopy('en')} Typical totals: a studio runs $516–$645, a one-bedroom $516–$774, a two-bedroom $645–$1,253, a three-bedroom $1,253–$1,611, and larger homes from $1,611. Packing help is available from $99 per hour, or $297 for a complete studio packing package, and storage starts at $200 per month.`,
   },
   {
     title: `High-rise paperwork, handled for you`,
@@ -86,7 +87,7 @@ const FAQS = [
   },
   {
     q: `How much do Russian-speaking movers in Miami cost?`,
-    a: `The rate depends on crew size: $129 per hour for two movers, $179 for three, $219 for four, with a three-hour minimum. The truck is billed once per day at the same rate as your crew. There are no weekend, fuel or stairs surcharges. A typical studio comes to $516–$645, a one-bedroom to $516–$774 and a two-bedroom to $645–$1,253.`,
+    a: `The rate depends on crew size: $129 per hour for two movers, $179 for three, $219 for four, with a three-hour minimum. The truck is billed once per day at the same rate as your crew. There are no weekend or fuel surcharges. ${stairsCopy('en')} A typical studio comes to $516–$645, a one-bedroom to $516–$774 and a two-bedroom to $645–$1,253.`,
   },
   {
     q: `Will you provide a COI for my condo building?`,
@@ -137,7 +138,7 @@ export default function RussianSpeakingMoversPage() {
             <h1 className="font-display text-3xl md:text-5xl font-bold text-white leading-tight mb-6">
               Russian-Speaking Movers in Miami & South Florida
             </h1>
-            <p className="text-gray-200 text-lg leading-relaxed mb-8">Easy Move Florida is a Russian-speaking moving company based in Hollywood, FL, run by owner Evgenii Romanov and serving Miami-Dade, Broward and Palm Beach counties. The owner answers the phone himself and the crew leader speaks Russian, so the entire move can run in Russian from the first call to the final walkthrough, or in English, or both. Rates start at $129 per hour for two movers, with the truck billed once per day at the same crew rate and a three-hour minimum. There are no weekend, fuel or stairs fees, and if your building requires a certificate of insurance, we issue it free within 24 hours.</p>
+            <p className="text-gray-200 text-lg leading-relaxed mb-8">Easy Move Florida is a Russian-speaking moving company based in Hollywood, FL, run by owner Evgenii Romanov and serving Miami-Dade, Broward and Palm Beach counties. The owner answers the phone himself and the crew leader speaks Russian, so the entire move can run in Russian from the first call to the final walkthrough, or in English, or both. Rates start at $129 per hour for two movers, with the truck billed once per day at the same crew rate and a three-hour minimum. There are no weekend or fuel fees, and if your building requires a certificate of insurance, we issue it free within 24 hours. {stairsCopy('en')}</p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link href="/quote">
                 <Button size="lg" variant="primary">Get a Written Estimate</Button>

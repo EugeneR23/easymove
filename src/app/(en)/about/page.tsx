@@ -10,6 +10,7 @@ import { Award, Users, Shield, MapPin } from 'lucide-react';
 import { alternatesFor } from '@/lib/seo/routes';
 import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE } from '@/lib/pricing';
 import { ogCard } from '@/lib/seo/og';
+import { stairsCopy } from '@/lib/data/policies';
 
 export const metadata: Metadata = {
   title: { absolute: 'About Easy Move Florida — Founder-Led Movers in South Florida' },
@@ -40,7 +41,7 @@ const values = [
   {
     icon: Shield,
     title: 'Nothing on the bill you did not approve',
-    description: 'No fuel surcharge, no stairs fee, no elevator fee, no long carry fee. If something turns up that is not on the estimate, we stop and get your yes before we continue.',
+    description: `No fuel surcharge, no elevator fee, no long carry fee. ${stairsCopy('en')} If something turns up that is not on the estimate, we stop and get your yes before we continue.`,
   },
   {
     icon: Users,
