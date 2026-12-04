@@ -7,8 +7,10 @@ import Footer from '@/components/layout/Footer';
 import CTABanner from '@/components/home/CTABanner';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import { Calendar, Clock, ArrowLeft, ArrowRight } from 'lucide-react';
-import { getBlogPost, getAllBlogPosts, type BlogBlock } from '@/lib/data/blog';
-import { canonicalFor } from '@/lib/seo/routes';
+import { getBlogPost, getAllBlogPosts } from '@/lib/data/blog';
+import { renderBlock } from '@/components/blog/renderBlock';
+import { ruSlugFor } from '@/lib/data/blogRu';
+import { canonicalFor, pairAlternates } from '@/lib/seo/routes';
 import { ogImage } from '@/lib/seo/og';
 
 export async function generateStaticParams() {
@@ -18,11 +20,14 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const post = getBlogPost(params.slug);
   if (!post) return { title: { absolute: 'Post not found | Easy Move Florida' } };
+  const ruSlug = ruSlugFor(post.slug);
 
   return {
     title: { absolute: post.metaTitle },
     description: post.metaDescription,
-    alternates: canonicalFor(`/blog/${post.slug}`),
+    alternates: ruSlug
+      ? pairAlternates(`/blog/${post.slug}`, `/ru/blog/${ruSlug}`, 'en')
+      : canonicalFor(`/blog/${post.slug}`),
     openGraph: {
       type: 'article',
       siteName: 'Easy Move Florida',
@@ -41,43 +46,6 @@ export async function generateMetadata({ params }: { params: { slug: string } })
       images: [`https://www.easy-move-florida.com${post.heroImage}`],
     },
   };
-}
-
-function renderBlock(block: BlogBlock, key: number) {
-  switch (block.type) {
-    case 'p':
-      return <p key={key} className="text-gray-700 text-base leading-relaxed mb-5">{block.text}</p>;
-    case 'h2':
-      return <h2 key={key} className="font-display text-2xl md:text-3xl font-bold text-charcoal mt-12 mb-5">{block.text}</h2>;
-    case 'h3':
-      return <h3 key={key} className="font-display text-xl font-semibold text-charcoal mt-8 mb-3">{block.text}</h3>;
-    case 'ul':
-      return (
-        <ul key={key} className="list-disc list-outside ml-5 space-y-2 mb-6 text-gray-700 text-base leading-relaxed">
-          {block.items.map((item, i) => <li key={i}>{item}</li>)}
-        </ul>
-      );
-    case 'ol':
-      return (
-        <ol key={key} className="list-decimal list-outside ml-5 space-y-2 mb-6 text-gray-700 text-base leading-relaxed">
-          {block.items.map((item, i) => <li key={i}>{item}</li>)}
-        </ol>
-      );
-    case 'callout':
-      return (
-        <aside key={key} className="my-8 bg-gold/5 border border-gold/30 p-6">
-          <p className="text-gold text-xs font-bold tracking-widest uppercase mb-2">{block.title}</p>
-          <p className="text-charcoal text-sm leading-relaxed">{block.text}</p>
-        </aside>
-      );
-    case 'quote':
-      return (
-        <blockquote key={key} className="my-8 border-l-2 border-gold pl-5 italic text-gray-600">
-          <p className="text-base leading-relaxed">{block.text}</p>
-          {block.cite && <cite className="block mt-2 text-sm not-italic text-gold">— {block.cite}</cite>}
-        </blockquote>
-      );
-  }
 }
 
 export default function BlogPostPage({ params }: { params: { slug: string } }) {
@@ -140,7 +108,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
             </span>
             <h1 className="font-display text-3xl md:text-5xl font-bold text-white leading-tight">{post.title}</h1>
             <div className="flex flex-wrap items-center gap-4 mt-5 text-sm text-gray-300">
-              <span className="flex items-center gap-1.5"><Calendar size={13} /> {new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
+              <span className="flex items-center gap-1.5"><Calendar size={13} /> {new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}</span>
               <span className="flex items-center gap-1.5"><Clock size={13} /> {post.readTime}</span>
               <span>· By {post.author}</span>
             </div>

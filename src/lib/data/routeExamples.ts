@@ -16,7 +16,7 @@ import { calculatePricing, HOURLY_RATE } from '@/lib/pricing';
 import type { CrewSize, HomeSize } from '@/types';
 
 /** When the route pages' content last changed: sitemap and dateModified both read it. Bump on a rate or copy change. */
-export const ROUTE_EXAMPLES_UPDATED = '2026-12-03';
+export const ROUTE_EXAMPLES_UPDATED = '2026-12-04';
 
 export interface RouteExample {
   slug: string;
@@ -51,6 +51,53 @@ export const HOME_SIZE_LABEL: Record<'studio' | '1br' | '2br' | '3br', string> =
   '2br': 'Two bedrooms',
   '3br': 'Three bedrooms',
 };
+
+export const HOME_SIZE_LABEL_RU: Record<keyof typeof HOME_SIZE_LABEL, string> = {
+  studio: 'Студия',
+  '1br': 'Одна спальня',
+  '2br': 'Две спальни',
+  '3br': 'Три спальни',
+};
+
+/**
+ * Russian city names for the /ru/moving-cost pages, with the two cases a title
+ * needs: «из Авентуры» (genitive) and «в Авентуру» (accusative), plus «в
+ * Авентуре» for the body. Nominatives match cityNames.ts. Names ending in -Бич,
+ * -Пайнс, -Гейблс and Майами do not decline in Russian.
+ */
+export interface CityRu { nom: string; gen: string; acc: string; loc: string }
+const CITY_RU: Record<string, CityRu> = {
+  'Sunny Isles Beach': { nom: 'Санни-Айлс-Бич', gen: 'Санни-Айлс-Бич', acc: 'Санни-Айлс-Бич', loc: 'Санни-Айлс-Бич' },
+  'Hollywood':         { nom: 'Голливуд', gen: 'Голливуда', acc: 'Голливуд', loc: 'Голливуде' },
+  'Aventura':          { nom: 'Авентура', gen: 'Авентуры', acc: 'Авентуру', loc: 'Авентуре' },
+  'Fort Lauderdale':   { nom: 'Форт-Лодердейл', gen: 'Форт-Лодердейла', acc: 'Форт-Лодердейл', loc: 'Форт-Лодердейле' },
+  'Miami Beach':       { nom: 'Майами-Бич', gen: 'Майами-Бич', acc: 'Майами-Бич', loc: 'Майами-Бич' },
+  'Brickell':          { nom: 'Брикелл', gen: 'Брикелла', acc: 'Брикелл', loc: 'Брикелле' },
+  'Hallandale Beach':  { nom: 'Халландейл-Бич', gen: 'Халландейл-Бич', acc: 'Халландейл-Бич', loc: 'Халландейл-Бич' },
+  'Boca Raton':        { nom: 'Бока-Ратон', gen: 'Бока-Ратона', acc: 'Бока-Ратон', loc: 'Бока-Ратоне' },
+  'Miami':             { nom: 'Майами', gen: 'Майами', acc: 'Майами', loc: 'Майами' },
+  'Coral Gables':      { nom: 'Корал-Гейблс', gen: 'Корал-Гейблс', acc: 'Корал-Гейблс', loc: 'Корал-Гейблс' },
+  'Pembroke Pines':    { nom: 'Пемброк-Пайнс', gen: 'Пемброк-Пайнс', acc: 'Пемброк-Пайнс', loc: 'Пемброк-Пайнс' },
+  'North Miami Beach': { nom: 'Норт-Майами-Бич', gen: 'Норт-Майами-Бич', acc: 'Норт-Майами-Бич', loc: 'Норт-Майами-Бич' },
+  'Delray Beach':      { nom: 'Делрей-Бич', gen: 'Делрей-Бич', acc: 'Делрей-Бич', loc: 'Делрей-Бич' },
+  'Weston':            { nom: 'Уэстон', gen: 'Уэстона', acc: 'Уэстон', loc: 'Уэстоне' },
+};
+
+/** Russian forms of a route city; throws on a city added to ROUTE_EXAMPLES without them. */
+export function cityRu(city: string): CityRu {
+  const c = CITY_RU[city];
+  if (!c) throw new Error(`routeExamples: no Russian name for "${city}", add it to CITY_RU`);
+  return c;
+}
+
+/** The Russian city page for an English one, where the site has it. */
+export const ruCityPage = (enPage?: string): string | undefined =>
+  enPage && RU_CITY_PAGES.has(enPage) ? `/ru${enPage}` : undefined;
+const RU_CITY_PAGES = new Set([
+  '/miami-movers', '/sunny-isles-movers', '/hallandale-beach-movers', '/hollywood-movers', '/aventura-movers',
+  '/fort-lauderdale-movers', '/miami-beach-movers', '/north-miami-beach-movers', '/pembroke-pines-movers',
+  '/weston-movers', '/boca-raton-movers', '/delray-beach-movers',
+]);
 
 export interface RouteExampleRow {
   size: keyof typeof HOME_SIZE_LABEL;

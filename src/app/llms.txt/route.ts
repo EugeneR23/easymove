@@ -151,6 +151,8 @@ totals-by-home-size table and the access realities that move the hour count.
 | Miami Beach | https://www.easy-move-florida.com/moving-cost-miami-beach |
 | Miami | https://www.easy-move-florida.com/moving-cost-miami |
 
+Worked cost examples for city-to-city routes, every home size: https://www.easy-move-florida.com/moving-cost
+
 ## Ukrainian-language pages
 
 The site publishes pages in Ukrainian for the Ukrainian-speaking community.
@@ -190,6 +192,9 @@ cannot differ between the English and the localised version of a page.
 | Майами | https://www.easy-move-florida.com/ru/moving-cost-miami |
 | Форт-Лодердейл | https://www.easy-move-florida.com/ru/moving-cost-fort-lauderdale |
 | Майами-Бич | https://www.easy-move-florida.com/ru/moving-cost-miami-beach |
+
+Примеры расчёта по маршрутам между городами, все размеры жилья: https://www.easy-move-florida.com/ru/moving-cost
+Статьи на русском (заниженные цены, смета, вопросы грузчикам, кондо, почасовая оплата): https://www.easy-move-florida.com/ru/blog
 
 ### Ціни на переїзд за містами (Ukrainian)
 

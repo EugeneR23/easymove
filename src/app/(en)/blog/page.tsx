@@ -88,7 +88,7 @@ export default function BlogIndexPage() {
                       <div className="flex items-center gap-4 text-xs text-gray-400 pt-4 border-t border-gray-100">
                         <span className="flex items-center gap-1.5">
                           <Calendar size={12} />
-                          {new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                          {new Date(post.publishedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })}
                         </span>
                         <span className="flex items-center gap-1.5">
                           <Clock size={12} />

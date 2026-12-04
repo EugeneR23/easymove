@@ -205,6 +205,8 @@ export default function Footer({ locale = 'en' }: { locale?: FooterLocale } = {}
             {[
               { href: '/ru', label: 'Главная' },
               { href: '/ru/pricing', label: 'Цены' },
+              { href: '/ru/moving-cost', label: 'Примеры стоимости' },
+              { href: '/ru/blog', label: 'Статьи' },
               { href: '/ru/miami-movers', label: 'Майами' },
               { href: '/ru/sunny-isles-movers', label: 'Санни-Айлс' },
               { href: '/ru/aventura-movers', label: 'Авентура' },

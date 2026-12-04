@@ -11,7 +11,7 @@ import {
 import { MIN_HOURS } from '@/lib/pricing';
 import { COI } from '@/lib/data/policies';
 import { PHONE, telHref } from '@/lib/data/contact';
-import { canonicalFor } from '@/lib/seo/routes';
+import { pairAlternates } from '@/lib/seo/routes';
 
 const SITE = 'https://www.easy-move-florida.com';
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return {
     title: { absolute: title },
     description,
-    alternates: canonicalFor(`/moving-cost/${r.slug}`),
+    alternates: pairAlternates(`/moving-cost/${r.slug}`, `/ru/moving-cost/${r.slug}`, 'en'),
     openGraph: { type: 'article', siteName: 'Easy Move Florida', title, description, url: `${SITE}/moving-cost/${r.slug}` },
   };
 }

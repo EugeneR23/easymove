@@ -5,14 +5,14 @@ import Footer from '@/components/layout/Footer';
 import CTABanner from '@/components/home/CTABanner';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import { ROUTE_EXAMPLES, routeExampleFigures } from '@/lib/data/routeExamples';
-import { canonicalFor } from '@/lib/seo/routes';
+import { alternatesFor } from '@/lib/seo/routes';
 
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
 
 export const metadata: Metadata = {
   title: { absolute: 'South Florida Moving Cost Examples by Route (2026) | Easy Move Florida' },
   description: 'Worked cost examples for common South Florida moves: Sunny Isles to Hollywood, Aventura to Fort Lauderdale, Miami Beach to Brickell and more, from Easy Move Florida.',
-  alternates: canonicalFor('/moving-cost'),
+  alternates: alternatesFor('moving-cost', 'en'),
 };
 
 export default function RouteExamplesIndex() {

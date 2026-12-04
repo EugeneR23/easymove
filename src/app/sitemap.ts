@@ -2,7 +2,8 @@ import type { MetadataRoute } from 'next';
 import { readAllServices } from '@/lib/data/services';
 import { getAllBlogPosts } from '@/lib/data/blog';
 import { COST_PAGES, COST_PAGES_RU, COST_PAGES_UA } from '@/lib/data/costPages';
-import { alternatesFor, keyForSlug, type Locale } from '@/lib/seo/routes';
+import { alternatesFor, keyForSlug, pairAlternates, type Locale } from '@/lib/seo/routes';
+import { BLOG_POSTS_RU, ruSlugFor } from '@/lib/data/blogRu';
 import { CITIES_UA } from '@/lib/data/citiesUa';
 import { lastModified } from '@/lib/seo/lastmod';
 import { ROUTE_EXAMPLES, ROUTE_EXAMPLES_UPDATED } from '@/lib/data/routeExamples';
@@ -201,23 +202,46 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const blogRoutes: MetadataRoute.Sitemap = [
     { url: `${siteUrl}/blog`, lastModified: lastmod('/blog'), changeFrequency: 'weekly', priority: 0.7 , alternates: withAlternates('/blog') },
-    ...getAllBlogPosts().map((p) => ({
-      url: `${siteUrl}/blog/${p.slug}`,
+    ...getAllBlogPosts().map((p) => {
+      const ruSlug = ruSlugFor(p.slug);
+      return {
+        url: `${siteUrl}/blog/${p.slug}`,
+        lastModified: new Date(p.updatedAt),
+        changeFrequency: 'monthly' as const,
+        priority: 0.6,
+        ...(ruSlug ? { alternates: { languages: pairAlternates(`/blog/${p.slug}`, `/ru/blog/${ruSlug}`, 'en').languages } } : {}),
+      };
+    }),
+    // Russian guides (blogRu.ts), each paired with its English original.
+    {
+      url: `${siteUrl}/ru/blog`,
+      lastModified: new Date(BLOG_POSTS_RU.map((p) => p.updatedAt).sort().slice(-1)[0]),
+      changeFrequency: 'weekly' as const,
+      priority: 0.6,
+    },
+    ...BLOG_POSTS_RU.map((p) => ({
+      url: `${siteUrl}/ru/blog/${p.slug}`,
       lastModified: new Date(p.updatedAt),
       changeFrequency: 'monthly' as const,
       priority: 0.6,
+      alternates: { languages: pairAlternates(`/blog/${p.enSlug}`, `/ru/blog/${p.slug}`, 'ru').languages },
     })),
   ];
 
   // Worked cost examples by route (routeExamples.ts).
   const routeExampleRoutes: MetadataRoute.Sitemap = [
-    { url: `${siteUrl}/moving-cost`, lastModified: lastmod('/moving-cost'), changeFrequency: 'monthly', priority: 0.7 },
-    ...ROUTE_EXAMPLES.map((r) => ({
-      url: `${siteUrl}/moving-cost/${r.slug}`,
-      lastModified: new Date(ROUTE_EXAMPLES_UPDATED),
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    })),
+    { url: `${siteUrl}/moving-cost`, lastModified: lastmod('/moving-cost'), changeFrequency: 'monthly', priority: 0.7, alternates: withAlternates('/moving-cost') },
+    { url: `${siteUrl}/ru/moving-cost`, lastModified: lastmod('/ru/moving-cost'), changeFrequency: 'monthly', priority: 0.7, alternates: withAlternates('/ru/moving-cost') },
+    ...ROUTE_EXAMPLES.flatMap((r) => {
+      const languages = pairAlternates(`/moving-cost/${r.slug}`, `/ru/moving-cost/${r.slug}`, 'en').languages;
+      return [`/moving-cost/${r.slug}`, `/ru/moving-cost/${r.slug}`].map((path) => ({
+        url: `${siteUrl}${path}`,
+        lastModified: new Date(ROUTE_EXAMPLES_UPDATED),
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+        alternates: { languages },
+      }));
+    }),
   ];
 
   return [...staticRoutes, ...cityRoutes, ...costRoutes, ...serviceRoutes, ...blogRoutes, ...routeExampleRoutes, ...ruRoutes, ...uaRoutes, ...localisedRoutes];

@@ -37,6 +37,8 @@ const STATIC_PAGES: Record<string, Locale[]> = {
   'services': ['en', 'ru'],
   'pricing':  ['en', 'ru'],
   'contact':  ['en', 'ru'],
+  // Index of the worked route examples; Russian twin added 2026-12-04.
+  'moving-cost': ['en', 'ru'],
 };
 
 /** City slugs, without their locale segment. */
@@ -95,7 +97,7 @@ const CUSTOM: Record<string, Partial<Record<Locale, string>>> = {
 
 /** English-only paths that carry a canonical but never a language cluster. */
 const EN_ONLY = [
-  'quote', 'reviews', 'blog', 'packing-services', 'coi-miami-condo-movers', 'moving-cost',
+  'quote', 'reviews', 'blog', 'packing-services', 'coi-miami-condo-movers',
   'services/residential-moving', 'services/long-distance-moving',
   'services/office-commercial', 'services/specialty-items', 'services/storage-solutions',
 ];
@@ -175,6 +177,23 @@ export function canonicalFor(path: string): { canonical: string } {
   return { canonical: absUrl(path) };
 }
 
+/**
+ * Canonical and language pair for a dynamic route that exists in English and
+ * Russian under the same template: /moving-cost/<slug> and /ru/moving-cost/<slug>,
+ * /blog/<slug> and /ru/blog/<ru-slug>. Their slugs are data, not table keys,
+ * so alternatesFor cannot reach them; this still returns the canonical and the
+ * whole cluster from one call, for whichever side is asking.
+ */
+export function pairAlternates(
+  enPath: string,
+  ruPath: string,
+  self: 'en' | 'ru',
+): { canonical: string; languages: Record<string, string> } {
+  const en = absUrl(enPath);
+  const ru = absUrl(ruPath);
+  return { canonical: self === 'en' ? en : ru, languages: { en, ru, 'x-default': en } };
+}
+
 /** The English key a localised slug belongs to — the switch has to work backwards too. */
 export function keyForSlug(slug: string, locale: Locale): string | null {
   const s = normaliseKey(slug);
@@ -208,6 +227,10 @@ export function switchPath(pathname: string, target: Locale): string {
   const slug = normaliseKey(pathname).replace(/^(ru|ua)([/]|$)/, '');
   const home = pathFor('', target) as string;
   if (!slug) return home;
+  // Route examples share their slug in English and Russian.
+  if (slug.startsWith('moving-cost/') && target !== 'uk') {
+    return target === 'ru' ? `/ru/${slug}` : `/${slug}`;
+  }
   const key = keyForSlug(slug, from);
   if (key === null) return from === target ? `/${normaliseKey(pathname)}` : home;
   return pathFor(key, target) ?? home;
