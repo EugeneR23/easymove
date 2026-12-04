@@ -1116,6 +1116,728 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     related: ['pereezd-aventura-sunny-isles-russkogovoryashchih', 'brickell-condo-move-checklist'],
   },
+  {
+    slug: 'oceanside-plaza-miami-beach-to-davie-move',
+    title: 'Oceanside Plaza, Miami Beach to Davie: A Real Two-Mover Move and Its Invoice',
+    metaTitle: 'Oceanside Plaza Miami Beach to Davie Move: Real Invoice | Easy Move Florida',
+    metaDescription: 'A completed move from Oceanside Plaza, 5555 Collins Ave, to Davie: 2 movers, 12:45 PM to 8:45 PM, 8 hours at $129, $1,299 in total. Elevator, COI and how the day ran.',
+    excerpt: 'A two-bedroom move from Oceanside Plaza on Collins Avenue to a house in Davie, written up from our own estimate and invoice: the elevator window, the COI, the hours and every line of the bill.',
+    publishedAt: '2026-12-03',
+    updatedAt: '2026-12-03',
+    author: 'Eugene Romanov',
+    readTime: '5 min',
+    category: 'High-Rise',
+    heroImage: '/images/Real/Miami.jpg',
+    body: [
+      { type: 'p', text: "On Tuesday, December 1, 2026, Easy Move Florida moved a two-bedroom home from Oceanside Plaza at 5555 Collins Ave, Miami Beach, to a house in Davie, about 35 miles away. Two movers and one truck worked from 12:45 PM to 8:45 PM, 8 hours at $129 an hour, and the total paid was $1,299 with the truck and packing supplies included." },
+      { type: 'p', text: "This is one of our own jobs, written up from the estimate, the invoice (INV-2026-166) and the receipt. No customer name or unit number is printed here." },
+
+      { type: 'h2', text: 'The move in short' },
+      { type: 'ul', items: [
+        'From: Oceanside Plaza, 5555 Collins Ave, Miami Beach, FL 33140',
+        'To: a private house in Davie, FL, about 35 miles away',
+        'Home: two bedrooms and a living room',
+        'Building access: elevator reserved from noon to 3 PM, with the loading done inside it',
+        'Crew: 2 movers and 1 truck',
+        'Time on the clock: 8 hours, 12:45 PM to 8:45 PM',
+        'Included: blankets, stretch wrap, dollies, the bed taken apart and set back up, the truck with fuel and tolls',
+        'Packing: mattress cover, TV protection and fragile items boxed, materials included',
+      ]},
+
+      { type: 'h2', text: 'What Oceanside Plaza required' },
+      { type: 'p', text: "Two things had to be in place before the crew arrived. The elevator was reserved from noon to 3 PM, and the loading was done inside that reservation. The building's management also needed a certificate of insurance from us. The day before the move we asked for their sample or written requirements and their email address, so the certificate could go straight to their office. We issue the COI free of charge, within 24 hours of booking." },
+      { type: 'p', text: "If you are moving out of Oceanside Plaza or another tower on Collins Avenue, ask management for both as soon as you have a date: the elevator window, and the COI sample with the exact name to list as additional insured." },
+
+      { type: 'h2', text: 'What we moved' },
+      { type: 'p', text: "The inventory came from the customer's photos:" },
+      { type: 'ul', items: [
+        'Living room: a leather sofa, dining chairs, a black sideboard, a white cube shelf, a tall cabinet, and a wall-mounted TV taken down and wrapped',
+        'Main bedroom: a bed with a tufted headboard, taken apart and set back up in Davie, two long dressers, a nightstand, and the mattress bagged',
+        'Second bedroom: a crib, a dresser, a small shelf, play mats, a pack-and-play, boxes and bags',
+      ]},
+
+      { type: 'h2', text: 'How the day ran' },
+      { type: 'p', text: "The crew started at Oceanside Plaza at 12:45 PM. Furniture was wrapped, the bed came apart, and everything went down in the reserved elevator to the truck. Then came the drive to Davie and the unloading: each piece placed in its room and the bed put back together. The last item was placed at 8:45 PM." },
+      { type: 'p', text: "The written estimate had said plainly that 3 hours would not be enough, because the clock runs from arrival until the last item is placed in Davie: loading, the 35-mile drive and unloading all count. On the day it took 8 hours, and the bill followed the hours actually worked, at the same rate." },
+
+      { type: 'h2', text: 'What it cost' },
+      { type: 'p', text: "Labor was 8 hours × $129 = $1,032 for the two movers. With the truck, its fuel and tolls, and the packing supplies, the total paid was $1,299." },
+      { type: 'p', text: "There was no separate fuel line, no toll billing and no charge for the elevator. The customer could pay by cash, card, Apple Pay or Zelle, with no card fee." },
+
+      { type: 'h2', text: 'What to take from it if you are planning the same move' },
+      { type: 'ul', items: [
+        'Budget by the clock, not by the map. A Miami Beach to Broward move puts a long drive in the middle of the day, and that drive is time at the crew rate.',
+        'Get the elevator window and the COI sample from management first. Both have to exist before a crew can load.',
+        'Count every room, including a nursery. A crib, play mats and bags of small things add trips to the elevator.',
+        'Have someone at the new house to open up and show where things go. Our booking note asked for exactly that.',
+        'Ask for an estimate that shows labor, truck and packing as separate lines, so you can check the invoice against it afterwards.',
+      ]},
+
+      { type: 'callout', title: 'Moving out of Oceanside Plaza or another Collins Avenue tower?', text: 'Call 786-305-1844 or ask for a written estimate at /quote. We send the COI to your building free, and the estimate shows the crew, the hours and the truck as separate lines.' },
+    ],
+    related: ['what-is-coi-condo-move', 'miami-moving-cost-2026'],
+  },
+
+  {
+    slug: 'melody-tower-to-five-park-miami-beach-move',
+    title: 'Melody Tower to Five Park, Miami Beach: How We Planned a One-Bedroom Condo Move',
+    metaTitle: 'Melody Tower to Five Park Miami Beach Move: Crew & Cost | Easy Move Florida',
+    metaDescription: 'How we planned a one-bedroom move from Melody Tower, 245 NE 14th St, to Five Park, 500 Alton Rd: 3 movers inside a 9 AM to noon elevator window, $716 to $895 at current rates.',
+    excerpt: 'A one-bedroom move from Melody Tower in Miami to Five Park in Miami Beach: why a three-hour service elevator window decided the crew size, and what it costs at current rates.',
+    publishedAt: '2026-12-03',
+    updatedAt: '2026-12-03',
+    author: 'Eugene Romanov',
+    readTime: '5 min',
+    category: 'High-Rise',
+    heroImage: '/images/Real/4.png',
+    body: [
+      { type: 'p', text: "Easy Move Florida planned this one-bedroom move from Melody Tower, 245 NE 14th St in Miami, to Five Park, 500 Alton Rd in Miami Beach, with 3 movers and one truck for 3 to 4 hours. At current rates that is $716 to $895 for labor and the truck, plus a small line for packing two TVs, the mattress and a mirror. The crew size was chosen to fit Melody Tower's 9 AM to noon service elevator window." },
+      { type: 'p', text: "This is a written estimate from December 2026, not a finished job. We publish the plan because it answers the questions people ask about moving between these two buildings." },
+
+      { type: 'h2', text: 'The move in short' },
+      { type: 'ul', items: [
+        'From: Melody Tower, 245 NE 14th St, Miami',
+        'To: Five Park, 500 Alton Rd, Miami Beach',
+        'Home: one bedroom, with a dining and bar area, an entryway and a living room',
+        'Pickup access: service elevator from 9 AM to noon, loading done inside it',
+        'Delivery: unloaded and placed well before 4:30 PM',
+        'Crew: 3 movers recommended, 2 movers priced as an option',
+        'Expected time: 3 to 4 hours with 3 movers, 4 to 5 hours with 2',
+        'Included: blankets and stretch wrap on every piece, dollies and straps, the bed taken apart and set back up, the truck with fuel, tolls and mileage',
+      ]},
+
+      { type: 'h2', text: 'What the two buildings required' },
+      { type: 'p', text: "At Melody Tower the service elevator was available from 9 AM to noon, and the loading had to happen inside that window. At Five Park the plan was to have everything unloaded and placed well before 4:30 PM." },
+      { type: 'p', text: "Five Park's management sent us its certificate of insurance sample, and the certificate was addressed straight to their office. We issue the COI free of charge, within 24 hours of booking." },
+
+      { type: 'h2', text: 'The inventory' },
+      { type: 'ul', items: [
+        'Dining and bar: a dining table and chairs, a bar cart, a round wall mirror',
+        'Entryway: two accent chairs, a side table, a lamp, an area rug',
+        'Living room: a coffee table, a media console, a wall-mounted TV',
+        'Bedroom: a bed with headboard and mattress, nightstands and lamps, a dresser, an accent chair, a wall-mounted TV',
+        'Boxes: about 8 to 10 medium and 6 small, packed and sealed by the customer',
+      ]},
+
+      { type: 'h2', text: 'Why three movers for a one-bedroom' },
+      { type: 'p', text: "With two movers this home takes 4 to 5 hours. The deciding factor is the elevator. A 9 AM start and a noon cutoff leave three hours to wrap every piece, take the bed apart and load the truck. Three movers finish the loading inside that window. Two movers cost less per hour and take longer, which means furniture could still be upstairs when the elevator reservation ends." },
+      { type: 'p', text: "Both TVs come off the wall and are packed, the mattress goes into a bag, and the mirror is wrapped. That small packing line includes the materials. There is no other materials charge." },
+
+      { type: 'h2', text: 'What it costs at current rates' },
+      { type: 'p', text: "Our rate card: 3 movers $179 an hour, 2 movers $129 an hour, a 3-hour minimum, and the truck charged per day at the crew rate, with fuel, tolls and mileage inside it." },
+      { type: 'ul', items: [
+        '3 movers, 3 hours: 3 × $179 = $537, plus the $179 truck = $716',
+        '3 movers, 3.5 hours: $626.50 + $179 = $805.50',
+        '3 movers, 4 hours: $716 + $179 = $895',
+        '2 movers, 4 hours: 4 × $129 = $516, plus the $129 truck = $645',
+        '2 movers, 5 hours: $645 + $129 = $774',
+      ]},
+      { type: 'p', text: "The packing line for the TVs, mattress and mirror is added to either total. There is no separate travel charge and no elevator fee. You pay for the hours actually worked." },
+
+      { type: 'h2', text: 'If you are planning the same move' },
+      { type: 'ul', items: [
+        'Ask Melody Tower for the service elevator hours before you choose a crew size. A three-hour window decides how many movers you need.',
+        'Ask Five Park for its move-in hours and its COI sample, and send both to your mover early.',
+        'Pack and seal your own boxes if you want to keep the bill down. This one-bedroom had about 16.',
+        'Count your wall-mounted TVs. Each one has to come down and be boxed, so tell your mover how many there are.',
+      ]},
+
+      { type: 'callout', title: 'Moving to or from Melody Tower or Five Park?', text: 'Call 786-305-1844 or request a written estimate at /quote. Send us your building\'s COI sample and elevator hours, and we will size the crew to fit them.' },
+    ],
+    related: ['what-is-coi-condo-move', 'brickell-condo-move-checklist'],
+  },
+
+  {
+    slug: 'brickell-key-888-to-520-building-to-building-move',
+    title: 'Brickell Key Building to Building: Moving From 888 to 520 Brickell Key Drive',
+    metaTitle: 'Brickell Key Move, 888 to 520 Brickell Key Dr: Crew & Cost | Easy Move Florida',
+    metaDescription: 'How we planned a two-bedroom to one-bedroom move from 888 to 520 Brickell Key Dr: 2 movers for 4 to 6 hours or 3 for 3.5 to 5, COI for both buildings, prices at current rates.',
+    excerpt: 'A building-to-building move on Brickell Key, from a two-bedroom at 888 Brickell Key Dr to a one-bedroom at 520: two sets of paperwork, two crew options and what downsizing does to the hours.',
+    publishedAt: '2026-12-03',
+    updatedAt: '2026-12-03',
+    author: 'Eugene Romanov',
+    readTime: '5 min',
+    category: 'High-Rise',
+    heroImage: '/images/Real/Miami.jpg',
+    body: [
+      { type: 'p', text: "Easy Move Florida planned a move on Brickell Key from a two-bedroom home at 888 Brickell Key Dr to a one-bedroom at 520 Brickell Key Dr. The estimate offered 2 movers for about 4 to 6 hours or 3 movers for about 3.5 to 5 hours; at current rates that is $645 to $903 with two movers or $805.50 to $1,074 with three, truck included." },
+      { type: 'p', text: "This post describes a written estimate from December 2026, not a completed job. The two buildings sit on the same island, which makes the drive short and the paperwork double." },
+
+      { type: 'h2', text: 'The move in short' },
+      { type: 'ul', items: [
+        'From: 888 Brickell Key Dr, Miami, a two-bedroom home',
+        'To: 520 Brickell Key Dr, Miami, a one-bedroom home',
+        'Crew: 2 movers for about 4 to 6 hours, or 3 movers for about 3.5 to 5 hours',
+        'Access: the service elevator reserved at both buildings',
+        'Paperwork: a certificate of insurance for each building\'s management',
+        'Included: every piece wrapped in blankets and stretch wrap, carried on dollies and placed where the customer wants it, beds taken apart at 888 and set back up at 520',
+        'Packing line: TVs taken down and packed, mirrors wrapped, mattresses sealed in covers, materials included',
+      ]},
+
+      { type: 'h2', text: 'What the buildings required' },
+      { type: 'p', text: "Two buildings means two sets of paperwork. The estimate asked the customer to reserve the service elevator at both 888 and 520, and to send us both management contacts, so that each building received its own certificate of insurance directly. We issue every COI free of charge, within 24 hours of booking." },
+      { type: 'p', text: "The elevator reservation is made by the resident with the building, so it is the one step a mover cannot do for you." },
+
+      { type: 'h2', text: 'Two bedrooms into one' },
+      { type: 'p', text: "Downsizing changes the hours. The estimate said it directly: if some pieces are not coming, tell us before the day and the time comes down. Every piece that stays behind is one less piece to wrap, carry and place, and on an hourly job that is money you keep." },
+      { type: 'p', text: "Decide before move day what is going to a one-bedroom and what is being sold, donated or stored. The crew cannot decide for you where a second bedroom set goes when there is no second bedroom." },
+
+      { type: 'h2', text: 'Two movers or three' },
+      { type: 'p', text: "Three movers cost more per hour and finish sooner. Two cost less per hour and take longer. Either way you pay only for the hours worked. The short drive between the two buildings is on the clock at the crew rate like the rest of the job." },
+
+      { type: 'h2', text: 'What it costs at current rates' },
+      { type: 'p', text: "Our rate card is $129 an hour for 2 movers and $179 an hour for 3, with a 3-hour minimum. The truck is charged per day at the crew rate, fuel and tolls included." },
+      { type: 'ul', items: [
+        '2 movers, 4 hours: 4 × $129 = $516, plus the $129 truck = $645',
+        '2 movers, 5 hours: $645 + $129 = $774',
+        '2 movers, 6 hours: $774 + $129 = $903',
+        '3 movers, 3.5 hours: 3.5 × $179 = $626.50, plus the $179 truck = $805.50',
+        '3 movers, 4 hours: $716 + $179 = $895',
+        '3 movers, 5 hours: $895 + $179 = $1,074',
+      ]},
+      { type: 'p', text: "The packing line for mirrors, TVs and mattress covers is added on top, with the materials in it." },
+
+      { type: 'h2', text: 'If you are planning the same move' },
+      { type: 'ul', items: [
+        'Ask both buildings for their COI requirements and send them to your mover together.',
+        'Reserve the service elevator at both addresses yourself, and tell your mover the windows.',
+        'Make the downsizing decisions before the day. Fewer pieces means fewer hours.',
+        'Tell your mover how many TVs and mirrors you have, so they come with the right boxes.',
+      ]},
+
+      { type: 'callout', title: 'Moving between Brickell Key buildings?', text: 'Call 786-305-1844 or request a written estimate at /quote. Send us both management contacts and we will send each building its certificate.' },
+    ],
+    related: ['brickell-condo-move-checklist', 'what-is-coi-condo-move'],
+  },
+
+  {
+    slug: 'sunny-isles-beach-52nd-floor-condo-to-storage-move',
+    title: 'Sunny Isles Beach, 52nd Floor to Storage: Planning a Large-Furniture Condo Move',
+    metaTitle: 'Sunny Isles Beach 52nd Floor Condo to Storage Move | Easy Move Florida',
+    metaDescription: 'How we planned a large-furniture move from a 52nd-floor Sunny Isles Beach condo to storage: 3 movers, 7 to 8 hours, 18 pieces, bouclé wrapped for storage. Cost at current rates.',
+    excerpt: 'Eighteen pieces of large furniture from a 52nd-floor condo in Sunny Isles Beach to a storage unit 15 minutes away: the elevator, the wrapping for storage, and the hours.',
+    publishedAt: '2026-12-03',
+    updatedAt: '2026-12-03',
+    author: 'Eugene Romanov',
+    readTime: '5 min',
+    category: 'High-Rise',
+    heroImage: '/images/Real/5.png',
+    body: [
+      { type: 'p', text: "Easy Move Florida planned a large-furniture move from a two-bedroom, two-bath condo on the 52nd floor of a Sunny Isles Beach tower to a storage unit about 15 minutes away. The plan was 3 movers and a truck for one day of 7 to 8 hours, which at current rates is $1,432 to $1,611, with boxes for the TV and bed hardware as their own line." },
+      { type: 'p', text: "This is a written estimate from 2026, not a completed job. The building is a Collins Avenue condo tower; we do not name it here." },
+
+      { type: 'h2', text: 'The move in short' },
+      { type: 'ul', items: [
+        'From: a 2-bedroom, 2-bath condo of 1,296 sq ft on the 52nd floor, Sunny Isles Beach',
+        'To: one unit at a storage facility about 15 minutes away',
+        'Scope: large furniture only, as the customer asked. No kitchenware, no closets, no boxes of small items',
+        'Access: service elevator reserved, COI already submitted to management',
+        'Crew: 3 movers and a truck',
+        'Expected time: one day, 7 to 8 hours',
+        'On site: Russian or English, the customer\'s choice',
+      ]},
+
+      { type: 'h2', text: 'The 18 pieces' },
+      { type: 'ul', items: [
+        'A curved modular bouclé sofa, split into 4 modules, blanket first, then two passes of film',
+        'A 75-inch flat screen TV, in an XL TV box with a foam bag and corner blocks',
+        'A king bed and mattress: frame and headboard apart, hardware bagged, mattress bagged (3 pieces)',
+        'A queen bed and mattress, handled the same way (3 pieces)',
+        '4 kitchen bar stools, padded and wrapped one by one',
+        '2 area rugs, rolled and wrapped',
+        'A terrace sofa, if it clears the elevator, measured on site',
+      ]},
+
+      { type: 'h2', text: 'Why bouclé gets a blanket before film' },
+      { type: 'p', text: "White bouclé gets a blanket first and film over the blanket. Film straight onto bouclé traps moisture and yellows the fabric in a Florida storage unit, and film on its own leaves pressure marks on white bouclé within a few months." },
+      { type: 'p', text: "Our moving pads leave with the truck at the end of the day. So the estimate offered, as an option, 16 blankets bought for the job that stay on the furniture in storage. The TV box and the hardware boxes also stay with the furniture in the unit." },
+
+      { type: 'h2', text: 'The elevator decides the day' },
+      { type: 'p', text: "The 7 hours cover wrapping all 18 pieces, taking both beds apart, loading through the service elevator from the 52nd floor, the drive, and stacking the unit. A reserved elevator keeps the job at 7 hours. A shared one pushes it toward 8." },
+      { type: 'p', text: "There is no elevator fee, no long carry fee and no high floor fee. If the elevator is slow, the crew is already on the clock, so you pay the hourly rate and nothing on top." },
+
+      { type: 'h2', text: 'What it costs at current rates' },
+      { type: 'p', text: "Three movers are $179 an hour with a 3-hour minimum, and the truck for a three-mover crew is $179 per day, fuel and tolls included. Drive time to the storage unit is part of the hours." },
+      { type: 'ul', items: [
+        '7 hours: 7 × $179 = $1,253, plus the $179 truck = $1,432',
+        '8 hours: 8 × $179 = $1,432, plus the $179 truck = $1,611',
+      ]},
+      { type: 'p', text: "The TV and hardware boxes are one flat line on top. The storage blankets are optional." },
+
+      { type: 'h2', text: 'If you are planning the same move' },
+      { type: 'ul', items: [
+        'Reserve the service elevator rather than share it. On a high floor that is the difference between 7 and 8 hours.',
+        'Measure outdoor and terrace furniture against the elevator before the day, or plan for it to stay.',
+        'Decide whether you want protection that stays on the furniture in storage. Pads go back on the truck.',
+        'A list made from memory is fine. Anything extra found on the day moves at the same rate.',
+        'Glass, mirrors and stone tops need a box or crating, and that is priced on site before anyone touches them.',
+      ]},
+
+      { type: 'callout', title: 'Moving from a Sunny Isles Beach high floor?', text: 'Call 786-305-1844, in Russian or English, or request a written estimate at /quote. We send the COI to your building free and plan the hours around your elevator.' },
+    ],
+    related: ['pereezd-aventura-sunny-isles-russkogovoryashchih', 'what-is-coi-condo-move'],
+  },
+
+  {
+    slug: 'palm-beach-two-bedroom-high-rise-move',
+    title: 'A Two-Bedroom High-Rise Move Within Palm Beach: Crew, Hours and Cost',
+    metaTitle: 'Palm Beach High-Rise Two-Bedroom Move: 3 vs 4 Movers | Easy Move Florida',
+    metaDescription: 'How we planned a two-bedroom move from a Palm Beach high-rise, about 5 miles: 3 movers for 4 to 6 hours, $895 to $1,253 at current rates, and the 4-mover option priced side by side.',
+    excerpt: 'A two-bedroom move inside Palm Beach, starting from a high-rise with an elevator: why we recommended three movers when four were requested, and how fragile pieces are priced.',
+    publishedAt: '2026-12-03',
+    updatedAt: '2026-12-03',
+    author: 'Eugene Romanov',
+    readTime: '5 min',
+    category: 'High-Rise',
+    heroImage: '/images/Real/3.png',
+    body: [
+      { type: 'p', text: "Easy Move Florida planned a two-bedroom move between two homes in Palm Beach, about 5 miles apart, starting from a high-rise with an elevator. The recommendation was 3 movers for 4 to 6 hours, which is $895 to $1,253 at current rates with the truck; a 4-mover crew was priced alongside because the customer had asked for four." },
+      { type: 'p', text: "This is a written estimate for a move planned for Wednesday, December 16, 2026. It is not a completed job." },
+
+      { type: 'h2', text: 'The move in short' },
+      { type: 'ul', items: [
+        'From: a two-bedroom home in a Palm Beach high-rise, by elevator',
+        'To: another home in Palm Beach, about 5 miles away',
+        'Crew: 3 movers recommended, 4 movers priced as an option',
+        'Expected time: 4 to 6 hours with 3 movers, 4 to 5 hours with 4',
+        'Included: the crew, blankets, stretch wrap, dollies and straps, beds and tables taken apart and put back together, the truck with fuel, tolls and mileage',
+        'Building: COI for management, and the elevator reserved for the morning of the move',
+      ]},
+
+      { type: 'h2', text: 'What the building required' },
+      { type: 'p', text: "The building needed a certificate of insurance for its management. We issue it free, within 24 hours of booking. The estimate also asked the customer to reserve the elevator for the morning of the move, so the crew could start loading as soon as it arrived." },
+
+      { type: 'h2', text: 'Three movers or four' },
+      { type: 'p', text: "Three movers is what we recommend for a two-bedroom with an elevator. Four movers, as in the online request, cost more per hour." },
+      { type: 'p', text: "Put side by side at current rates, four movers for 4.75 hours come to $1,259.25 with their truck, while three movers for 5 hours come to $1,074. You pay for the hours actually worked, including the short drive between the two addresses." },
+
+      { type: 'h2', text: 'Fragile and valuable pieces are priced first' },
+      { type: 'p', text: "Glass tabletops, mirrors, marble or stone, artwork, antiques, a piano or a safe each need their own packing or crating, so they are not in the hourly figures. The estimate asked the customer to name them on the phone so each one could be priced before booking. Nothing is added on the day." },
+
+      { type: 'h2', text: 'What it costs at current rates' },
+      { type: 'p', text: "Three movers are $179 an hour and four are $219 an hour, both with a 3-hour minimum. The truck is charged per day at the crew rate: $179 with three movers, $219 with four." },
+      { type: 'ul', items: [
+        '3 movers, 4 hours: 4 × $179 = $716, plus the $179 truck = $895',
+        '3 movers, 5 hours: $895 + $179 = $1,074',
+        '3 movers, 6 hours: $1,074 + $179 = $1,253',
+        '4 movers, 4 hours: 4 × $219 = $876, plus the $219 truck = $1,095',
+        '4 movers, 4.75 hours: $1,040.25 + $219 = $1,259.25',
+        '4 movers, 5 hours: $1,095 + $219 = $1,314',
+      ]},
+      { type: 'p', text: "Packing is optional: $99 an hour for two packers or $139 an hour for three, with materials extra." },
+
+      { type: 'h2', text: 'If you are planning the same move' },
+      { type: 'ul', items: [
+        'Reserve the elevator for the morning and tell your mover the window.',
+        'Send the building management contact early, so the COI is approved before move day.',
+        'List your glass, stone, art and other fragile pieces when you ask for the estimate, so their price is fixed before booking.',
+        'Ask for the crew options side by side and compare the totals, not only the hourly rates.',
+      ]},
+
+      { type: 'callout', title: 'Planning a move in Palm Beach?', text: 'Call 786-305-1844 or request a written estimate at /quote. We will price three and four movers side by side and send your building its COI free.' },
+    ],
+    related: ['brickell-condo-move-checklist', 'miami-moving-cost-2026'],
+  },
+
+  {
+    slug: 'coral-springs-to-parkland-studio-move',
+    title: 'Coral Springs to Parkland Studio Move: Two Movers, About Three Hours',
+    metaTitle: 'Coral Springs to Parkland Studio Move: Cost & Time | Easy Move Florida',
+    metaDescription: 'How we quoted a studio move from Coral Springs to Parkland: 2 movers and a truck, expected inside the 3-hour minimum, $516 at current rates with fuel, tolls and mileage included.',
+    excerpt: 'A short studio move from Coral Springs to Parkland: what fits in the three-hour minimum, how the clock is counted, and what the bill looks like at current rates.',
+    publishedAt: '2026-12-03',
+    updatedAt: '2026-12-03',
+    author: 'Eugene Romanov',
+    readTime: '4 min',
+    category: 'Local',
+    heroImage: '/images/Real/2.png',
+    body: [
+      { type: 'p', text: "Easy Move Florida quoted a studio move from Coral Springs to Parkland with 2 movers and a truck, expected to fit inside the 3-hour minimum. At current rates that minimum is $516: 3 hours at $129 an hour plus the $129 truck, with fuel, tolls and mileage inside the truck line." },
+      { type: 'p', text: "This is a written quote from December 2026, not a completed job. We publish it because a studio between two neighboring Broward cities is one of the most common small moves we price." },
+
+      { type: 'h2', text: 'The move in short' },
+      { type: 'ul', items: [
+        'From: a studio in Coral Springs',
+        'To: Parkland',
+        'Crew: 2 movers for the whole job, loading and unloading',
+        'Expected time: inside the 3-hour minimum, with 4 and 5 hours priced so nothing comes as a surprise',
+        'Truck: for the day, fuel, tolls and mileage included',
+        'Protection: blankets and stretch wrap on the furniture, dollies and straps',
+        'Bed: taken apart in Coral Springs and set back up in Parkland',
+        'Boxes: packed and sealed by the customer before the crew arrives',
+      ]},
+
+      { type: 'h2', text: 'How the time is counted' },
+      { type: 'p', text: "The clock runs from the crew's arrival until the last item is placed. The first 3 hours are the minimum. After that it is $129 an hour for the two-mover crew, billed in 15-minute increments. A studio this close usually fits inside the three hours." },
+      { type: 'p', text: "The drive between the two addresses is part of the time. The drive from our base to your first address is not." },
+
+      { type: 'h2', text: 'What it costs at current rates' },
+      { type: 'ul', items: [
+        '3 hours: 3 × $129 = $387, plus the $129 truck = $516',
+        '4 hours: 4 × $129 = $516, plus the $129 truck = $645',
+        '5 hours: 5 × $129 = $645, plus the $129 truck = $774',
+      ]},
+      { type: 'p', text: "There is no separate fuel, toll or mileage charge. Packing is not in these figures: if you want the crew to pack, ask and it is quoted as its own line." },
+      { type: 'p', text: "The quote used two movers. A three-mover crew would start at $716 for the same three hours (3 × $179, plus the $179 truck), so for a studio this size two is the crew we send." },
+
+      { type: 'h2', text: 'What we needed to confirm' },
+      { type: 'ul', items: [
+        'The move date and start time',
+        'Both addresses, with the floor and the elevator, if there is one',
+      ]},
+      { type: 'p', text: "Floor and elevator details do not change the hourly rate. They tell us how long the carry will take, which is what decides whether a studio stays inside three hours." },
+
+      { type: 'h2', text: 'If you are planning the same move' },
+      { type: 'ul', items: [
+        'Have every box packed and sealed before the crew arrives. Packing on the clock is the most common reason a small move runs past the minimum.',
+        'Clear a path from the door to the truck and have the bed stripped.',
+        'Give your mover the floor and elevator details at both ends when you ask for the quote.',
+        'Ask to see the 4- and 5-hour figures as well as the minimum, so you know the worst case in advance.',
+        'Pick the date that suits you. The quote left it open, and the rate is the same on any day of the week.',
+      ]},
+
+      { type: 'callout', title: 'Moving a studio in Broward?', text: 'Call 786-305-1844 or request a written estimate at /quote. You get the 3-hour figure and the longer ones on the same page.' },
+    ],
+    related: ['miami-moving-cost-2026', 'south-florida-pre-move-checklist'],
+  },
+
+  {
+    slug: 'boca-raton-to-boynton-beach-move-with-stairs',
+    title: 'Boca Raton to Boynton Beach: Packing and Moving a Two-Bedroom With Stairs at Both Ends',
+    metaTitle: 'Boca Raton to Boynton Beach Move With Stairs: Crew & Cost | Easy Move Florida',
+    metaDescription: 'How we planned a packed two-bedroom move from a second-floor walk-up in Boca Raton to a Boynton Beach townhouse: 3 movers, 6 to 9 hours, $1,253 to $1,790 at current rates.',
+    excerpt: 'Stairs at both ends, heavy solid wood furniture and two bedrooms to pack: why we sent three movers when two were requested, and how the hours were built.',
+    publishedAt: '2026-12-03',
+    updatedAt: '2026-12-03',
+    author: 'Eugene Romanov',
+    readTime: '5 min',
+    category: 'Local',
+    heroImage: '/images/Real/Fort-Lauderdale.jpg',
+    body: [
+      { type: 'p', text: "Easy Move Florida planned a two-bedroom move from a second-floor apartment in Boca Raton, reached by stairs, to a two-story townhouse in Boynton Beach with the bedrooms upstairs. The plan was 3 movers for 6 to 9 hours, including about 3 to 4 hours of packing, which comes to $1,253 to $1,790 at current rates with the truck, plus a line for packing materials." },
+      { type: 'p', text: "This is a written estimate for a move planned for Saturday, December 19, 2026. It is not a completed job." },
+
+      { type: 'h2', text: 'The move in short' },
+      { type: 'ul', items: [
+        'From: a second-floor apartment in Boca Raton, by the stairs',
+        'To: a two-story townhouse in Boynton Beach, bedrooms up the stairs',
+        'Home: two bedrooms, mostly heavy solid wood furniture',
+        'Crew: 3 movers',
+        'Expected time: 6 to 9 hours, including about 3 to 4 hours of packing in Boca Raton',
+        'Packing: both bedrooms packed by our crew, every box labeled by room',
+        'Furniture: heavy wooden tables, recliners and sofas wrapped in blankets and stretch wrap, carried on dollies and straps',
+        'Beds and tables: taken apart where needed and set back up in Boynton Beach',
+        'Materials: 2 mattress covers, stretch wrap for the sofas, moving blankets, tape and TV boxes',
+      ]},
+
+      { type: 'h2', text: 'Why three movers, not two' },
+      { type: 'p', text: "The request was for 2 movers. We do not send a crew that small to a two-bedroom with stairs. Both homes are on two levels, so everything goes down one staircase and up another, and nearly everything is heavy solid wood: two beds, sofas, recliners with mechanisms, dressers and wooden tables." },
+      { type: 'p', text: "Two people could take 10 hours or more on this job, and carrying these pieces on stairs with two is hard on the furniture and unsafe for the crew. Even on ground floors or with elevators it would be a long day. The real volume only became clear from the customer's video walkthrough." },
+
+      { type: 'h2', text: 'How the day was planned' },
+      { type: 'p', text: "Packing comes first: about 3 to 4 hours in Boca Raton, with every box labeled for its room in the townhouse. Then the furniture is wrapped and carried down to the truck, driven north to Boynton Beach, and carried in, with the bedroom furniture going up to the second level and the beds set back up." },
+      { type: 'p', text: "The hours in the estimate include the packing and the carrying on both staircases. You pay only for the time actually worked, in 15-minute steps. A Saturday costs the same as a weekday: we have no weekend surcharge." },
+
+      { type: 'h2', text: 'What it costs at current rates' },
+      { type: 'p', text: "Three movers are $179 an hour with a 3-hour minimum, and the truck for a three-mover crew is $179 per day, fuel and tolls included." },
+      { type: 'ul', items: [
+        '6 hours: 6 × $179 = $1,074, plus the $179 truck = $1,253',
+        '7.5 hours: 7.5 × $179 = $1,342.50, plus the $179 truck = $1,521.50',
+        '9 hours: 9 × $179 = $1,611, plus the $179 truck = $1,790',
+      ]},
+      { type: 'p', text: 'The packing materials are one line on top, bought before the day. The stairs at both ends are part of the plan from the start, so nothing about them is added on move day.' },
+
+      { type: 'h2', text: 'If you are planning the same move' },
+      { type: 'ul', items: [
+        'Send a video of every room. On this job it showed a volume that a written list had not.',
+        'Do not undersize the crew to save on the hourly rate. With stairs and solid wood, two movers take longer and put the furniture at risk.',
+        'Tell your mover which pieces have mechanisms, such as recliners, and which tables come apart.',
+        'If you want packing, book it as part of the same day and ask for boxes labeled by room. At a townhouse with bedrooms upstairs, labels decide which boxes climb the stairs.',
+      ]},
+
+      { type: 'callout', title: 'Moving with stairs in Palm Beach County?', text: 'Call 786-305-1844 or request a written estimate at /quote. Send a short video of each room and we will size the crew and the hours to what we see.' },
+    ],
+    related: ['south-florida-pre-move-checklist', 'miami-moving-cost-2026'],
+  },
+
+  {
+    slug: 'boca-raton-to-fort-lauderdale-two-bedroom-move',
+    title: 'Boca Raton to Fort Lauderdale: Planning a Light Two-Bedroom Move Around a Key Pickup',
+    metaTitle: 'Boca Raton to Fort Lauderdale Move: 2BR Crew, Time & Cost | Easy Move Florida',
+    metaDescription: 'How we planned a light two-bedroom move from Boca Raton to the 10X apartment community in Fort Lauderdale, about 29 miles: 3 movers, 3.5 to 5 hours, $805.50 to $1,074 at current rates.',
+    excerpt: 'A light two-bedroom move from Boca Raton to Fort Lauderdale, timed around a 9 AM key pickup: the schedule, the crew choice, and the two beds that decide the hours.',
+    publishedAt: '2026-12-03',
+    updatedAt: '2026-12-03',
+    author: 'Eugene Romanov',
+    readTime: '5 min',
+    category: 'Local',
+    heroImage: '/images/Real/Fort-Lauderdale.jpg',
+    body: [
+      { type: 'p', text: "Easy Move Florida quoted a light two-bedroom move from Boca Raton to the 10X apartment community at 1919 SE 10th Ave, Fort Lauderdale, about 29 miles. The recommendation was 3 movers for 3.5 to 5 hours, $805.50 to $1,074 at current rates with the truck, with the crew arriving at 10:00 to 10:30 AM, after the customer's 9:00 AM key pickup." },
+      { type: 'p', text: "This is a written quote for a move planned for Tuesday, October 20, 2026. It is not a completed job." },
+
+      { type: 'h2', text: 'The move in short' },
+      { type: 'ul', items: [
+        'From: an apartment in Boca Raton',
+        'To: the 10X apartment community, 1919 SE 10th Ave, Fort Lauderdale',
+        'Distance: about 29 miles, 35 to 45 minutes with a loaded truck',
+        'Home: a light two-bedroom with no appliances',
+        'Inventory: a king bed and a queen bed, both taken apart and reassembled, a two-seater sofa, two living room chairs, boxes of dishes and glassware, and more household boxes',
+        'Crew: 3 movers recommended, 2 movers priced as an option',
+        'Included: moving blankets, shrink wrap, tape, floor runners and door jamb padding; both beds apart and back together; boxes placed in the right rooms',
+      ]},
+
+      { type: 'h2', text: 'Timing the crew around the keys' },
+      { type: 'p', text: "The customer was collecting keys at 10X at 9:00 AM, and the drive back up to Boca Raton takes roughly 25 to 35 minutes. A 10:00 to 10:30 AM arrival gave a buffer for that drive without leaving the crew waiting on the clock. If your new keys come on move day, plan the crew's arrival after them, not before." },
+
+      { type: 'h2', text: 'How the day was planned' },
+      { type: 'p', text: "For three movers at the middle of the range:" },
+      { type: 'ul', items: [
+        '10:00 to 10:15 AM: crew arrives in Boca Raton, walkthrough, floor and door protection down',
+        '10:15 to 11:45 AM: beds taken apart, furniture wrapped, everything loaded and strapped',
+        '11:45 AM to 12:30 PM: drive to Fort Lauderdale',
+        '12:30 to 1:45 PM: unloading, boxes to the right rooms, furniture placed',
+        '1:45 to 2:15 PM: both beds reassembled, packing debris removed, final walkthrough',
+      ]},
+      { type: 'p', text: "With two movers, expect to finish roughly an hour later. Dishes and glassware ride flat with nothing stacked on them, and any box that is not sealed gets taped by the crew at no charge." },
+
+      { type: 'h2', text: 'Why three movers for a light load' },
+      { type: 'p', text: "The time on this move is in the two beds. Both need full disassembly in Boca Raton and reassembly in Fort Lauderdale. With two movers, one is on the beds while the other carries alone, and that is where these days run long. With three, the beds and the carrying happen at the same time." },
+      { type: 'p', text: "If the elevator at 10X is busy, or the truck has to park further out than expected, two movers can easily reach 7 hours." },
+
+      { type: 'h2', text: 'What it costs at current rates' },
+      { type: 'p', text: "Three movers are $179 an hour and two are $129 an hour, with a 3-hour minimum. The truck is charged per day at the crew rate, fuel, tolls and mileage included." },
+      { type: 'ul', items: [
+        '3 movers, 3.5 hours: 3.5 × $179 = $626.50, plus the $179 truck = $805.50',
+        '3 movers, 5 hours: 5 × $179 = $895, plus the $179 truck = $1,074',
+        '2 movers, 4 hours: 4 × $129 = $516, plus the $129 truck = $645',
+        '2 movers, 6 hours: 6 × $129 = $774, plus the $129 truck = $903',
+        '2 movers, 7 hours: 7 × $129 = $903, plus the $129 truck = $1,032',
+      ]},
+      { type: 'p', text: "A long two-mover day ends up close to the three-mover ceiling in money and an hour later on the clock. A certificate of insurance for 10X management is free; send us the contact." },
+
+      { type: 'h2', text: 'If you are planning the same move' },
+      { type: 'ul', items: [
+        'Get the apartment number and the elevator or stairs details at both ends before the day.',
+        'Ask your new community whether it needs a COI, and pass the management contact to your mover.',
+        'Tell your mover roughly how far the truck can park from each door.',
+        'Send a rough final box count or a short video. None of this changes the rates. It sharpens the hours.',
+      ]},
+
+      { type: 'callout', title: 'Moving between Palm Beach County and Broward?', text: 'Call 786-305-1844 or request a written estimate at /quote. We will time the crew around your keys and price two and three movers side by side.' },
+    ],
+    related: ['what-is-coi-condo-move', 'miami-moving-cost-2026'],
+  },
+
+  {
+    slug: 'cutler-bay-to-fort-pierce-long-distance-move',
+    title: 'Cutler Bay to Fort Pierce: How We Plan a 145-Mile Move Inside Florida in One Day',
+    metaTitle: 'Cutler Bay to Fort Pierce Long-Distance Move Plan | Easy Move Florida',
+    metaDescription: 'How we planned a same-day move from Cutler Bay to Fort Pierce, about 145 miles: 2 movers, a 20 ft truck, 6.75 to 8.75 hours of work at $129 an hour, one trip up the Turnpike.',
+    excerpt: 'A same-day move from Cutler Bay to Fort Pierce, about 145 miles up the Turnpike: why a 20 ft truck, how the day runs, and how a long-distance move inside Florida is priced.',
+    publishedAt: '2026-12-03',
+    updatedAt: '2026-12-03',
+    author: 'Eugene Romanov',
+    readTime: '5 min',
+    category: 'Long-Distance',
+    heroImage: '/images/Real/2.png',
+    body: [
+      { type: 'p', text: "Easy Move Florida planned a move from a house in Cutler Bay to Fort Pierce, about 145 miles up the Turnpike, as a single same-day trip with 2 movers and a 20 ft truck. The estimate put 6.75 to 8.75 hours on the move itself at $129 an hour for the two-mover crew. Long distance inside Florida is quoted per job, so the truck for the full run is part of a written figure rather than a published rate." },
+      { type: 'p', text: "This is a written estimate from October 2026, not a completed job." },
+
+      { type: 'h2', text: 'The move in short' },
+      { type: 'ul', items: [
+        'From: a house in Cutler Bay',
+        'To: a house in Fort Pierce',
+        'Distance: about 145 miles, roughly 2 hours 45 minutes with a loaded truck',
+        'Crew: two movers, the same crew at both addresses',
+        'Truck: 20 ft, with blankets, dollies, straps and tools',
+        'Date: the customer\'s choice. Weekdays are best, with an 8:00 AM start',
+        'Included: loading, transport, unloading, placement, floor and door protection, beds and tables taken apart and reassembled',
+        'Not included: moving boxes and packing of loose items, available as a separate line',
+      ]},
+
+      { type: 'h2', text: 'Why we planned a 20 ft truck' },
+      { type: 'p', text: "On a local move, a second truck run costs an extra half hour. On this move it would mean another 290 miles and most of a day. A 15 ft truck holds a small one or two-bedroom home, while a 20 ft truck takes a two to three-bedroom home with room to load properly: heavy pieces at the front, nothing crushed." },
+      { type: 'p', text: "The difference in truck cost is small, and it removes the one risk that could really hurt the budget. If the inventory shows a smaller truck is plenty, we say so and lower the estimate." },
+
+      { type: 'h2', text: 'How the day would run' },
+      { type: 'ul', items: [
+        '7:15 AM: crew picks up the 20 ft truck and heads to Cutler Bay',
+        '8:00 AM: arrival, walkthrough, floor and door protection down',
+        '8:15 to 10:30 AM: disassembly, wrapping, loading and strapping',
+        '10:30 AM to 1:15 PM: drive north on the Turnpike to Fort Pierce',
+        '1:15 to 3:15 PM: unloading, boxes to rooms, furniture placed',
+        '3:15 to 3:45 PM: reassembly, debris removed, final walkthrough',
+      ]},
+      { type: 'p', text: "That schedule is for the middle of the range. You do not need to ride with us. Most people drive their own car and reach the new house ahead of the truck, so they can open up and show where things go." },
+
+      { type: 'h2', text: 'How it is priced' },
+      { type: 'p', text: "The work itself is hourly at the two-mover rate, in 15-minute steps:" },
+      { type: 'ul', items: [
+        'Low: 6.75 hours × $129 = $870.75, assuming about 2 hours of loading and 2 of unloading',
+        'High: 8.75 hours × $129 = $1,128.75, assuming about 3 hours of each',
+      ]},
+      { type: 'p', text: "The rest of the written figure is the truck for the whole run, quoted per job because the route is long distance, with fuel and Turnpike tolls inside it. There is no fuel surcharge and no toll billing later. Protective materials are included." },
+      { type: 'p', text: "The estimate also offered a flat price: send a short walkthrough video of every room, closets and garage included, and once the list is confirmed the price is fixed. The only thing that changes it is items that were not on the video." },
+
+      { type: 'h2', text: 'If you are planning the same move' },
+      { type: 'ul', items: [
+        'Send a video of every room, closets and garage included. It decides the truck size and makes a fixed price possible.',
+        'Plan one trip. On a 145-mile move, a second run is most of another day.',
+        'Start early on a weekday so everything is placed before evening.',
+        'Check whether the new community has an HOA or gate that needs the mover\'s details in advance, and whether it needs a COI.',
+        'Confirm the full delivery address, house number included, before the estimate is final.',
+      ]},
+
+      { type: 'callout', title: 'Moving from Miami-Dade up the coast?', text: 'Long distance inside Florida is quoted per job, in writing, within 24 hours. Call 786-305-1844 or send your details at /quote.' },
+    ],
+    related: ['moving-from-miami-to-orlando-cost-guide', 'miami-moving-cost-2026'],
+  },
+
+  {
+    slug: 'parkland-packing-and-moving-over-two-days',
+    title: 'Parkland to Parkland: Why We Planned Packing and Moving Over Two Days',
+    metaTitle: 'Parkland Packing and Moving Over Two Days: Plan & Cost | Easy Move Florida',
+    metaDescription: 'How we planned a move between two Parkland homes: a packing day of 4 to 6 hours, then a moving day of 5 to 7 hours with 3 movers. Care plan for glass, TVs and the office, costs at current rates.',
+    excerpt: 'A full household moving across Parkland: why we split packing and moving into two days, how the glass table, TVs and home office were planned, and what each day costs.',
+    publishedAt: '2026-12-03',
+    updatedAt: '2026-12-03',
+    author: 'Eugene Romanov',
+    readTime: '5 min',
+    category: 'Local',
+    heroImage: '/images/Real/5.png',
+    body: [
+      { type: 'p', text: "For a move between two homes in Parkland, Easy Move Florida recommended two days: a packing crew on the first day for 4 to 6 hours, and a moving crew on the second for 5 to 7 hours. At current rates the moving day with 3 movers comes to $1,074 to $1,432 with the truck, and the packing day with 4 packers to $676 to $1,014 in labor, with materials as their own line." },
+      { type: 'p', text: "This is a written proposal for a move planned for Thursday and Friday, October 29 and 30, 2026. It is not a completed job." },
+
+      { type: 'h2', text: 'The move in short' },
+      { type: 'ul', items: [
+        'From: a house in Parkland',
+        'To: another house in Parkland',
+        'Home: a full household, with a glass table, TVs, a home office with a monitor, full closets and a garage',
+        'Day 1: packing and preparation, 4 to 6 hours, four to five packers recommended',
+        'Day 2: moving, 5 to 7 hours, three to four movers recommended',
+        'Day 2 includes: loading, the drive between the two homes, unloading, furniture placed in the rooms you choose, and standard disassembly and reassembly of beds and tables',
+        'Crew sizes are chosen separately for each day',
+      ]},
+
+      { type: 'h2', text: 'Why two days' },
+      { type: 'p', text: "This home held a lot, and much of it was valuable. Packing all of it properly is half a day's work on its own. When packing and carrying are squeezed into one day, the crew ends up rushing the very items that need the most care." },
+      { type: 'p', text: "So the plan split the work. On the first day a dedicated crew does nothing but pack: every fragile piece wrapped, every box labeled by room, everything staged. On the second day the moving crew walks in and starts carrying from the first minute, with no packing on the clock and a shorter, more predictable day." },
+
+      { type: 'h2', text: 'The care plan' },
+      { type: 'ul', items: [
+        'Glass table: the top comes off its base, is wrapped in bubble wrap and moving blankets, and travels standing on its edge, never laid flat and never with anything stacked on it',
+        'TVs and the monitor: each screen in its own TV box, padded with bubble wrap, with cables and mounts packed and labeled with the screen they belong to',
+        'Home office: computer, monitor and accessories packed as one labeled set, so the office goes back together quickly',
+        'Kitchen: dishes and glassware wrapped piece by piece in packing paper, heavy items at the bottom, every box marked fragile',
+        'Garage: tools and garage items sorted and boxed on their own, so nothing heavy ends up on top of fragile boxes',
+        'Closets: clothing boxed closet by closet and labeled, so every wardrobe lands in the right room',
+        'Furniture and mattresses: blankets and stretch wrap on furniture, mattresses sealed in covers before they leave the bedroom',
+      ]},
+
+      { type: 'h2', text: 'What it costs at current rates' },
+      { type: 'p', text: "Packing is $169 an hour for four packers. Moving is $179 an hour for three movers or $219 an hour for four, and the truck is charged per day at the crew rate. All of it has a 3-hour minimum per day." },
+      { type: 'ul', items: [
+        'Packing day, 4 packers, 4 hours: 4 × $169 = $676',
+        'Packing day, 4 packers, 6 hours: 6 × $169 = $1,014',
+        'Moving day, 3 movers, 5 hours: 5 × $179 = $895, plus the $179 truck = $1,074',
+        'Moving day, 3 movers, 7 hours: 7 × $179 = $1,253, plus the $179 truck = $1,432',
+        'Moving day, 4 movers, 5 hours: 5 × $219 = $1,095, plus the $219 truck = $1,314',
+        'Moving day, 4 movers, 7 hours: 7 × $219 = $1,533, plus the $219 truck = $1,752',
+      ]},
+      { type: 'p', text: "On the packing day the materials, and the truck that brings them, are their own lines. The materials are a package rather than a count by the piece: boxes in all sizes, TV boxes, bubble wrap, moving blankets, stretch wrap, tape, mattress covers and packing paper for the kitchen." },
+      { type: 'p', text: "Time is counted from the crew's arrival to completion, in 15-minute increments. If something comes up that is not on the estimate, work pauses until you approve the revised number." },
+
+      { type: 'h2', text: 'If you are planning the same move' },
+      { type: 'ul', items: [
+        'If your home is full and has fragile pieces, ask for packing as its own day. The moving day gets shorter and calmer.',
+        'Point out the glass, the screens and the office equipment at the walkthrough, so each has a plan.',
+        'Keep garage items separate from the house. Heavy tools and fragile boxes should never share a stack.',
+        'Choose the crew size for each day on its own. Packing and carrying need different numbers of people.',
+      ]},
+
+      { type: 'callout', title: 'Packing and moving in Broward?', text: 'Call 786-305-1844 or request a written estimate at /quote. We will price the packing day and the moving day as separate lines, so you can choose the crew for each.' },
+    ],
+    related: ['south-florida-pre-move-checklist', 'how-to-pack-fine-art-antiques-miami-move'],
+  },
+
+  {
+    slug: 'how-long-to-pack-a-house-three-packer-plan',
+    title: 'How Long Does It Take to Pack a House? A Real Three-Packer Plan, Room by Room',
+    metaTitle: 'How Long to Pack a House: Real 3-Packer Plan & Cost | Easy Move Florida',
+    metaDescription: 'A real packing plan for a house with a kitchen, two bedrooms, an office and three closets: 3 packers for 5 to 7 hours, $695 to $973 in labor at $139 an hour. Room-by-room order and materials count.',
+    excerpt: 'How long packing a house actually takes, from one of our own estimates: the room order, the box count, a six-hour schedule and the labor cost with three packers.',
+    publishedAt: '2026-12-03',
+    updatedAt: '2026-12-03',
+    author: 'Eugene Romanov',
+    readTime: '5 min',
+    category: 'Specialty',
+    heroImage: '/images/Real/3.png',
+    body: [
+      { type: 'p', text: "For a house with a full kitchen, a primary bedroom, an office, a second bedroom with a walk-in closet, living and dining rooms and a front room, Easy Move Florida planned 3 packers for 5 to 7 hours. At our packing rate of $139 an hour for three packers, that is $695 to $973 in labor, with materials and the delivery of the packed boxes as separate lines." },
+      { type: 'p', text: "This is a written packing estimate for Friday, December 11, 2026, built from two video walkthroughs. It is not a completed job." },
+
+      { type: 'h2', text: 'The job in short' },
+      { type: 'ul', items: [
+        'Crew: 3 packers, 3-hour minimum',
+        'Expected time: 5 to 7 hours of packing',
+        'Scope: kitchen, three closets, bedrooms and office, living and dining. Big appliances stay',
+        'Screens: four TVs and two monitors taken down and wrapped',
+        'Furniture: some pieces carried to the garage, some wrapped',
+        'After packing: the packed boxes delivered in one trip with a truck and the crew',
+      ]},
+
+      { type: 'h2', text: 'What gets packed, room by room' },
+      { type: 'ul', items: [
+        'Kitchen: glassware and stemware, plates and bowls, pots and pans, food containers, pantry, spices, baking pans, the medicine drawer, toaster, mixer, air fryer and blender. Each glass and plate wrapped by hand',
+        'Primary bedroom and closet: hanging clothes into wardrobe boxes, shoes boxed, folded clothes and small items into bags, a jewelry cabinet emptied into a box, nightstands wrapped with their contents inside, the TV taken down and wrapped, a mattress bag left for the customer',
+        'Office: monitor wrapped, desk items boxed, TV taken down and wrapped, the closet packed; the cabinet goes to the garage as it is',
+        'Second bedroom: monitor wrapped, the walk-in closet packed, furniture carried to the garage unwrapped',
+        'Living and dining: TV wrapped, games boxed, TV console wrapped, dining table wrapped with extra care, shelf contents packed; couch and bench to the garage',
+        'Front room: TV, rug and floor lamp only',
+        'Bathrooms: drawer and vanity contents',
+      ]},
+
+      { type: 'h2', text: 'The materials, counted' },
+      { type: 'ul', items: [
+        '10 wardrobe boxes with a hanging bar, for clothes straight from the rail',
+        '10 small boxes, for toiletries, perfume, jewelry, spices and small heavy items',
+        '30 medium boxes, for glassware, plates, pantry, shoes, desk and closet items',
+        '27 large boxes, for pots and pans, small appliances, bags and hats, and padding for the TVs',
+        '3 rolls of stretch wrap, 1 roll of bubble cushion, 1 pack of packing paper, 1 queen or king mattress bag',
+        'Bags, tape, markers and room labels as needed',
+      ]},
+
+      { type: 'h2', text: 'How a six-hour day would run' },
+      { type: 'ul', items: [
+        '9:00 AM: walkthrough with the customer: what goes, what stays, what goes to the garage',
+        '9:15 to 11:30 AM: kitchen first, glass and plates by hand, with the closets going into wardrobe boxes at the same time',
+        '11:30 AM to 1:30 PM: bedrooms, office and bathrooms, with the TVs and monitors taken down and wrapped',
+        '1:30 to 3:00 PM: living and dining, furniture wrapped, couch and cabinets to the garage, then delivery of the packed boxes',
+      ]},
+
+      { type: 'h2', text: 'What it costs at current rates' },
+      { type: 'ul', items: [
+        '5 hours: 5 × $139 = $695',
+        '6 hours: 6 × $139 = $834',
+        '7 hours: 7 × $139 = $973',
+      ]},
+      { type: 'p', text: "A smaller job can go to two packers at $99 an hour. Materials and the delivery trip are added as their own lines. You pay for the hours actually worked, and if the day looks like running longer, we tell you on the spot." },
+
+      { type: 'h2', text: 'If you are planning the same job' },
+      { type: 'ul', items: [
+        'Send a video of every room, closets and drawers included. This plan was counted from two of them.',
+        'Decide before the day what goes to the garage and what stays. That is furniture the crew does not wrap.',
+        'Expect the kitchen to take the longest. Every glass and plate is wrapped by hand.',
+        'Tell us about any change since the video before the day, so the crew and materials match.',
+      ]},
+
+      { type: 'callout', title: 'Need a house packed in South Florida?', text: 'Call 786-305-1844 or request a written estimate at /quote. Send a video walkthrough and we will count the boxes and the hours from it.' },
+    ],
+    related: ['south-florida-pre-move-checklist', 'how-to-pack-fine-art-antiques-miami-move'],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | null {
