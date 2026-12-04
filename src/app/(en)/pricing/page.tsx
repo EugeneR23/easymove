@@ -240,7 +240,8 @@ export default function PricingPage() {
               ${HOURLY_RATE[2]}/hour for 2 movers or ${HOURLY_RATE[3]}/hour for 3, with a 3-hour minimum, plus a truck fee per day at the same figure as the crew rate. A typical 1-bedroom runs $516–$774 all-in.
             </p>
             <p className="text-gray-400 text-sm leading-relaxed max-w-2xl mx-auto mb-8">
-              The rate is locked before we start and never changes on move day. No fuel surcharge, no stairs fee, nothing on the invoice you didn&rsquo;t approve first.
+              The rate is locked before we start and never changes on move day. No fuel surcharge, no stairs fee, nothing on the invoice you didn&rsquo;t approve first.{' '}
+              <Link href="/moving-cost" className="text-gold underline">See worked examples by route</Link>.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link href="/quote">

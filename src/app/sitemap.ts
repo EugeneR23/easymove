@@ -5,6 +5,7 @@ import { COST_PAGES, COST_PAGES_RU, COST_PAGES_UA } from '@/lib/data/costPages';
 import { alternatesFor, keyForSlug, type Locale } from '@/lib/seo/routes';
 import { CITIES_UA } from '@/lib/data/citiesUa';
 import { lastModified } from '@/lib/seo/lastmod';
+import { ROUTE_EXAMPLES, ROUTE_EXAMPLES_UPDATED } from '@/lib/data/routeExamples';
 
 const siteUrl = 'https://www.easy-move-florida.com';
 
@@ -208,5 +209,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
   ];
 
-  return [...staticRoutes, ...cityRoutes, ...costRoutes, ...serviceRoutes, ...blogRoutes, ...ruRoutes, ...uaRoutes, ...localisedRoutes];
+  // Worked cost examples by route (routeExamples.ts).
+  const routeExampleRoutes: MetadataRoute.Sitemap = [
+    { url: `${siteUrl}/moving-cost`, lastModified: lastmod('/moving-cost'), changeFrequency: 'monthly', priority: 0.7 },
+    ...ROUTE_EXAMPLES.map((r) => ({
+      url: `${siteUrl}/moving-cost/${r.slug}`,
+      lastModified: new Date(ROUTE_EXAMPLES_UPDATED),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    })),
+  ];
+
+  return [...staticRoutes, ...cityRoutes, ...costRoutes, ...serviceRoutes, ...blogRoutes, ...routeExampleRoutes, ...ruRoutes, ...uaRoutes, ...localisedRoutes];
 }

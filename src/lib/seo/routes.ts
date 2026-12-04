@@ -95,7 +95,7 @@ const CUSTOM: Record<string, Partial<Record<Locale, string>>> = {
 
 /** English-only paths that carry a canonical but never a language cluster. */
 const EN_ONLY = [
-  'quote', 'reviews', 'blog', 'packing-services', 'coi-miami-condo-movers',
+  'quote', 'reviews', 'blog', 'packing-services', 'coi-miami-condo-movers', 'moving-cost',
   'services/residential-moving', 'services/long-distance-moving',
   'services/office-commercial', 'services/specialty-items', 'services/storage-solutions',
 ];
