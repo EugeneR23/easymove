@@ -36,6 +36,16 @@ export const NEWER: Record<string, string> = {
   // Russian twin added 2026-12-04, and the English index gained its hreflang pair.
   '/moving-cost': '2026-12-04',
   '/ru/moving-cost': '2026-12-04',
+  // Russian twins of nine city pages, first published 2026-12-05.
+  '/ru/brickell-movers': '2026-12-05',
+  '/ru/coconut-grove-movers': '2026-12-05',
+  '/ru/coral-gables-movers': '2026-12-05',
+  '/ru/doral-movers': '2026-12-05',
+  '/ru/north-miami-movers': '2026-12-05',
+  '/ru/dania-beach-movers': '2026-12-05',
+  '/ru/miramar-movers': '2026-12-05',
+  '/ru/pembroke-park-movers': '2026-12-05',
+  '/ru/lauderdale-lakes-movers': '2026-12-05',
 };
 
 /** YYYY-MM-DD for a served path ('/', '/ru/miami-movers', '/services/storage-solutions'). */

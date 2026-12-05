@@ -31,6 +31,7 @@ export const RU_NAMES: Record<string, string> = {
   'pembroke-park-movers': 'Пемброк-Парк',
   'lauderdale-lakes-movers': 'Лодердейл-Лейкс',
   'north-miami-movers': 'Норт-Майами',
+  'brickell-movers': 'Брикелл',
 };
 
 export const UA_NAMES: Record<string, string> = {

@@ -3,6 +3,7 @@ import { arrivalPromise, stairsCopy, stairsFee } from './policies';
 import { SERVICE_SCOPE } from './scope';
 
 import type { CityData } from './cities';
+import { CITIES_RU_B } from './citiesRuB';
 
 // Русские версии городских страниц — города с крупной русскоязычной общиной.
 // Не перевод английских страниц, а отдельные тексты под русские поисковые
@@ -1237,6 +1238,7 @@ export const CITIES_RU: CityData[] = [
       },
     ],
   },
+  ...CITIES_RU_B,
 ];
 
 export function getCityDataRu(slug: string): CityData | undefined {

@@ -81,6 +81,14 @@ const CITY_RU: Record<string, CityRu> = {
   'North Miami Beach': { nom: 'Норт-Майами-Бич', gen: 'Норт-Майами-Бич', acc: 'Норт-Майами-Бич', loc: 'Норт-Майами-Бич' },
   'Delray Beach':      { nom: 'Делрей-Бич', gen: 'Делрей-Бич', acc: 'Делрей-Бич', loc: 'Делрей-Бич' },
   'Weston':            { nom: 'Уэстон', gen: 'Уэстона', acc: 'Уэстон', loc: 'Уэстоне' },
+  // Not route cities: declined here for the Russian city pages added 2026-12-05.
+  'Coconut Grove':     { nom: 'Коконат-Гроув', gen: 'Коконат-Гроув', acc: 'Коконат-Гроув', loc: 'Коконат-Гроув' },
+  'Doral':             { nom: 'Дорал', gen: 'Дорала', acc: 'Дорал', loc: 'Дорале' },
+  'North Miami':       { nom: 'Норт-Майами', gen: 'Норт-Майами', acc: 'Норт-Майами', loc: 'Норт-Майами' },
+  'Dania Beach':       { nom: 'Дания-Бич', gen: 'Дания-Бич', acc: 'Дания-Бич', loc: 'Дания-Бич' },
+  'Miramar':           { nom: 'Мирамар', gen: 'Мирамара', acc: 'Мирамар', loc: 'Мирамаре' },
+  'Pembroke Park':     { nom: 'Пемброк-Парк', gen: 'Пемброк-Парка', acc: 'Пемброк-Парк', loc: 'Пемброк-Парке' },
+  'Lauderdale Lakes':  { nom: 'Лодердейл-Лейкс', gen: 'Лодердейл-Лейкс', acc: 'Лодердейл-Лейкс', loc: 'Лодердейл-Лейкс' },
 };
 
 /** Russian forms of a route city; throws on a city added to ROUTE_EXAMPLES without them. */
@@ -97,6 +105,7 @@ const RU_CITY_PAGES = new Set([
   '/miami-movers', '/sunny-isles-movers', '/hallandale-beach-movers', '/hollywood-movers', '/aventura-movers',
   '/fort-lauderdale-movers', '/miami-beach-movers', '/north-miami-beach-movers', '/pembroke-pines-movers',
   '/weston-movers', '/boca-raton-movers', '/delray-beach-movers',
+  '/brickell-movers', '/coral-gables-movers',
 ]);
 
 export interface RouteExampleRow {

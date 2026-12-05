@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { THUMBTACK } from '@/lib/data/credentials';
 import Link from 'next/link';
+import { RU_NAMES } from '@/lib/data/cityNames';
+import { localesOf, pathFor } from '@/lib/seo/routes';
 import Image from 'next/image';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
@@ -391,12 +393,9 @@ export default function RuHomePage() {
             <div className="flex flex-wrap justify-center gap-2">
               {[
                 { href: '/ru/russkie-gruzchiki-miami', label: 'Русские грузчики в Майами' },
-                { href: '/ru/miami-movers', label: 'Майами' },
-                { href: '/ru/sunny-isles-movers', label: 'Санни-Айлс-Бич' },
-                { href: '/ru/aventura-movers', label: 'Авентура' },
-                { href: '/ru/hallandale-beach-movers', label: 'Халландейл-Бич' },
-                { href: '/ru/hollywood-movers', label: 'Голливуд' },
-                { href: '/ru/fort-lauderdale-movers', label: 'Форт-Лодердейл' },
+                ...Object.keys(RU_NAMES)
+                  .filter((slug) => localesOf(slug).includes('ru'))
+                  .map((slug) => ({ href: pathFor(slug, 'ru') ?? `/ru/${slug}`, label: RU_NAMES[slug] })),
               ].map((c) => (
                 <Link
                   key={c.href}

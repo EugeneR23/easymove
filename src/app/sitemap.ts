@@ -155,6 +155,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/ru/coral-springs-movers`, lastModified: lastmod('/ru/coral-springs-movers'), changeFrequency: 'monthly', priority: 0.9, alternates: withAlternates('/coral-springs-movers') },
     { url: `${siteUrl}/ru/sunrise-movers`, lastModified: lastmod('/ru/sunrise-movers'), changeFrequency: 'monthly', priority: 0.9, alternates: withAlternates('/sunrise-movers') },
     { url: `${siteUrl}/ru/boynton-beach-movers`, lastModified: lastmod('/ru/boynton-beach-movers'), changeFrequency: 'monthly', priority: 0.9, alternates: withAlternates('/boynton-beach-movers') },
+    { url: `${siteUrl}/ru/brickell-movers`, lastModified: lastmod('/ru/brickell-movers'), changeFrequency: 'monthly', priority: 0.9, alternates: withAlternates('/brickell-movers') },
+    { url: `${siteUrl}/ru/coconut-grove-movers`, lastModified: lastmod('/ru/coconut-grove-movers'), changeFrequency: 'monthly', priority: 0.9, alternates: withAlternates('/coconut-grove-movers') },
+    { url: `${siteUrl}/ru/coral-gables-movers`, lastModified: lastmod('/ru/coral-gables-movers'), changeFrequency: 'monthly', priority: 0.9, alternates: withAlternates('/coral-gables-movers') },
+    { url: `${siteUrl}/ru/doral-movers`, lastModified: lastmod('/ru/doral-movers'), changeFrequency: 'monthly', priority: 0.9, alternates: withAlternates('/doral-movers') },
+    { url: `${siteUrl}/ru/north-miami-movers`, lastModified: lastmod('/ru/north-miami-movers'), changeFrequency: 'monthly', priority: 0.9, alternates: withAlternates('/north-miami-movers') },
+    { url: `${siteUrl}/ru/dania-beach-movers`, lastModified: lastmod('/ru/dania-beach-movers'), changeFrequency: 'monthly', priority: 0.9, alternates: withAlternates('/dania-beach-movers') },
+    { url: `${siteUrl}/ru/miramar-movers`, lastModified: lastmod('/ru/miramar-movers'), changeFrequency: 'monthly', priority: 0.9, alternates: withAlternates('/miramar-movers') },
+    { url: `${siteUrl}/ru/pembroke-park-movers`, lastModified: lastmod('/ru/pembroke-park-movers'), changeFrequency: 'monthly', priority: 0.9, alternates: withAlternates('/pembroke-park-movers') },
+    { url: `${siteUrl}/ru/lauderdale-lakes-movers`, lastModified: lastmod('/ru/lauderdale-lakes-movers'), changeFrequency: 'monthly', priority: 0.9, alternates: withAlternates('/lauderdale-lakes-movers') },
   ];
 
   // Cost, route and Ukrainian pages are derived from their data files, so a new
