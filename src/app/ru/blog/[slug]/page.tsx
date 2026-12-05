@@ -8,6 +8,7 @@ import CTABanner from '@/components/home/CTABanner';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import { Calendar, Clock, ArrowLeft, ArrowRight } from 'lucide-react';
 import { BLOG_POSTS_RU, getBlogPostRu } from '@/lib/data/blogRu';
+import { COST_PAGES_RU } from '@/lib/data/costPages';
 import { renderBlock } from '@/components/blog/renderBlock';
 import { pairAlternates } from '@/lib/seo/routes';
 import { ogImage } from '@/lib/seo/og';
@@ -107,6 +108,16 @@ export default function BlogPostPageRu({ params }: { params: { slug: string } })
                 Примеры по маршрутам на странице <Link href="/ru/moving-cost" className="underline">стоимости переезда</Link>,
                 ставки и правила на странице <Link href="/ru/pricing" className="underline">цен</Link>. Для письменной сметы
                 оставьте <Link href="/ru/contact" className="underline">заявку</Link> или позвоните 786-305-1844.
+              </p>
+              <p className="text-charcoal text-sm leading-relaxed mt-3">
+                Цены по городам:{' '}
+                {COST_PAGES_RU.map((c, i) => (
+                  <span key={c.slug}>
+                    {i > 0 && ', '}
+                    <Link href={`/${c.slug}`} className="underline">{c.cityNameRu ?? c.cityName}</Link>
+                  </span>
+                ))}
+                .
               </p>
             </aside>
           </div>

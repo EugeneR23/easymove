@@ -7,9 +7,10 @@ import Button from '@/components/ui/Button';
 import { Phone, Clock } from 'lucide-react';
 import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice } from '@/lib/pricing';
 import { bandHours, bandRange } from '@/lib/pricingCopy';
-import { COST_PAGES, type CostPageData } from '@/lib/data/costPages';
+import { COST_PAGES, COST_PAGES_RU, type CostPageData } from '@/lib/data/costPages';
 import { casesForCity, CASE_KIND_LABEL } from '@/lib/data/caseLinks';
-import { ROUTE_EXAMPLES } from '@/lib/data/routeExamples';
+import { ROUTE_EXAMPLES, cityRu } from '@/lib/data/routeExamples';
+import { BLOG_POSTS_RU } from '@/lib/data/blogRu';
 import { BLOG_POSTS } from '@/lib/data/blog';
 
 import { SITE_URL as siteUrl } from '@/lib/site';
@@ -164,6 +165,10 @@ export default function CostPage({ page, locale = 'en' }: { page: CostPageData; 
   const cases = locale === 'en' ? casesForCity(cityPath.slice(1)) : [];
   const routes = ROUTE_EXAMPLES.filter((r) => r.fromPage === cityPath || r.toPage === cityPath);
   const nearby = COST_PAGES.filter((c) => c.slug !== page.slug);
+  const nearbyRu = COST_PAGES_RU.filter((c) => c.slug !== page.slug);
+  const ruGuides = ['kak-schitaetsya-pochasovaya-oplata-pereezda', 'chto-dolzhno-byt-v-smete-na-pereezd', 'pereezd-v-kondo-coi-lift-pravila-zdaniya']
+    .map((s) => BLOG_POSTS_RU.find((p) => p.slug === s))
+    .filter((p): p is NonNullable<typeof p> => !!p);
 
   const faqJson = JSON.stringify({
     '@context': 'https://schema.org',
@@ -359,6 +364,55 @@ export default function CostPage({ page, locale = 'en' }: { page: CostPageData; 
                 <span key={c.slug}>
                   {i > 0 && ', '}
                   <Link href={`/${c.slug}`} className="text-gold hover:underline">{c.cityName}</Link>
+                </span>
+              ))}
+              .
+            </p>
+          </div>
+        </section>
+        )}
+
+        {/* Russian counterpart: route pages through this city, the Russian
+            guides on estimates and hourly billing, the other Russian cost pages.
+            The English cases have no Russian twins, so they are not listed. */}
+        {locale === 'ru' && (
+        <section className="section-padding bg-white border-t border-gray-100">
+          <div className="container-max max-w-3xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-charcoal mb-3 leading-tight">
+              {`Примеры расчётов: ${city}`}
+            </h2>
+            <p className="text-gray-600 text-sm leading-relaxed mb-6">
+              Стоимость по маршрутам посчитана нашим калькулятором по текущему прайсу.
+            </p>
+            {routes.length > 0 && (
+              <p className="text-gray-700 text-sm leading-relaxed mb-4">
+                Маршруты через этот город:{' '}
+                {routes.map((r, i) => (
+                  <span key={r.slug}>
+                    {i > 0 && ', '}
+                    <Link href={`/ru/moving-cost/${r.slug}`} className="text-gold hover:underline">{`${cityRu(r.from).nom} → ${cityRu(r.to).nom}`}</Link>
+                  </span>
+                ))}
+                .
+              </p>
+            )}
+            {ruGuides.length > 0 && (
+              <p className="text-gray-700 text-sm leading-relaxed mb-4">
+                Статьи:{' '}
+                {ruGuides.map((g, i) => (
+                  <span key={g.slug}>
+                    {i > 0 && ' · '}
+                    <Link href={`/ru/blog/${g.slug}`} className="text-gold hover:underline">{g.title}</Link>
+                  </span>
+                ))}
+              </p>
+            )}
+            <p className="text-gray-700 text-sm leading-relaxed">
+              Цены на переезд в других городах:{' '}
+              {nearbyRu.map((c, i) => (
+                <span key={c.slug}>
+                  {i > 0 && ', '}
+                  <Link href={`/${c.slug}`} className="text-gold hover:underline">{c.cityNameRu ?? c.cityName}</Link>
                 </span>
               ))}
               .

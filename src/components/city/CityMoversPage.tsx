@@ -340,8 +340,9 @@ interface Props {
   locale?: Locale;
 }
 
-const PRICE_ROWS: [string, string][] = [
-  ['studio', 'Studio'], ['1br', '1 bedroom'], ['2br', '2 bedrooms'], ['3br', '3 bedrooms'], ['4br', '4+ bedrooms'],
+const PRICE_ROWS: [string, string, string][] = [
+  ['studio', 'Studio', 'Студия'], ['1br', '1 bedroom', '1 спальня'], ['2br', '2 bedrooms', '2 спальни'],
+  ['3br', '3 bedrooms', '3 спальни'], ['4br', '4+ bedrooms', '4+ спальни'],
 ];
 
 export default function CityMoversPage({ city, locale = 'en' }: Props) {
@@ -371,6 +372,8 @@ export default function CityMoversPage({ city, locale = 'en' }: Props) {
   const cases = locale === 'en' ? casesForCity(baseSlug) : [];
   const routes = isUa ? [] : ROUTE_EXAMPLES.filter((r) => r.fromPage === `/${baseSlug}` || r.toPage === `/${baseSlug}`);
   const path = `/${city.slug}`;
+  // "в Авентуре": the prepositional form from the route data, else the plain name.
+  const ruLoc = isRu ? (() => { try { return cityRu(city.name).loc; } catch { return RU_NAMES[baseSlug] ?? city.name; } })() : city.name;
 
   // This page no longer re-declares the organization. It references it. The two
   // competing definitions of <site>/#organization are why src/lib/seo/schema.ts
@@ -577,35 +580,37 @@ export default function CityMoversPage({ city, locale = 'en' }: Props) {
         )}
 
         {/* ── What a move here costs, by home size ─────────────────────── */}
-        {/* English only. Every figure is pricingCopy arithmetic, the same one
-            /pricing and the cost pages use; the link sends the reader to the
-            city's own cost page for what moves the hours here. */}
-        {locale === 'en' && (
+        {/* English and Russian. Every figure is pricingCopy arithmetic, the
+            same one /pricing and the cost pages use; the link goes to the
+            city's own cost page in the page's language. */}
+        {(locale === 'en' || isRu) && (
         <section className="section-padding bg-white border-t border-gray-100">
           <div className="container-max max-w-3xl mx-auto">
-            <p className="text-charcoal text-xs font-semibold tracking-[0.3em] uppercase mb-3 text-center">Prices</p>
+            <p className="text-charcoal text-xs font-semibold tracking-[0.3em] uppercase mb-3 text-center">{isRu ? 'Цены' : 'Prices'}</p>
             <h2 className="font-display text-2xl md:text-3xl font-bold text-charcoal mb-3 text-center">
-              {`What a move in ${city.name} costs, by home size`}
+              {isRu ? `Сколько стоит переезд в ${ruLoc}: по размеру квартиры` : `What a move in ${city.name} costs, by home size`}
             </h2>
             <p className="text-gray-600 text-sm leading-relaxed mb-6 text-center">
-              {`Hours at the crew's hourly rate, plus the truck for the day at that same rate. ${MIN_HOURS}-hour minimum, then 15-minute steps.`}
+              {isRu
+                ? `Часы по ставке бригады плюс трак за день по той же ставке. Минимум ${MIN_HOURS} часа, дальше шагами по 15 минут.`
+                : `Hours at the crew's hourly rate, plus the truck for the day at that same rate. ${MIN_HOURS}-hour minimum, then 15-minute steps.`}
             </p>
             <div className="overflow-x-auto">
               <table className="w-full text-sm border border-gray-200">
                 <thead className="bg-cream text-charcoal">
                   <tr>
-                    <th className="text-left p-3">Home size</th>
-                    <th className="text-left p-3">Crew</th>
-                    <th className="text-left p-3">Typical time</th>
-                    <th className="text-left p-3">All-in total</th>
+                    <th className="text-left p-3">{isRu ? 'Жильё' : 'Home size'}</th>
+                    <th className="text-left p-3">{isRu ? 'Бригада' : 'Crew'}</th>
+                    <th className="text-left p-3">{isRu ? 'Обычно' : 'Typical time'}</th>
+                    <th className="text-left p-3">{isRu ? 'Итого' : 'All-in total'}</th>
                   </tr>
                 </thead>
                 <tbody>
-                  {PRICE_ROWS.map(([key, label]) => (
+                  {PRICE_ROWS.map(([key, label, labelRu]) => (
                     <tr key={key} className="border-t border-gray-200">
-                      <td className="p-3 text-charcoal">{label}</td>
-                      <td className="p-3 text-gray-600">{bandCrew(key)} movers</td>
-                      <td className="p-3 text-gray-600">{bandHours(key)} hours</td>
+                      <td className="p-3 text-charcoal">{isRu ? labelRu : label}</td>
+                      <td className="p-3 text-gray-600">{bandCrew(key)} {isRu ? 'грузчика' : 'movers'}</td>
+                      <td className="p-3 text-gray-600">{bandHours(key)} {isRu ? 'ч' : 'hours'}</td>
                       <td className="p-3 font-semibold text-charcoal">{bandRange(key)}</td>
                     </tr>
                   ))}
@@ -614,8 +619,8 @@ export default function CityMoversPage({ city, locale = 'en' }: Props) {
             </div>
             {costPage && (
               <p className="text-gray-600 text-sm leading-relaxed mt-5 text-center">
-                {`What makes one ${city.name} move take longer than another: `}
-                <Link href={`/${costPage.slug}`} className="text-gold hover:underline">{`how much movers cost in ${city.name}`}</Link>.
+                {isRu ? 'Почему один переезд занимает больше часов, чем другой: ' : `What makes one ${city.name} move take longer than another: `}
+                <Link href={`/${costPage.slug}`} className="text-gold hover:underline">{isRu ? `цены на переезд в ${ruLoc}` : `how much movers cost in ${city.name}`}</Link>.
               </p>
             )}
           </div>

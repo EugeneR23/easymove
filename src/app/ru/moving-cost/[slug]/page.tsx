@@ -9,6 +9,7 @@ import {
   ROUTE_EXAMPLES, ROUTE_EXAMPLES_UPDATED, HOME_SIZE_LABEL_RU, getRouteExample, routeExampleFigures, cityRu, ruCityPage,
 } from '@/lib/data/routeExamples';
 import { MIN_HOURS } from '@/lib/pricing';
+import { COST_PAGES_RU } from '@/lib/data/costPages';
 import { COI } from '@/lib/data/policies';
 import { PHONE, telHref } from '@/lib/data/contact';
 import { pairAlternates } from '@/lib/seo/routes';
@@ -50,6 +51,9 @@ export default function RouteExamplePageRu({ params }: { params: { slug: string 
   const others = ROUTE_EXAMPLES.filter((x) => x.slug !== r.slug && (x.from === r.from || x.to === r.to || x.from === r.to || x.to === r.from));
   const fromPage = ruCityPage(r.fromPage);
   const toPage = ruCityPage(r.toPage);
+  const endCosts = [r.fromPage, r.toPage]
+    .map((p) => COST_PAGES_RU.find((c) => p && c.citySlug === `ru${p}`))
+    .filter((c): c is NonNullable<typeof c> => !!c);
 
   const faq = [
     {
@@ -172,6 +176,18 @@ export default function RouteExamplePageRu({ params }: { params: { slug: string 
               {fromPage && <Link href={fromPage} className="text-gold underline">переезды в {from.loc}</Link>}
               {fromPage && toPage && ' и '}
               {toPage && <Link href={toPage} className="text-gold underline">переезды в {to.loc}</Link>}.
+            </p>
+          )}
+          {endCosts.length > 0 && (
+            <p className="text-gray-700 text-base leading-relaxed mb-3">
+              Цены по размеру квартиры:{' '}
+              {endCosts.map((c, i) => (
+                <span key={c.slug}>
+                  {i > 0 && ' и '}
+                  <Link href={`/${c.slug}`} className="text-gold underline">сколько стоит переезд в {cityRu(c.cityName).loc}</Link>
+                </span>
+              ))}
+              .
             </p>
           )}
           {others.length > 0 && (

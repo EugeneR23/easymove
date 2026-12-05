@@ -407,6 +407,25 @@ export default function RuHomePage() {
                 </Link>
               ))}
             </div>
+            <p className="text-gray-600 text-sm mt-8 leading-relaxed">
+              Сколько стоит переезд, с итогами по размеру квартиры:{' '}
+              {[
+                { href: '/ru/moving-cost-miami', label: 'Майами' },
+                { href: '/ru/moving-cost-miami-beach', label: 'Майами-Бич' },
+                { href: '/ru/moving-cost-sunny-isles', label: 'Санни-Айлс-Бич' },
+                { href: '/ru/moving-cost-aventura', label: 'Авентура' },
+                { href: '/ru/moving-cost-hallandale-beach', label: 'Халландейл-Бич' },
+                { href: '/ru/moving-cost-hollywood', label: 'Голливуд' },
+                { href: '/ru/moving-cost-fort-lauderdale', label: 'Форт-Лодердейл' },
+                { href: '/ru/moving-cost', label: 'примеры по маршрутам' },
+              ].map((c, i) => (
+                <span key={c.href}>
+                  {i > 0 && ', '}
+                  <Link href={c.href} className="text-gold hover:underline">{c.label}</Link>
+                </span>
+              ))}
+              .
+            </p>
           </div>
         </section>
 
