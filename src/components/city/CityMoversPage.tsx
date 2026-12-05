@@ -19,6 +19,7 @@ import { CITIES_UA } from '@/lib/data/citiesUa';
 import { COST_PAGES, COST_PAGES_RU, COST_PAGES_UA , EXTERNAL_COST_PAGES } from '@/lib/data/costPages';
 import { HOURLY_RATE, MIN_HOURS } from '@/lib/pricing';
 import { bandCrew, bandHours, bandRange } from '@/lib/pricingCopy';
+import { buildingNotesFor } from '@/lib/data/buildingNotes';
 import { BLOG_POSTS } from '@/lib/data/blog';
 import { casesForCity, CASE_KIND_LABEL } from '@/lib/data/caseLinks';
 import { ROUTE_EXAMPLES, cityRu } from '@/lib/data/routeExamples';
@@ -372,6 +373,7 @@ export default function CityMoversPage({ city, locale = 'en' }: Props) {
   const cases = locale === 'en' ? casesForCity(baseSlug) : [];
   const routes = isUa ? [] : ROUTE_EXAMPLES.filter((r) => r.fromPage === `/${baseSlug}` || r.toPage === `/${baseSlug}`);
   const path = `/${city.slug}`;
+  const notes = buildingNotesFor(baseSlug);
   // "в Авентуре": the prepositional form from the route data, else the plain name.
   const ruLoc = isRu ? (() => { try { return cityRu(city.name).loc; } catch { return RU_NAMES[baseSlug] ?? city.name; } })() : city.name;
 
@@ -575,6 +577,33 @@ export default function CityMoversPage({ city, locale = 'en' }: Props) {
               <a href="tel:+17863051844" className="text-gold hover:underline">{t.callUs}</a>
               {t.weCover}
             </p>
+          </div>
+        </section>
+        )}
+
+        {/* ── From our own paperwork: buildings and what they asked for ── */}
+        {/* buildingNotes.ts, read off the owner's certificates and estimates.
+            English and Russian; Ukrainian pages do not carry it yet. */}
+        {(locale === 'en' || isRu) && notes.length > 0 && (
+        <section className="section-padding bg-cream border-t border-gray-100">
+          <div className="container-max max-w-3xl mx-auto">
+            <p className="text-charcoal text-xs font-semibold tracking-[0.3em] uppercase mb-3 text-center">{isRu ? 'Из наших документов' : 'From our paperwork'}</p>
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-charcoal mb-3 text-center">
+              {isRu ? `Здания в ${ruLoc}, для которых мы оформляли COI в 2026 году` : `${city.name} buildings we issued certificates of insurance for in 2026`}
+            </h2>
+            <p className="text-gray-600 text-sm leading-relaxed mb-6 text-center">
+              {isRu
+                ? 'Каждое здание хочет сертификат по-своему. Вот что просили эти, по нашим сертификатам и сметам.'
+                : 'Every building wants the certificate its own way. This is what these ones asked for, taken from our own certificates and estimates.'}
+            </p>
+            <ul className="space-y-4">
+              {notes.map((n) => (
+                <li key={n.building} className="bg-white border border-gray-200 p-5">
+                  <h3 className="font-semibold text-charcoal mb-1">{n.building}</h3>
+                  <p className="text-gray-600 text-sm leading-relaxed">{isRu ? n.ru : n.en}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
         )}

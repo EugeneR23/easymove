@@ -11,6 +11,7 @@ import { COST_PAGES, COST_PAGES_RU, type CostPageData } from '@/lib/data/costPag
 import { casesForCity, CASE_KIND_LABEL } from '@/lib/data/caseLinks';
 import { ROUTE_EXAMPLES, cityRu } from '@/lib/data/routeExamples';
 import { BLOG_POSTS_RU } from '@/lib/data/blogRu';
+import { buildingNotesFor } from '@/lib/data/buildingNotes';
 import { BLOG_POSTS } from '@/lib/data/blog';
 
 import { SITE_URL as siteUrl } from '@/lib/site';
@@ -166,6 +167,7 @@ export default function CostPage({ page, locale = 'en' }: { page: CostPageData; 
   const routes = ROUTE_EXAMPLES.filter((r) => r.fromPage === cityPath || r.toPage === cityPath);
   const nearby = COST_PAGES.filter((c) => c.slug !== page.slug);
   const nearbyRu = COST_PAGES_RU.filter((c) => c.slug !== page.slug);
+  const notes = buildingNotesFor(page.citySlug);
   const ruGuides = ['kak-schitaetsya-pochasovaya-oplata-pereezda', 'chto-dolzhno-byt-v-smete-na-pereezd', 'pereezd-v-kondo-coi-lift-pravila-zdaniya']
     .map((s) => BLOG_POSTS_RU.find((p) => p.slug === s))
     .filter((p): p is NonNullable<typeof p> => !!p);
@@ -328,6 +330,15 @@ export default function CostPage({ page, locale = 'en' }: { page: CostPageData; 
             <p className="text-gray-600 text-sm leading-relaxed mb-6">
               Estimates we wrote and jobs we finished, each labelled for what it is, and route costs worked out by our calculator at the current rate card.
             </p>
+            {notes.length > 0 && (
+              <ul className="space-y-3 mb-6">
+                {notes.map((n) => (
+                  <li key={n.building} className="text-gray-700 text-sm leading-relaxed">
+                    <span className="font-semibold text-charcoal">{n.building}.</span> {n.en}
+                  </li>
+                ))}
+              </ul>
+            )}
             {cases.length > 0 && (
               <ul className="space-y-4 mb-6">
                 {cases.map(({ link, similar }) => {
@@ -384,6 +395,15 @@ export default function CostPage({ page, locale = 'en' }: { page: CostPageData; 
             <p className="text-gray-600 text-sm leading-relaxed mb-6">
               Стоимость по маршрутам посчитана нашим калькулятором по текущему прайсу.
             </p>
+            {notes.length > 0 && (
+              <ul className="space-y-3 mb-6">
+                {notes.map((n) => (
+                  <li key={n.building} className="text-gray-700 text-sm leading-relaxed">
+                    <span className="font-semibold text-charcoal">{n.building}.</span> {n.ru}
+                  </li>
+                ))}
+              </ul>
+            )}
             {routes.length > 0 && (
               <p className="text-gray-700 text-sm leading-relaxed mb-4">
                 Маршруты через этот город:{' '}
