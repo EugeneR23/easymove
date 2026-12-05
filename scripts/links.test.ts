@@ -17,6 +17,8 @@ import { CITIES_UA } from '../src/lib/data/citiesUa';
 import { COST_PAGES, COST_PAGES_RU, COST_PAGES_UA } from '../src/lib/data/costPages';
 import { localeOfPath, localesOf, pathFor, ROUTE_KEYS, switchPath } from '../src/lib/seo/routes';
 import { CONTENT_FLOOR, NEWER } from '../src/lib/seo/lastmod';
+import { BLOG_POSTS } from '../src/lib/data/blog';
+import { CASE_LINKS } from '../src/lib/data/caseLinks';
 
 let failed = 0;
 function check(name: string, cond: boolean, actual: unknown) {
@@ -300,6 +302,27 @@ console.log('\n[9] Share images state the size of the file, not a typed guess');
     if (/url:[^,\n]+,\s*width:\s*\d+,\s*height:\s*\d+,\s*alt:/.test(body)) typed.push(posix(f));
   }
   check('no openGraph image types its own width and height', typed.length === 0, typed);
+}
+
+console.log('\n[10] Case links point at real posts and city pages, and label each post as it labels itself');
+{
+  // 2026-12-05: city pages now list the blog cases for their city, each tagged
+  // "completed" or "estimate". A wrong tag would present a written estimate as
+  // a move we did, so the tag is checked against the post's own disclaimer.
+  const posts = new Map(BLOG_POSTS.map((p) => [p.slug, p]));
+  const citySlugs = new Set(CITIES.map((c) => c.slug));
+  const missingPost = CASE_LINKS.filter((c) => !posts.has(c.post)).map((c) => c.post);
+  check('every case link names an existing blog post', missingPost.length === 0, missingPost);
+  const missingCity = CASE_LINKS.flatMap((c) => [...c.cities, ...(c.similar ?? [])]).filter((s) => !citySlugs.has(s));
+  check('every case link names an existing city page', missingCity.length === 0, missingCity);
+  const disclaims = (slug: string) => {
+    const text = JSON.stringify(posts.get(slug)?.body ?? []);
+    return /not a (completed|finished) job|It is not a completed job/i.test(text);
+  };
+  const wrongTag = CASE_LINKS
+    .filter((c) => (c.kind === 'completed' && disclaims(c.post)) || (c.kind === 'estimate' && !disclaims(c.post)))
+    .map((c) => `${c.post}: ${c.kind}`);
+  check('case tags match each post\'s own "not a completed job" line', wrongTag.length === 0, wrongTag);
 }
 
 console.log(failed ? `\n${failed} FAILURE(S)` : '\nALL PASS');

@@ -18,6 +18,9 @@ import { CITIES_RU } from '@/lib/data/citiesRu';
 import { CITIES_UA } from '@/lib/data/citiesUa';
 import { COST_PAGES, COST_PAGES_RU, COST_PAGES_UA , EXTERNAL_COST_PAGES } from '@/lib/data/costPages';
 import { HOURLY_RATE, MIN_HOURS } from '@/lib/pricing';
+import { BLOG_POSTS } from '@/lib/data/blog';
+import { casesForCity, CASE_KIND_LABEL } from '@/lib/data/caseLinks';
+import { ROUTE_EXAMPLES, cityRu } from '@/lib/data/routeExamples';
 
 
 /**
@@ -244,6 +247,7 @@ const UI = {
     weCover: ' — we likely cover your area.',
     freeEstimate: 'Free Estimate',
     readyToMove: (c: CityData) => `Ready to Move in ${c.name}?`,
+    quoteNeeds: 'For a written estimate, send the date, both addresses, the elevator or loading-dock window each building allows, any large or fragile pieces, and whether a building needs a certificate of insurance.',
     commonQuestions: 'Common Questions',
     faqTitle: (c: CityData) => `${c.name} Moving FAQs`,
     reviewsKicker: 'Verified Reviews',
@@ -276,6 +280,7 @@ const UI = {
     weCover: ' — скорее всего, мы туда выезжаем.',
     freeEstimate: 'Бесплатная смета',
     readyToMove: (c: CityData) => `Переезжаете в ${c.name}?`,
+    quoteNeeds: 'Для письменной сметы пришлите дату, оба адреса, окно лифта или погрузочной зоны в каждом здании, крупные и хрупкие вещи и нужен ли зданию сертификат страхования (COI).',
     commonQuestions: 'Частые вопросы',
     faqTitle: (c: CityData) => `Вопросы о переезде — ${c.name}`,
     reviewsKicker: 'Проверенные отзывы',
@@ -310,6 +315,7 @@ const UI = {
     weCover: ' — найімовірніше, ми туди виїжджаємо.',
     freeEstimate: 'Безкоштовний кошторис',
     readyToMove: (c: CityData) => `Переїжджаєте в ${c.name}?`,
+    quoteNeeds: 'Для письмового кошторису надішліть дату, обидві адреси, вікно ліфта чи вантажної зони в кожній будівлі, великі та крихкі речі і чи потрібен будівлі сертифікат страхування (COI).',
     commonQuestions: 'Часті питання',
     faqTitle: (c: CityData) => `Питання про переїзд — ${c.name}`,
     reviewsKicker: 'Перевірені відгуки',
@@ -355,6 +361,10 @@ export default function CityMoversPage({ city, locale = 'en' }: Props) {
   // on every locale, so /ru/miami-movers told a crawler its entity lived at
   // /miami-movers.
   const prefix = isRu ? '/ru' : isUa ? '/ua' : '';
+  // Blog cases are English; the Russian pages get the Russian route pages.
+  const baseSlug = city.slug.replace(/^(ru|ua)\//, '');
+  const cases = locale === 'en' ? casesForCity(baseSlug) : [];
+  const routes = isUa ? [] : ROUTE_EXAMPLES.filter((r) => r.fromPage === `/${baseSlug}` || r.toPage === `/${baseSlug}`);
   const path = `/${city.slug}`;
 
   // This page no longer re-declares the organization. It references it. The two
@@ -561,13 +571,66 @@ export default function CityMoversPage({ city, locale = 'en' }: Props) {
         </section>
         )}
 
+        {/* ── Worked examples: blog cases and route cost pages ──────────── */}
+        {/* Cases come from caseLinks.ts and carry their own label (completed
+            or estimate); route pages from routeExamples.ts, where either end
+            is this city. Russian pages get the Russian route pages; the cases
+            are English only, so they stay off the localised pages. */}
+        {(cases.length > 0 || routes.length > 0) && (
+        <section className="section-padding bg-cream border-t border-gray-100">
+          <div className="container-max max-w-4xl mx-auto">
+            <p className="text-charcoal text-xs font-semibold tracking-[0.3em] uppercase mb-3 text-center">
+              {isRu ? 'Примеры' : 'Examples'}
+            </p>
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-charcoal mb-8 text-center">
+              {isRu ? `Расчёты переездов: ${RU_NAMES[city.slug.replace(/^ru\//, '')] ?? city.name}` : `Moves we have planned in and around ${city.name}`}
+            </h2>
+            {cases.length > 0 && (
+              <ul className="space-y-4 mb-8">
+                {cases.map(({ link, similar }) => {
+                  const post = BLOG_POSTS.find((p) => p.slug === link.post)!;
+                  return (
+                    <li key={link.post} className="bg-white border border-gray-200 p-5">
+                      <p className="text-gold text-[10px] font-bold tracking-widest uppercase mb-1">
+                        {CASE_KIND_LABEL[link.kind].en}{similar ? ` · similar work nearby, not in ${city.name}` : ''}
+                      </p>
+                      <Link href={`/blog/${post.slug}`} className="font-display text-lg font-semibold text-charcoal hover:text-gold transition-colors">
+                        {post.title}
+                      </Link>
+                      <p className="text-gray-500 text-sm leading-relaxed mt-1">{post.excerpt}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {routes.length > 0 && (
+              <p className="text-gray-600 text-sm leading-relaxed text-center">
+                {isRu ? 'Стоимость по маршрутам, по нашему калькулятору: ' : 'Cost worked out by route, from our calculator: '}
+                {routes.map((r, i) => (
+                  <span key={r.slug}>
+                    {i > 0 && ', '}
+                    <Link href={isRu ? `/ru/moving-cost/${r.slug}` : `/moving-cost/${r.slug}`} className="text-gold hover:underline">
+                      {isRu ? `${cityRu(r.from).nom} → ${cityRu(r.to).nom}` : `${r.from} to ${r.to}`}
+                    </Link>
+                  </span>
+                ))}
+                .
+              </p>
+            )}
+          </div>
+        </section>
+        )}
+
         {/* ── Mid-page CTA ──────────────────────────────────────────────── */}
         <section className="bg-charcoal py-14">
           <div className="container-max text-center">
             <p className="text-gold text-xs font-semibold tracking-[0.3em] uppercase mb-4">{t.freeEstimate}</p>
-            <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-7">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-white mb-4">
               {t.readyToMove(city)}
             </h2>
+            {/* What the owner needs to write an estimate without a call back.
+                Asking for it next to the button saves a round of questions. */}
+            <p className="text-gray-300 text-sm max-w-2xl mx-auto mb-7">{t.quoteNeeds}</p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link href={quoteHref}>
                 <Button variant="primary" size="lg" className="gap-2">

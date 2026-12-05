@@ -9,6 +9,8 @@ import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import { Calendar, Clock, ArrowLeft, ArrowRight } from 'lucide-react';
 import { getBlogPost, getAllBlogPosts } from '@/lib/data/blog';
 import { renderBlock } from '@/components/blog/renderBlock';
+import { citiesForPost } from '@/lib/data/caseLinks';
+import { CITIES } from '@/lib/data/cities';
 import { ruSlugFor } from '@/lib/data/blogRu';
 import { canonicalFor, pairAlternates } from '@/lib/seo/routes';
 import { ogImage } from '@/lib/seo/og';
@@ -77,6 +79,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     ],
   });
 
+  const serviceCities = citiesForPost(post.slug)
+    .map((slug) => CITIES.find((c) => c.slug === slug))
+    .filter((c): c is NonNullable<typeof c> => !!c);
   const related = (post.related ?? [])
     .map((slug) => getBlogPost(slug))
     .filter((p): p is NonNullable<typeof p> => p !== null);
@@ -119,6 +124,25 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
         <article className="bg-white">
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
             {post.body.map(renderBlock)}
+            {serviceCities.length > 0 && (
+              <aside className="mt-10 border-t border-gray-200 pt-6">
+                <p className="text-gold text-xs font-bold tracking-widest uppercase mb-2">Movers for this area</p>
+                <p className="text-gray-700 text-base leading-relaxed">
+                  {serviceCities.map((c, i) => (
+                    <span key={c.slug}>
+                      {i > 0 && ' · '}
+                      <Link href={`/${c.slug}`} className="text-gold underline">Movers in {c.name}</Link>
+                    </span>
+                  ))}
+                  {(post.category === 'High-Rise' || post.slug === 'brickell-condo-move-checklist') && (
+                    <>
+                      {' · '}
+                      <Link href="/coi-miami-condo-movers" className="text-gold underline">Certificate of insurance for condo buildings</Link>
+                    </>
+                  )}
+                </p>
+              </aside>
+            )}
           </div>
         </article>
 
