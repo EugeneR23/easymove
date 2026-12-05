@@ -13,6 +13,7 @@ import type { BlogBlock } from './blog';
 import { BLOG_POSTS_RU_A } from './blogRuA';
 import { BLOG_POSTS_RU_B } from './blogRuB';
 import { BLOG_POSTS_RU_C } from './blogRuC';
+import { BLOG_POSTS_RU_D } from './blogRuD';
 
 export interface BlogPostRu {
   slug: string;
@@ -33,7 +34,7 @@ export interface BlogPostRu {
   related?: string[];
 }
 
-export const BLOG_POSTS_RU: BlogPostRu[] = [...BLOG_POSTS_RU_A, ...BLOG_POSTS_RU_B, ...BLOG_POSTS_RU_C];
+export const BLOG_POSTS_RU: BlogPostRu[] = [...BLOG_POSTS_RU_A, ...BLOG_POSTS_RU_B, ...BLOG_POSTS_RU_C, ...BLOG_POSTS_RU_D];
 
 export const getBlogPostRu = (slug: string): BlogPostRu | null =>
   BLOG_POSTS_RU.find((p) => p.slug === slug) ?? null;

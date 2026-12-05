@@ -40,6 +40,8 @@ export const CASE_LINKS: CaseLink[] = [
   { post: 'nu-river-landing-fort-lauderdale-coi-requirements', kind: 'guide', cities: ['fort-lauderdale-movers'] },
   { post: 'aventura-and-sunny-isles-certificates-that-name-more-than-the-association', kind: 'guide', cities: ['aventura-movers', 'sunny-isles-movers'] },
   { post: 'small-moves-still-need-a-coi-peloro-and-motion-at-dadeland', kind: 'estimate', cities: ['miami-beach-movers', 'brickell-movers'] },
+  { post: 'miami-beach-condo-to-storage-unit-small-move-with-packing', kind: 'estimate', cities: ['miami-beach-movers'] },
+  { post: 'in-home-furniture-moving-tv-remounting-no-truck-miami', kind: 'estimate', cities: ['miami-movers'] },
 ];
 
 export const CASE_KIND_LABEL: Record<CaseKind, { en: string }> = {
