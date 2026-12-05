@@ -97,6 +97,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: lastmod(`/services/${service.slug}`),
     changeFrequency: 'monthly',
     priority: 0.8,
+    alternates: withAlternates(`/services/${service.slug}`),
   }));
 
   const cityRoutes: MetadataRoute.Sitemap = [
@@ -136,6 +137,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${siteUrl}/ru/russkie-gruzchiki-miami`, lastModified: lastmod('/ru/russkie-gruzchiki-miami'), changeFrequency: 'monthly', priority: 0.9 , alternates: withAlternates('/ru/russkie-gruzchiki-miami') },
     { url: `${siteUrl}/ru/about`,    lastModified: lastmod('/ru/about'), changeFrequency: 'monthly', priority: 0.7, alternates: withAlternates('/about') },
     { url: `${siteUrl}/ru/services`, lastModified: lastmod('/ru/services'), changeFrequency: 'monthly', priority: 0.8, alternates: withAlternates('/services') },
+    { url: `${siteUrl}/ru/packing-services`, lastModified: lastmod('/ru/packing-services'), changeFrequency: 'monthly', priority: 0.8, alternates: withAlternates('/packing-services') },
+    { url: `${siteUrl}/ru/coi-miami-condo-movers`, lastModified: lastmod('/ru/coi-miami-condo-movers'), changeFrequency: 'monthly', priority: 0.8, alternates: withAlternates('/coi-miami-condo-movers') },
+    { url: `${siteUrl}/ru/services/storage-solutions`, lastModified: lastmod('/ru/services/storage-solutions'), changeFrequency: 'monthly', priority: 0.8, alternates: withAlternates('/services/storage-solutions') },
+    { url: `${siteUrl}/ru/services/long-distance-moving`, lastModified: lastmod('/ru/services/long-distance-moving'), changeFrequency: 'monthly', priority: 0.8, alternates: withAlternates('/services/long-distance-moving') },
     { url: `${siteUrl}/ru/pricing`,  lastModified: lastmod('/ru/pricing'), changeFrequency: 'monthly', priority: 0.9, alternates: withAlternates('/pricing') },
     { url: `${siteUrl}/ru/contact`,  lastModified: lastmod('/ru/contact'), changeFrequency: 'monthly', priority: 0.8, alternates: withAlternates('/contact') },
     // Русские страницы городов — города с крупной русскоязычной общиной

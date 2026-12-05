@@ -37,6 +37,10 @@ export const NEWER: Record<string, string> = {
   '/moving-cost': '2026-12-04',
   '/ru/moving-cost': '2026-12-04',
   '/ru/moving-cost-boca-raton': '2026-12-05',
+  '/ru/packing-services': '2026-12-05',
+  '/ru/coi-miami-condo-movers': '2026-12-05',
+  '/ru/services/storage-solutions': '2026-12-05',
+  '/ru/services/long-distance-moving': '2026-12-05',
   '/ru/moving-cost-pembroke-pines': '2026-12-05',
   // Russian twins of nine city pages, first published 2026-12-05.
   '/ru/brickell-movers': '2026-12-05',

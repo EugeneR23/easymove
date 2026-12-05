@@ -14,7 +14,7 @@ import { HOURLY_RATE, MIN_HOURS } from '@/lib/pricing';
 import Button from '@/components/ui/Button';
 import * as LucideIcons from 'lucide-react';
 import { CheckCircle, Shield, Phone } from 'lucide-react';
-import { canonicalFor } from '@/lib/seo/routes';
+import { alternatesFor } from '@/lib/seo/routes';
 import { lastModified } from '@/lib/seo/lastmod';
 import { CITIES } from '@/lib/data/cities';
 import { PHONE, telHref } from '@/lib/data/contact';
@@ -81,7 +81,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   return {
     title: { absolute: title },
     description,
-    alternates: canonicalFor(`/services/${service.slug}`),
+    alternates: alternatesFor(`services/${service.slug}`, 'en'),
     openGraph: {
       title,
       description,

@@ -39,6 +39,11 @@ const STATIC_PAGES: Record<string, Locale[]> = {
   'contact':  ['en', 'ru'],
   // Index of the worked route examples; Russian twin added 2026-12-04.
   'moving-cost': ['en', 'ru'],
+  // Russian service pages, added 2026-12-05 (src/lib/data/servicesRu.ts).
+  'packing-services': ['en', 'ru'],
+  'coi-miami-condo-movers': ['en', 'ru'],
+  'services/storage-solutions': ['en', 'ru'],
+  'services/long-distance-moving': ['en', 'ru'],
 };
 
 /** City slugs, without their locale segment. */
@@ -97,9 +102,9 @@ const CUSTOM: Record<string, Partial<Record<Locale, string>>> = {
 
 /** English-only paths that carry a canonical but never a language cluster. */
 const EN_ONLY = [
-  'quote', 'reviews', 'blog', 'packing-services', 'coi-miami-condo-movers',
-  'services/residential-moving', 'services/long-distance-moving',
-  'services/office-commercial', 'services/specialty-items', 'services/storage-solutions',
+  'quote', 'reviews', 'blog',
+  'services/residential-moving',
+  'services/office-commercial', 'services/specialty-items',
 ];
 
 const ALL: Record<string, Locale[]> = {
