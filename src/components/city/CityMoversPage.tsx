@@ -24,6 +24,10 @@ import { BLOG_POSTS } from '@/lib/data/blog';
 import { casesForCity, CASE_KIND_LABEL } from '@/lib/data/caseLinks';
 import { ROUTE_EXAMPLES, cityRu } from '@/lib/data/routeExamples';
 
+// Russian headings name the city in Russian: "Авентура" and "в Авентуре".
+const ruNom = (c: CityData) => RU_NAMES[c.slug.replace(/^ru\//, '')] ?? c.name;
+const ruLocOf = (c: CityData) => { try { return cityRu(c.name).loc; } catch { return ruNom(c); } };
+
 
 /**
  * Three of the Google reviews for a city page, chosen by the page's slug so
@@ -269,22 +273,22 @@ const UI = {
     countyLine: (c: CityData) => `Округ ${c.county} · ${c.state}`,
     ctaEstimate: 'Бесплатный расчёт',
     localExpertise: 'Ваш район',
-    weKnow: (c: CityData) => `Переезд в ${c.name}`,
-    coordinatorPara: (c: CityData) => `По каждому переезду в ${c.name}${c.neighborhoods.length >= 2 ? `, от ${c.neighborhoods[0]} до ${c.neighborhoods[c.neighborhoods.length - 1]},` : ''} на звонки отвечает сам владелец, Евгений Романов: по-русски, напрямую, без колл-центра. Правила здания, окно лифта, требования управляющей компании и то, что нужно беречь особенно, мы узнаём до дня переезда, а не на месте.`,
+    weKnow: (c: CityData) => `Грузчики и муверы в ${ruLocOf(c)}`,
+    coordinatorPara: (c: CityData) => `Easy Move Florida это русскоязычная мувинговая компания: грузчики, трак и упаковка для квартирного или офисного переезда в ${ruLocOf(c)} (${c.name}) и грузоперевозки по Флориде. По каждому переезду${c.neighborhoods.length >= 2 ? `, от ${c.neighborhoods[0]} до ${c.neighborhoods[c.neighborhoods.length - 1]},` : ''} на звонки отвечает сам владелец, Евгений Романов: по-русски, напрямую, без колл-центра. Правила здания, окно лифта, требования управляющей компании и то, что нужно беречь особенно, мы узнаём до дня переезда, а не на месте.`,
     tags: ['Русскоязычный владелец', 'COI за 24 часа', 'Без субподрядчиков', 'Прямой телефон: 786-305-1844'],
     whatWeOffer: 'Что мы делаем',
-    everyMove: (c: CityData) => `Любой переезд в ${c.name} — наша работа`,
+    everyMove: (c: CityData) => `Любой переезд в ${ruLocOf(c)} — наша работа`,
     learnMore: 'Подробнее',
     serviceArea: 'Зона обслуживания',
-    neighborhoods: (c: CityData) => `Районы, которые мы обслуживаем — ${c.name}`,
+    neighborhoods: (c: CityData) => `Районы, где работают наши грузчики: ${ruNom(c)}`,
     dontSee: 'Не нашли свой район?',
     callUs: 'Позвоните',
     weCover: ' — скорее всего, мы туда выезжаем.',
     freeEstimate: 'Бесплатная смета',
-    readyToMove: (c: CityData) => `Переезжаете в ${c.name}?`,
+    readyToMove: (c: CityData) => `Нужны грузчики в ${ruLocOf(c)}?`,
     quoteNeeds: 'Для письменной сметы пришлите дату, оба адреса, окно лифта или погрузочной зоны в каждом здании, крупные и хрупкие вещи и нужен ли зданию сертификат страхования (COI).',
     commonQuestions: 'Частые вопросы',
-    faqTitle: (c: CityData) => `Вопросы о переезде — ${c.name}`,
+    faqTitle: (c: CityData) => `Вопросы о переезде и грузчиках: ${ruNom(c)}`,
     reviewsKicker: 'Проверенные отзывы',
     reviewsTitle: 'Что клиенты говорят о наших бригадах',
     reviewsNote: (r: number) => `Дословные цитаты с нашего профиля Thumbtack — ${r} проверенных отзыва, каждый от клиента, чей заказ Thumbtack подтвердил. Оригиналы на английском.`,
@@ -295,7 +299,7 @@ const UI = {
     coiCta: 'Как устроен процесс COI',
     breadcrumbHome: 'Главная',
     breadcrumbAreas: 'Города',
-    breadcrumbCity: (c: CityData) => `Грузчики ${c.name}`,
+    breadcrumbCity: (c: CityData) => `Грузчики ${ruNom(c)}`,
   },
   // Українська. Мовна точність (власник, 2026-11-09): україномовної бригади
   // не обіцяємо; відповідаємо російською або англійською.

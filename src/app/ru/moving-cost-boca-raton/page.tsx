@@ -1,0 +1,27 @@
+import type { Metadata } from 'next';
+import CostPage from '@/components/city/CostPage';
+import { getCostPageRu } from '@/lib/data/costPages';
+import { alternatesFor } from '@/lib/seo/routes';
+import { ogCard } from '@/lib/seo/og';
+
+const page = getCostPageRu('ru/moving-cost-boca-raton')!;
+const siteUrl = 'https://www.easy-move-florida.com';
+
+export const metadata: Metadata = {
+  title: { absolute: "Сколько стоит переезд в Бока-Ратон? Цены 2026 | Easy Move Florida" },
+  description: page.metaDescription,
+  alternates: alternatesFor('moving-cost-boca-raton', 'ru'),
+  openGraph: {
+    type: 'article',
+    locale: 'ru_RU',
+    siteName: 'Easy Move Florida',
+    title: "Сколько стоит переезд в Бока-Ратон? Цены 2026 | Easy Move Florida",
+    description: page.metaDescription,
+    url: `${siteUrl}/ru/moving-cost-boca-raton`,
+    images: [ogCard("Цены на переезд — Бока-Ратон, 2026")],
+  },
+};
+
+export default function MovingCostBocaRatonPageRu() {
+  return <CostPage page={page} locale="ru" />;
+}

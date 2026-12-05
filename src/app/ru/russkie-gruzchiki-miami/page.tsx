@@ -12,6 +12,7 @@ import { alternatesFor } from '@/lib/seo/routes';
 import { lastModified } from '@/lib/seo/lastmod';
 import { TWITTER_CARD_URL, ogCard } from '@/lib/seo/og';
 import { stairsCopy } from '@/lib/data/policies';
+import { HOURLY_RATE, MIN_HOURS, minInvoice } from '@/lib/pricing';
 
 const siteUrl = 'https://www.easy-move-florida.com';
 
@@ -86,6 +87,10 @@ const FAQS = [
   {
     q: 'Сколько стоят русские грузчики в Майами?',
     a: `Ставка по бригаде: $129 в час за двоих, $179 за троих, $219 за четверых, минимум три часа. Трак — один раз в день по ставке бригады, отдельной строкой в смете. Надбавок за выходные и топливо нет. ${stairsCopy('ru')} Студия обычно выходит $516–$645, однокомнатная — $516–$774, двухкомнатная — $645–$1,253.`,
+  },
+  {
+    q: 'Сколько берут грузчики за час?',
+    a: `$${HOURLY_RATE[2]} в час за двоих грузчиков, $${HOURLY_RATE[3]} за троих, $${HOURLY_RATE[4]} за четверых. Минимум ${MIN_HOURS} часа, после них счёт идёт шагами по 15 минут. С траком самый маленький заказ выходит $${minInvoice(2)}. Муверы, трак, пледы и плёнка уже в этой цифре.`,
   },
   {
     q: 'Какие города вы обслуживаете?',

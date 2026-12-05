@@ -1,4 +1,5 @@
 import { hoursSentence } from './hours';
+import { COST_PAGES_RU_B } from './costPagesRuB';
 import { SERVICE_SCOPE } from './scope';
 import { stairsCopy, stairsFee } from './policies';
 import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice } from '../pricing';
@@ -922,7 +923,8 @@ export const COST_PAGES_RU: CostPageData[] = [
       a: 'Вы платите за фактическое время: после трёх часов минимума счёт идёт шагами по 15 минут, без округления в большую сторону и без штрафов. Ставка вечером такая же, как утром. Чтобы плана и факта не разошлись, пришлите видео квартиры на WhatsApp 786-305-1844 — оценка по видео заметно точнее, чем по количеству комнат.',
     },
   ],
-}
+},
+  ...COST_PAGES_RU_B,
 ];
 
 export const COST_PAGES_UA: CostPageData[] = [

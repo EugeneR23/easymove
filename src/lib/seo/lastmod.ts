@@ -36,6 +36,8 @@ export const NEWER: Record<string, string> = {
   // Russian twin added 2026-12-04, and the English index gained its hreflang pair.
   '/moving-cost': '2026-12-04',
   '/ru/moving-cost': '2026-12-04',
+  '/ru/moving-cost-boca-raton': '2026-12-05',
+  '/ru/moving-cost-pembroke-pines': '2026-12-05',
   // Russian twins of nine city pages, first published 2026-12-05.
   '/ru/brickell-movers': '2026-12-05',
   '/ru/coconut-grove-movers': '2026-12-05',

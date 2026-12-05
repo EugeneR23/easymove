@@ -7,7 +7,7 @@ import CTABanner from '@/components/home/CTABanner';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import Button from '@/components/ui/Button';
 import { CheckCircle, X, Phone, Shield, Clock, AlertCircle } from 'lucide-react';
-import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE } from '@/lib/pricing';
+import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice } from '@/lib/pricing';
 import { bandHours, bandCrew, bandRange } from '@/lib/pricingCopy';
 import { POLICY_COPY, stairsCopy } from '@/lib/data/policies';
 import { alternatesFor } from '@/lib/seo/routes';
@@ -99,6 +99,10 @@ const FACTORS = [
 ];
 
 const PRICING_FAQS = [
+  {
+    q: 'Сколько берут грузчики за час в Майами?',
+    a: `$${HOURLY_RATE[2]} в час за двоих грузчиков, $${HOURLY_RATE[3]} за троих и $${HOURLY_RATE[4]} за четверых. Минимальный заказ ${MIN_HOURS} часа, дальше счёт идёт шагами по 15 минут. Трак считается один раз за день отдельной строкой: $${TRUCK_FEE[2]}, $${TRUCK_FEE[3]} или $${TRUCK_FEE[4]} по размеру бригады. Самый маленький переезд с траком, двое грузчиков на ${MIN_HOURS} часа, выходит $${minInvoice(2)}.`,
+  },
   {
     q: 'Минимум 3 часа взимается, даже если переезд прошёл быстрее?',
     a: 'Да. Три часа работы это самый маленький заказ, который мы берём. Топливо, платные дороги и пробег входят в строку трака, а не в минимум. Если мы закончили за 2 часа 10 минут, в счёте всё равно 3 часа.',
@@ -247,6 +251,9 @@ export default function PricingRuPage() {
               </h2>
               <p className="text-gray-500 leading-relaxed">
                 Это публичные ставки на любой локальный переезд в Южной Флориде. Дальние и специальные переезды оцениваются отдельно — смотрите ниже.
+              </p>
+              <p className="text-charcoal font-semibold leading-relaxed mt-4">
+                Сколько берут грузчики за час: ${HOURLY_RATE[2]} за двоих, ${HOURLY_RATE[3]} за троих, ${HOURLY_RATE[4]} за четверых. Минимум {MIN_HOURS} часа, с траком от ${minInvoice(2)}.
               </p>
             </div>
 

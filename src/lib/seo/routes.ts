@@ -79,8 +79,8 @@ const COST_LOCALES: Record<string, Locale[]> = {
   'moving-cost-aventura':         ['en', 'ru', 'uk'],
   'moving-cost-fort-lauderdale':  ['en', 'ru'],
   'moving-cost-miami-beach':      ['en', 'ru'],
-  'moving-cost-boca-raton':       ['en'],
-  'moving-cost-pembroke-pines':   ['en'],
+  'moving-cost-boca-raton':       ['en', 'ru'],
+  'moving-cost-pembroke-pines':   ['en', 'ru'],
 };
 
 /**

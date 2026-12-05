@@ -89,6 +89,10 @@ const CITY_RU: Record<string, CityRu> = {
   'Miramar':           { nom: 'Мирамар', gen: 'Мирамара', acc: 'Мирамар', loc: 'Мирамаре' },
   'Pembroke Park':     { nom: 'Пемброк-Парк', gen: 'Пемброк-Парка', acc: 'Пемброк-Парк', loc: 'Пемброк-Парке' },
   'Lauderdale Lakes':  { nom: 'Лодердейл-Лейкс', gen: 'Лодердейл-Лейкс', acc: 'Лодердейл-Лейкс', loc: 'Лодердейл-Лейкс' },
+  'Bal Harbour':       { nom: 'Бал-Харбор', gen: 'Бал-Харбора', acc: 'Бал-Харбор', loc: 'Бал-Харборе' },
+  'Coral Springs':     { nom: 'Корал-Спрингс', gen: 'Корал-Спрингс', acc: 'Корал-Спрингс', loc: 'Корал-Спрингс' },
+  'Sunrise':           { nom: 'Санрайз', gen: 'Санрайза', acc: 'Санрайз', loc: 'Санрайзе' },
+  'Boynton Beach':     { nom: 'Бойнтон-Бич', gen: 'Бойнтон-Бич', acc: 'Бойнтон-Бич', loc: 'Бойнтон-Бич' },
 };
 
 /** Russian forms of a route city; throws on a city added to ROUTE_EXAMPLES without them. */
