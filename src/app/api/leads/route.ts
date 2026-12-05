@@ -166,7 +166,7 @@ export async function POST(req: NextRequest) {
       lead.moveType ? `📦 ${h(lead.moveType)}${lead.homeSize ? ' · ' + h(lead.homeSize) : ''}` : lead.homeSize ? `📦 ${h(lead.homeSize)}` : '',
       lead.fromCity || lead.toCity ? `📍 ${h(lead.fromCity) || '?'} → ${h(lead.toCity) || '?'}` : '',
       lead.moveDate ? `📅 ${h(lead.moveDate)}` : '',
-      lead.message ? `💬 ${h(lead.message).slice(0, 200)}` : '',
+      lead.message ? `💬 ${h(lead.message)}` : '',
       sourceLine ? `🧭 ${h(sourceLine)}` : '',
       `✉️ ${h(confirmationLine)}`,
     ].filter(Boolean).join('\n');

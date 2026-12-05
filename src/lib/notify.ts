@@ -150,8 +150,44 @@ export async function sendSMS(to: string, body: string): Promise<SmsResult> {
   }
 }
 
+/** Telegram refuses a message over 4096 characters; leave room for markup. */
+export const TG_LIMIT = 4000;
+
 /**
- * Send a Telegram message via bot API.
+ * Split a Telegram HTML message into parts Telegram will accept, whole lines
+ * first. A single line longer than the limit loses its tags (they could not be
+ * closed across parts) and is cut at a space, never inside an entity like &amp;.
+ * The lead text used to be cut to 200 characters instead, and the owner quoted
+ * jobs without the details that set the price (2026-12-05).
+ */
+export function splitTelegram(text: string, limit = TG_LIMIT): string[] {
+  const parts: string[] = [];
+  let cur = '';
+  const flush = () => { if (cur) parts.push(cur); cur = ''; };
+  for (const line of text.split('\n')) {
+    if (line.length > limit) {
+      flush();
+      let rest = line.replace(/<\/?[a-z]+>/gi, '');
+      while (rest.length > limit) {
+        let cut = rest.lastIndexOf(' ', limit);
+        if (cut < limit / 2) cut = limit;
+        const amp = rest.lastIndexOf('&', cut);
+        if (amp > cut - 10 && rest.indexOf(';', amp) >= cut) cut = amp;
+        parts.push(rest.slice(0, cut));
+        rest = rest.slice(cut).replace(/^ /, '');
+      }
+      cur = rest;
+      continue;
+    }
+    if (cur && cur.length + 1 + line.length > limit) flush();
+    cur = cur ? cur + '\n' + line : line;
+  }
+  flush();
+  return parts;
+}
+
+/**
+ * Send a Telegram message via bot API, in several parts if it is long.
  * Throws on failure or missing config, so allSettled reports it as not sent.
  */
 export async function sendTelegram(text: string): Promise<void> {
@@ -164,16 +200,18 @@ export async function sendTelegram(text: string): Promise<void> {
 
   console.log(`[notify] Sending Telegram message to chat ${TG_CHAT}, length=${text.length}`);
 
-  const res = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ chat_id: TG_CHAT, text, parse_mode: 'HTML' }),
-  });
+  for (const part of splitTelegram(text)) {
+    const res = await fetch(`https://api.telegram.org/bot${TG_TOKEN}/sendMessage`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chat_id: TG_CHAT, text: part, parse_mode: 'HTML' }),
+    });
 
-  if (!res.ok) {
-    const detail = await res.text().catch(() => '');
-    console.error(`[notify] Telegram API error ${res.status}:`, detail);
-    throw new Error(`Telegram ${res.status}: ${detail}`);
+    if (!res.ok) {
+      const detail = await res.text().catch(() => '');
+      console.error(`[notify] Telegram API error ${res.status}:`, detail);
+      throw new Error(`Telegram ${res.status}: ${detail}`);
+    }
   }
 
   console.log('[notify] Telegram message sent OK');

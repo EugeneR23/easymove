@@ -163,6 +163,34 @@ async function main() {
   check('still no network call after the confirmation checks', calls.length === 0, calls);
   globalThis.fetch = realFetch;
 
+  // ── 6. The owner sees the whole lead text in Telegram ────────────────────
+  // The contact-form text was cut to 200 characters; on 2026-12-05 two leads of
+  // ~1500 characters reached Telegram as "Miami Be..." and the job was quoted
+  // without the packing and storage details that set the price.
+  console.log('\n[6] Telegram carries the whole lead text');
+  const leadsSrc = readFileSync('src/app/api/leads/route.ts', 'utf8');
+  const msgLine = leadsSrc.split('\n').find((l) => l.includes('lead.message ?') && l.includes('💬')) ?? '';
+  check('the lead message line exists', msgLine.length > 0, msgLine);
+  check('the lead message is not cut in Telegram', !/\.slice\(|\.substring\(/.test(msgLine), msgLine);
+  const quotesSrc = readFileSync('src/app/api/quotes/route.ts', 'utf8');
+  const notesLine = quotesSrc.split('\n').find((l) => l.includes('body.notes as string')) ?? '';
+  check('quote notes are not cut in Telegram', notesLine.length > 0 && !/\.slice\(|\.substring\(/.test(notesLine), notesLine);
+
+  const { splitTelegram, TG_LIMIT } = await import('../src/lib/notify');
+  const longLead = ['🔥 <b>NEW LEAD</b>', '👤 <b>Van</b>',
+    '💬 ' + 'Pack the master closet &amp; dresser drawers for storage. '.repeat(160), '✉️ sent'].join('\n');
+  const parts = splitTelegram(longLead);
+  check('a long lead is split into several parts', parts.length > 1, parts.length);
+  check(`every part is within ${TG_LIMIT}`, parts.every((x) => x.length <= TG_LIMIT), parts.map((x) => x.length));
+  check('no part cuts an entity', parts.every((x) => !/&[a-z]*$/i.test(x) && !/^[a-z]*;/i.test(x)), parts.map((x) => x.slice(-8)));
+  const noSpaces = splitTelegram('💬 ' + 'x&amp;'.repeat(1500));
+  check('a line with no spaces is not cut inside &amp;',
+    noSpaces.length > 1 && noSpaces.every((x) => !/&[a-z]*$/i.test(x) && !/^[a-z]*;/i.test(x)), noSpaces.map((x) => x.slice(-8)));
+  const words = (t: string) => t.replace(/<[^>]+>/g, '').split(/\s+/).filter(Boolean).join(' ');
+  check('no text is lost in the split', words(parts.join(' ')) === words(longLead), null);
+  check('a short message stays one part, unchanged',
+    JSON.stringify(splitTelegram('a\nb')) === JSON.stringify(['a\nb']), splitTelegram('a\nb'));
+
   console.log(failed === 0 ? '\nALL PASS' : `\n${failed} FAILURE(S)`);
   process.exit(failed ? 1 : 0);
 }
