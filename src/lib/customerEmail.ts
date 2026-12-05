@@ -9,7 +9,7 @@
  * Nothing is typed by hand, so the email cannot promise what the site does not.
  */
 import { sendEmail, senderVerified, customerFromEmail } from './notify';
-import { CANCELLATION, COI, PAYMENT, replyPromise, stairsCopy } from './data/policies';
+import { COI, PAYMENT, replyPromise, stairsCopy } from './data/policies';
 import { PHONE } from './data/contact';
 
 export type CustomerLocale = 'en' | 'ru' | 'ua';
@@ -34,12 +34,11 @@ export interface ConfirmationInput {
 }
 
 /**
- * Owner, 2026-12-04: the confirmation no longer says "No deposit". $99 holds the
- * date and comes off the invoice, the figure every estimate since 2026-12-02 uses
- * (Krystyna, Ruben). The site itself still says "No deposit" by the owner's
- * choice of 2026-12-03; this email is where the booking payment is first named.
+ * Owner, 2026-12-05: the confirmation names no deposit and no booking payment.
+ * Whether a deposit is taken is decided per job, on the call, and the estimate
+ * says so when it is; see DEPOSIT in policies.ts. (2026-12-04 to 12-05 this
+ * email said "$99 holds the date".)
  */
-const BOOKING_PAYMENT = 99;
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const money = (n: number) => `$${n.toLocaleString('en-US')}`;
@@ -69,13 +68,11 @@ function copy(i: ConfirmationInput) {
       facts: ua
         ? [
             'Кожну статтю витрат ми називаємо до бронювання: ставка бригади, трак, матеріали, сходи. Ви платите за фактично відпрацьовані години, і більше нічого не додається.',
-            `Дату закріплюють $${BOOKING_PAYMENT} або вартість пакувальних матеріалів, якщо вони потрібні для вашого переїзду. Ми зателефонуємо, щоб уточнити всі деталі. Ця сума йде в підсумковий рахунок і повертається при скасуванні більш ніж за ${CANCELLATION.freeNoticeHours} годин, за вирахуванням уже куплених матеріалів.`,
             `Без доплат за вихідні й ліфт, ${stairsCopy('ua', 'short')}.`,
             `COI для будинку безкоштовно, протягом ${COI.leadTimeHours} годин.`,
           ]
         : [
             'Каждую статью расходов мы называем до брони: ставка бригады, грузовик, материалы, лестница. Вы платите за фактически отработанные часы, и больше ничего не добавляется.',
-            `Дату закрепляют $${BOOKING_PAYMENT} или стоимость упаковочных материалов, если они нужны для вашего переезда. Мы перезвоним, чтобы уточнить все детали. Эта сумма идёт в итоговый счёт и возвращается при отмене больше чем за ${CANCELLATION.freeNoticeHours} часов, за вычетом уже купленных материалов.`,
             `Без доплат за выходные и лифт, ${stairsCopy('ru', 'short')}.`,
             `COI для здания бесплатно, в течение ${COI.leadTimeHours} часов.`,
           ],
@@ -99,7 +96,6 @@ function copy(i: ConfirmationInput) {
           : '',
     facts: [
       'Every charge is named before you book: crew rate, truck, materials, stairs. You pay for the hours actually worked, and nothing else is added.',
-      `Your date is held with $${BOOKING_PAYMENT}, or with the cost of packing materials if your move needs them; we will call you to go over the details. It comes off your final invoice and is refunded if you cancel more than ${CANCELLATION.freeNoticeHours} hours ahead, less any materials already bought.`,
       `No extra fees for weekends or elevators, and ${stairsCopy('en', 'short')}.`,
       `Certificate of insurance for your building, free, within ${COI.leadTimeHours} hours.`,
     ],

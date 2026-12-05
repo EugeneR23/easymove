@@ -25,6 +25,13 @@ export const DEPOSIT = {
    * less any materials already bought.
    */
   packingMaterialsAtBooking: true,
+  /**
+   * Owner, 2026-12-05: when a deposit is taken at all, it is the owner's call
+   * per job, it is credited toward the work, and it is refunded in full if the
+   * customer cancels more than this many hours before the move; after that it
+   * is kept. Not rendered anywhere yet: the site still says "No deposit".
+   */
+  perJobRefundNoticeHours: 24,
 } as const;
 
 export const CANCELLATION = {
