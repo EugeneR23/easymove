@@ -1,6 +1,14 @@
 import { hoursSentence } from './hours';
 import { SERVICE_SCOPE } from './scope';
 import { stairsCopy, stairsFee } from './policies';
+import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice } from '../pricing';
+
+/**
+ * GSC 2026-12-05: Miami Beach (1,190 impressions, position 10.5) and Sunny Isles
+ * (280, position 14.4) drew no clicks. Their snippets now lead with the all-in
+ * minimum a customer actually pays, computed from the rate card, not typed.
+ */
+const ALL_IN_FROM = `$${minInvoice(2)} all-in: 2 movers $${HOURLY_RATE[2]}/hr, ${MIN_HOURS}-hour minimum, truck $${TRUCK_FEE[2]} for the day`;
 
 /**
  * "How much do movers cost in {city}?" page content.
@@ -224,7 +232,7 @@ export const COST_PAGES: CostPageData[] = [
   slug: 'moving-cost-sunny-isles',
   cityName: 'Sunny Isles Beach',
   citySlug: 'sunny-isles-movers',
-  metaDescription: 'Sunny Isles Beach movers cost $129–$219/hr, 3-hour minimum, no season surcharge. Free COI for Collins Ave towers. Call or WhatsApp 786-305-1844 now.',
+  metaDescription: `Sunny Isles Beach moves start at ${ALL_IN_FROM}. Freight elevator window and free COI for Collins Ave towers arranged before move day. Call 786-305-1844.`,
   answer: 'Easy Move Florida charges $129/hour for 2 movers or $179/hour for 3 in Sunny Isles Beach, with a 3-hour minimum, plus a truck fee per day that matches the crew rate. Sunny Isles is a single line of high-rises on Collins Avenue, so nearly every move here is a dock-and-freight-elevator job. Towers with one freight car book out fast in winter, when seasonal turnover peaks, and the elevator window you secure matters more to the final bill than the mileage ever will.',
   intro: 'Sunny Isles Beach pricing starts from the same numbers as the rest of our map: $129 per hour for two movers, $179 for three, $219 for four, a three-hour minimum, and the truck billed per day at whichever crew figure applies. The city itself is what makes the estimate interesting. Almost everyone here lives in a tower off Collins Avenue, which means a loading dock, a freight elevator, and a management office with rules, and in many buildings that elevator is a single car shared by hundreds of units. Getting the window right, arriving inside it, and moving fast while it lasts is the whole craft of a Sunny Isles move, and it is what our estimates are built around.',
   accessFactors: [
@@ -448,7 +456,7 @@ export const COST_PAGES: CostPageData[] = [
   slug: 'moving-cost-miami-beach',
   cityName: 'Miami Beach',
   citySlug: 'miami-beach-movers',
-  metaDescription: 'Miami Beach movers cost $129–$219/hr, 3-hour minimum, no hidden fees. Walk-ups, towers, and loading logistics handled. Call or WhatsApp 786-305-1844 today.',
+  metaDescription: `Miami Beach moves start at ${ALL_IN_FROM}. Art Deco walk-ups, tower elevator windows and curb loading planned before move day. Call 786-305-1844.`,
   answer: 'Easy Move Florida charges $129/hour for 2 movers or $179/hour for 3 in Miami Beach, with a 3-hour minimum, plus a truck fee per day that matches the crew rate. Miami Beach adds two constraints most cities skip: curb space is regulated, so many addresses need a legal loading spot arranged before the truck arrives, and every route on or off the island crosses a causeway with a rush hour. Between Art Deco walk-ups and new towers with scarce freight elevators, access sets the hours here more than square footage does.',
   intro: 'Miami Beach carries the same rate card as the mainland, $129 per hour for two movers, $179 for three, $219 for four, three hours minimum, and a truck day at the crew figure, stretched over the least forgiving access in South Florida. The island splits into two moving problems. South of Dade Boulevard the housing is dense and historic: Art Deco and MiMo buildings with narrow stairwells, no elevators, and streets where a truck cannot linger unarranged. The newer towers north and along the water run on freight elevator reservations that go fast. Both problems are solvable and neither carries a fee from us; both are solved with hours, which is why a Miami Beach estimate leans on access questions before furniture questions.',
   accessFactors: [

@@ -243,7 +243,7 @@ export const CITIES: CityData[] = [
     heroHeadline: "Movers in Aventura, FL",
     heroSub: 'Williams Island · Porto Vita · Turnberry · Hidden Bay',
     heroImage: '/images/Real/4.png',
-    metaTitle: "Movers in Aventura, FL from $129/hr | Easy Move Florida",
+    metaTitle: "Aventura Movers: Condo & Tower Moves from $129/hr | Easy Move Florida",
     metaDescription:
       "Local movers in Aventura, FL for condos and towers. $129/hr for 2 movers, 3-hour minimum, truck as its own line. No deposit. Free COI. Call 786-305-1844.",
     intro:
@@ -538,7 +538,7 @@ export const CITIES: CityData[] = [
     heroHeadline: "Coconut Grove's Local Moving Company",
     heroSub: 'Center Grove · South Grove · Northeast Grove · Camp Biscayne',
     heroImage: '/images/Real/10.png',
-    metaTitle: 'Coconut Grove Movers, FL | Easy Move Florida',
+    metaTitle: 'Coconut Grove Movers from $129/hr, Free COI | Easy Move Florida',
     metaDescription:
       'Coconut Grove movers for historic Grove homes and towers like Park Grove and Grove at Grand Bay. 2 movers $129/hr, no deposit, free COI in 24h. Call 786-305-1844.',
     intro:
@@ -668,7 +668,7 @@ export const CITIES: CityData[] = [
     heroHeadline: "Movers in Hallandale Beach, FL",
     heroSub: 'Beach Club · Hemispheres · Olympus · Three Islands',
     heroImage: '/images/Real/6.png',
-    metaTitle: "Movers in Hallandale Beach from $129/hr | Easy Move Florida",
+    metaTitle: "Hallandale Beach Movers: Condo Moves from $129/hr | Easy Move Florida",
     metaDescription:
       "Movers in Hallandale Beach for condos and towers. $129/hr for 2 movers, 3-hour minimum, truck as its own line. No deposit. Free COI. Call 786-305-1844.",
     intro:
@@ -1501,7 +1501,7 @@ export const CITIES: CityData[] = [
     heroSub: 'Between Hollywood and Fort Lauderdale · the airport side and the ocean side',
     heroImage: '/images/Real/Fort-Lauderdale.jpg',
     // GSC 2026-10-01: position 1, zero clicks. The snippet now leads with the price.
-    metaTitle: 'Dania Beach Movers — $129/hr, No Deposit | Easy Move Florida',
+    metaTitle: 'Dania Beach Movers: $129/hr, No Deposit | Easy Move Florida',
     metaDescription: 'Movers in Dania Beach FL for homes, condos and offices. 2 movers $129/hr, no deposit, free COI, same-day if a crew is free. English and Russian. Call 786-305-1844.',
     intro: "Dania Beach sits between Fort Lauderdale to the north and Hollywood to the south, with the Atlantic on its east side and Fort Lauderdale-Hollywood International Airport inside the city. Easy Move Florida is owner-run by Evgenii Romanov and based in Hollywood, right across that southern line, so a Dania Beach job is a short drive for the crew rather than a trip. Residential moves, condo moves with a building that wants paperwork, and office moves all happen here. Rates are $129 an hour for two movers, $179 for three, $219 for four, with a three-hour minimum and the truck billed as its own line at the same figure as the crew rate. The crew works in English and Russian.",
     neighborhoods: [],

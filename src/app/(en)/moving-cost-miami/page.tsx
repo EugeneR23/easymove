@@ -14,11 +14,11 @@ import { stairsCopy } from '@/lib/data/policies';
 
 const siteUrl = 'https://www.easy-move-florida.com';
 
-// This URL was live and indexed before the 2026-07-30 rewrite. Title and H1 are
-// kept verbatim so the page keeps whatever ranking it has; the numbers inside
-// are corrected to the real rate card.
+// This URL was live and indexed before the 2026-07-30 rewrite. The H1 is kept
+// verbatim. GSC 2026-12-05: position 11, 242 impressions, no clicks, so the title
+// now carries the all-in minimum from the rate card while keeping its words.
 export const metadata: Metadata = {
-  title: { absolute: 'Movers Cost in Miami — 2026 Prices | Easy Move Florida' },
+  title: { absolute: `Movers Cost in Miami: 2026 Prices from $${minInvoice(2)} | Easy Move Florida` },
   description:
     'Easy Move Florida in Miami: $129/hr for 2 movers, $179/hr for 3, 3-hour minimum + truck at the crew rate. A 1-bedroom runs $516–$774 all-in. Full 2026 breakdown.',
   alternates: alternatesFor('moving-cost-miami', 'en'),
