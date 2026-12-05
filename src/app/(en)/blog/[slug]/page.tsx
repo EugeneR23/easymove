@@ -10,6 +10,7 @@ import { Calendar, Clock, ArrowLeft, ArrowRight } from 'lucide-react';
 import { getBlogPost, getAllBlogPosts } from '@/lib/data/blog';
 import { renderBlock } from '@/components/blog/renderBlock';
 import { citiesForPost } from '@/lib/data/caseLinks';
+import { COST_PAGES, EXTERNAL_COST_PAGES } from '@/lib/data/costPages';
 import { CITIES } from '@/lib/data/cities';
 import { ruSlugFor } from '@/lib/data/blogRu';
 import { canonicalFor, pairAlternates } from '@/lib/seo/routes';
@@ -82,6 +83,9 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
   const serviceCities = citiesForPost(post.slug)
     .map((slug) => CITIES.find((c) => c.slug === slug))
     .filter((c): c is NonNullable<typeof c> => !!c);
+  const serviceCosts = serviceCities
+    .map((c) => [...EXTERNAL_COST_PAGES, ...COST_PAGES].find((x) => x.citySlug === c.slug))
+    .filter((x): x is NonNullable<typeof x> => !!x);
   const related = (post.related ?? [])
     .map((slug) => getBlogPost(slug))
     .filter((p): p is NonNullable<typeof p> => p !== null);
@@ -132,6 +136,12 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                     <span key={c.slug}>
                       {i > 0 && ' · '}
                       <Link href={`/${c.slug}`} className="text-gold underline">Movers in {c.name}</Link>
+                    </span>
+                  ))}
+                  {serviceCosts.map((x) => (
+                    <span key={x.slug}>
+                      {' · '}
+                      <Link href={`/${x.slug}`} className="text-gold underline">What movers cost in {x.cityName}</Link>
                     </span>
                   ))}
                   {(post.category === 'High-Rise' || post.slug === 'brickell-condo-move-checklist') && (

@@ -7,7 +7,10 @@ import Button from '@/components/ui/Button';
 import { Phone, Clock } from 'lucide-react';
 import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice } from '@/lib/pricing';
 import { bandHours, bandRange } from '@/lib/pricingCopy';
-import type { CostPageData } from '@/lib/data/costPages';
+import { COST_PAGES, type CostPageData } from '@/lib/data/costPages';
+import { casesForCity, CASE_KIND_LABEL } from '@/lib/data/caseLinks';
+import { ROUTE_EXAMPLES } from '@/lib/data/routeExamples';
+import { BLOG_POSTS } from '@/lib/data/blog';
 
 import { SITE_URL as siteUrl } from '@/lib/site';
 import { orgRef } from '@/lib/seo/schema';
@@ -157,6 +160,11 @@ export default function CostPage({ page, locale = 'en' }: { page: CostPageData; 
     },
   });
 
+  const cityPath = `/${page.citySlug.replace(/^(ru|ua)\//, '')}`;
+  const cases = locale === 'en' ? casesForCity(cityPath.slice(1)) : [];
+  const routes = ROUTE_EXAMPLES.filter((r) => r.fromPage === cityPath || r.toPage === cityPath);
+  const nearby = COST_PAGES.filter((c) => c.slug !== page.slug);
+
   const faqJson = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
@@ -302,6 +310,62 @@ export default function CostPage({ page, locale = 'en' }: { page: CostPageData; 
             </div>
           </div>
         </section>
+
+        {/* Real examples: cases from caseLinks.ts with their own label, route
+            pages where either end is this city, and the other cost pages.
+            English only; the cases and route pages are English. */}
+        {locale === 'en' && (
+        <section className="section-padding bg-white border-t border-gray-100">
+          <div className="container-max max-w-3xl">
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-charcoal mb-3 leading-tight">
+              {`Real ${city} moves and worked examples`}
+            </h2>
+            <p className="text-gray-600 text-sm leading-relaxed mb-6">
+              Estimates we wrote and jobs we finished, each labelled for what it is, and route costs worked out by our calculator at the current rate card.
+            </p>
+            {cases.length > 0 && (
+              <ul className="space-y-4 mb-6">
+                {cases.map(({ link, similar }) => {
+                  const post = BLOG_POSTS.find((x) => x.slug === link.post)!;
+                  return (
+                    <li key={link.post} className="border border-gray-200 p-5">
+                      <p className="text-gold text-[10px] font-bold tracking-widest uppercase mb-1">
+                        {CASE_KIND_LABEL[link.kind].en}{similar ? ` · similar work nearby, not in ${city}` : ''}
+                      </p>
+                      <Link href={`/blog/${post.slug}`} className="font-display text-lg font-semibold text-charcoal hover:text-gold transition-colors">
+                        {post.title}
+                      </Link>
+                      <p className="text-gray-500 text-sm leading-relaxed mt-1">{post.excerpt}</p>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+            {routes.length > 0 && (
+              <p className="text-gray-700 text-sm leading-relaxed mb-4">
+                Routes that start or end in {city}:{' '}
+                {routes.map((r, i) => (
+                  <span key={r.slug}>
+                    {i > 0 && ', '}
+                    <Link href={`/moving-cost/${r.slug}`} className="text-gold hover:underline">{r.from} to {r.to}</Link>
+                  </span>
+                ))}
+                .
+              </p>
+            )}
+            <p className="text-gray-700 text-sm leading-relaxed">
+              Moving costs in other cities:{' '}
+              {nearby.map((c, i) => (
+                <span key={c.slug}>
+                  {i > 0 && ', '}
+                  <Link href={`/${c.slug}`} className="text-gold hover:underline">{c.cityName}</Link>
+                </span>
+              ))}
+              .
+            </p>
+          </div>
+        </section>
+        )}
 
         {/* FAQ */}
         <section className="section-padding bg-cream">

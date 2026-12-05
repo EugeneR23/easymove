@@ -3,6 +3,11 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import HeroSection from '@/components/home/HeroSection';
 import PricingTransparency from '@/components/home/PricingTransparency';
+import { COST_PAGES, EXTERNAL_COST_PAGES } from '@/lib/data/costPages';
+
+// Cost pages linked from the homepage body, not only the footer (GSC 2026-12-05:
+// Miami Beach and Sunny Isles cost pages sat on page two with no in-body links).
+const COST_LINKS = [...EXTERNAL_COST_PAGES, ...COST_PAGES].map((c) => ({ href: `/${c.slug}`, city: c.cityName }));
 import ServicesPreview from '@/components/home/ServicesPreview';
 import WhyChooseUs from '@/components/home/WhyChooseUs';
 import BuildingHOASection from '@/components/home/BuildingHOASection';
@@ -48,7 +53,7 @@ export default function HomePage() {
       <Header />
       <main className="pb-16 lg:pb-0">
         <HeroSection />
-        <PricingTransparency />
+        <PricingTransparency costLinks={COST_LINKS} />
         <ServicesPreview />
         <WhyChooseUs />
         <BuildingHOASection />

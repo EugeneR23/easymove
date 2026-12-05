@@ -22,7 +22,9 @@ const TIERS = [
   },
 ];
 
-export default function PricingTransparency() {
+export interface CostLink { href: string; city: string }
+
+export default function PricingTransparency({ costLinks = [] }: { costLinks?: CostLink[] }) {
   return (
     <section id="pricing" className="section-padding bg-white border-t border-gray-100">
       <div className="container-max">
@@ -89,6 +91,18 @@ export default function PricingTransparency() {
         <p className="text-center text-gray-400 text-xs mt-4 max-w-lg mx-auto">
           Send photos via WhatsApp for a tighter estimate — we reply during business hours, {hoursSentence('en')}.
         </p>
+        {costLinks.length > 0 && (
+          <p className="text-center text-gray-600 text-sm mt-6 max-w-3xl mx-auto leading-relaxed">
+            What a move costs, city by city, with totals by home size:{' '}
+            {costLinks.map((c, i) => (
+              <span key={c.href}>
+                {i > 0 && ', '}
+                <Link href={c.href} className="text-gold hover:underline">{c.city}</Link>
+              </span>
+            ))}
+            .
+          </p>
+        )}
       </div>
     </section>
   );

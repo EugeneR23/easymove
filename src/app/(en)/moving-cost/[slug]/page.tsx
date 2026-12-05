@@ -9,6 +9,7 @@ import {
   ROUTE_EXAMPLES, ROUTE_EXAMPLES_UPDATED, HOME_SIZE_LABEL, getRouteExample, routeExampleFigures,
 } from '@/lib/data/routeExamples';
 import { MIN_HOURS } from '@/lib/pricing';
+import { COST_PAGES, EXTERNAL_COST_PAGES } from '@/lib/data/costPages';
 import { COI } from '@/lib/data/policies';
 import { PHONE, telHref } from '@/lib/data/contact';
 import { pairAlternates } from '@/lib/seo/routes';
@@ -46,6 +47,9 @@ export default function RouteExamplePage({ params }: { params: { slug: string } 
   const two = f.rows.find((x) => x.size === '2br')!;
   const three = f.rows.find((x) => x.size === '3br')!;
   const others = ROUTE_EXAMPLES.filter((x) => x.slug !== r.slug && (x.from === r.from || x.to === r.to || x.from === r.to || x.to === r.from));
+  const endCosts = [r.fromPage, r.toPage]
+    .map((p) => [...EXTERNAL_COST_PAGES, ...COST_PAGES].find((c) => p === `/${c.citySlug}`))
+    .filter((c): c is NonNullable<typeof c> => !!c);
 
   const faq = [
     {
@@ -166,6 +170,18 @@ export default function RouteExamplePage({ params }: { params: { slug: string } 
             {r.fromPage && r.toPage && ' and '}
             {r.toPage && <Link href={r.toPage} className="text-gold underline">movers in {r.to}</Link>}.
           </p>
+          {endCosts.length > 0 && (
+            <p className="text-gray-700 text-base leading-relaxed mb-3">
+              Totals by home size:{' '}
+              {endCosts.map((c, i) => (
+                <span key={c.slug}>
+                  {i > 0 && ' and '}
+                  <Link href={`/${c.slug}`} className="text-gold underline">how much movers cost in {c.cityName}</Link>
+                </span>
+              ))}
+              .
+            </p>
+          )}
           {others.length > 0 && (
             <p className="text-gray-700 text-base leading-relaxed">
               Similar routes:{' '}

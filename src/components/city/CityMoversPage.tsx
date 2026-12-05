@@ -18,6 +18,7 @@ import { CITIES_RU } from '@/lib/data/citiesRu';
 import { CITIES_UA } from '@/lib/data/citiesUa';
 import { COST_PAGES, COST_PAGES_RU, COST_PAGES_UA , EXTERNAL_COST_PAGES } from '@/lib/data/costPages';
 import { HOURLY_RATE, MIN_HOURS } from '@/lib/pricing';
+import { bandCrew, bandHours, bandRange } from '@/lib/pricingCopy';
 import { BLOG_POSTS } from '@/lib/data/blog';
 import { casesForCity, CASE_KIND_LABEL } from '@/lib/data/caseLinks';
 import { ROUTE_EXAMPLES, cityRu } from '@/lib/data/routeExamples';
@@ -339,6 +340,10 @@ interface Props {
   locale?: Locale;
 }
 
+const PRICE_ROWS: [string, string][] = [
+  ['studio', 'Studio'], ['1br', '1 bedroom'], ['2br', '2 bedrooms'], ['3br', '3 bedrooms'], ['4br', '4+ bedrooms'],
+];
+
 export default function CityMoversPage({ city, locale = 'en' }: Props) {
   const t = UI[locale];
   const services = SERVICES[locale];
@@ -567,6 +572,52 @@ export default function CityMoversPage({ city, locale = 'en' }: Props) {
               <a href="tel:+17863051844" className="text-gold hover:underline">{t.callUs}</a>
               {t.weCover}
             </p>
+          </div>
+        </section>
+        )}
+
+        {/* ── What a move here costs, by home size ─────────────────────── */}
+        {/* English only. Every figure is pricingCopy arithmetic, the same one
+            /pricing and the cost pages use; the link sends the reader to the
+            city's own cost page for what moves the hours here. */}
+        {locale === 'en' && (
+        <section className="section-padding bg-white border-t border-gray-100">
+          <div className="container-max max-w-3xl mx-auto">
+            <p className="text-charcoal text-xs font-semibold tracking-[0.3em] uppercase mb-3 text-center">Prices</p>
+            <h2 className="font-display text-2xl md:text-3xl font-bold text-charcoal mb-3 text-center">
+              {`What a move in ${city.name} costs, by home size`}
+            </h2>
+            <p className="text-gray-600 text-sm leading-relaxed mb-6 text-center">
+              {`Hours at the crew's hourly rate, plus the truck for the day at that same rate. ${MIN_HOURS}-hour minimum, then 15-minute steps.`}
+            </p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-sm border border-gray-200">
+                <thead className="bg-cream text-charcoal">
+                  <tr>
+                    <th className="text-left p-3">Home size</th>
+                    <th className="text-left p-3">Crew</th>
+                    <th className="text-left p-3">Typical time</th>
+                    <th className="text-left p-3">All-in total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {PRICE_ROWS.map(([key, label]) => (
+                    <tr key={key} className="border-t border-gray-200">
+                      <td className="p-3 text-charcoal">{label}</td>
+                      <td className="p-3 text-gray-600">{bandCrew(key)} movers</td>
+                      <td className="p-3 text-gray-600">{bandHours(key)} hours</td>
+                      <td className="p-3 font-semibold text-charcoal">{bandRange(key)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {costPage && (
+              <p className="text-gray-600 text-sm leading-relaxed mt-5 text-center">
+                {`What makes one ${city.name} move take longer than another: `}
+                <Link href={`/${costPage.slug}`} className="text-gold hover:underline">{`how much movers cost in ${city.name}`}</Link>.
+              </p>
+            )}
           </div>
         </section>
         )}
