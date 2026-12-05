@@ -34,6 +34,12 @@ export const CASE_LINKS: CaseLink[] = [
   { post: 'boca-raton-to-boynton-beach-move-with-stairs', kind: 'estimate', cities: ['boca-raton-movers', 'boynton-beach-movers'] },
   { post: 'boca-raton-to-fort-lauderdale-two-bedroom-move', kind: 'estimate', cities: ['boca-raton-movers', 'fort-lauderdale-movers'] },
   { post: 'brickell-condo-move-checklist', kind: 'guide', cities: ['brickell-movers'] },
+  { post: 'bentley-bay-miami-beach-coi-requirements', kind: 'guide', cities: ['miami-beach-movers'] },
+  { post: 'venetian-isle-to-bentley-bay-one-certificate-two-buildings', kind: 'guide', cities: ['miami-beach-movers'] },
+  { post: 'porsche-design-tower-sunny-isles-coi-developer', kind: 'guide', cities: ['sunny-isles-movers'] },
+  { post: 'nu-river-landing-fort-lauderdale-coi-requirements', kind: 'guide', cities: ['fort-lauderdale-movers'] },
+  { post: 'aventura-and-sunny-isles-certificates-that-name-more-than-the-association', kind: 'guide', cities: ['aventura-movers', 'sunny-isles-movers'] },
+  { post: 'small-moves-still-need-a-coi-peloro-and-motion-at-dadeland', kind: 'estimate', cities: ['miami-beach-movers', 'brickell-movers'] },
 ];
 
 export const CASE_KIND_LABEL: Record<CaseKind, { en: string }> = {

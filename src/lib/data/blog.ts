@@ -10,6 +10,7 @@
  */
 
 import { stairsCopy, arrivalPromise } from './policies';
+import { BLOG_POSTS_COI } from './blogCoi';
 
 export interface BlogPost {
   slug: string;
@@ -2147,6 +2148,7 @@ export const BLOG_POSTS: BlogPost[] = [
     ],
     related: ['miami-moving-cost-2026', 'south-florida-pre-move-checklist'],
   },
+  ...BLOG_POSTS_COI,
 ];
 
 export function getBlogPost(slug: string): BlogPost | null {
