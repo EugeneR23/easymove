@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import HeroSection from '@/components/home/HeroSection';
+import HolidaySpecial from '@/components/home/HolidaySpecial';
 import PricingTransparency from '@/components/home/PricingTransparency';
 import { COST_PAGES, EXTERNAL_COST_PAGES } from '@/lib/data/costPages';
 
@@ -53,6 +54,7 @@ export default function HomePage() {
       <Header />
       <main className="pb-16 lg:pb-0">
         <HeroSection />
+        <HolidaySpecial />
         <PricingTransparency costLinks={COST_LINKS} />
         <ServicesPreview />
         <WhyChooseUs />

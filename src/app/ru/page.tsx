@@ -11,6 +11,7 @@ import Footer from '@/components/layout/Footer';
 import Button from '@/components/ui/Button';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import CTABanner from '@/components/home/CTABanner';
+import HolidaySpecial from '@/components/home/HolidaySpecial';
 import FAQSection from '@/components/home/FAQSection';
 import { localStartingPrice, packingStartingPrice, startingHours, crewOptions, effectiveCrew, HOURLY_RATE, PACKING_HOURLY_RATE } from '@/lib/pricing';
 import { replyPromise, sameDayCopy, RESPONSE } from '@/lib/data/policies';
@@ -278,6 +279,8 @@ export default function RuHomePage() {
             </div>
           </div>
         </section>
+
+        <HolidaySpecial locale="ru" />
 
         {/* ══════════════════════ STATS ══════════════════════ */}
         <section className="relative bg-charcoal overflow-hidden">

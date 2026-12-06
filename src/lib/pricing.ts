@@ -52,6 +52,11 @@ export function normalizeMoveType(raw: unknown): MoveType {
 export const TRUCK_FEE: Record<CrewSize, number> = { 2: 129, 3: 179, 4: 219 };
 /** Smallest possible invoice for a crew: the 3-hour minimum plus that crew's truck. */
 export const minInvoice = (crew: CrewSize): number => MIN_HOURS * HOURLY_RATE[crew] + TRUCK_FEE[crew];
+/**
+ * Holiday offer. Owner, 2026-12-05: «holidays special: $499 - 3 hours 2 guys 1 truck».
+ * One flat figure in place of minInvoice(2); it changes no calculator or quote.
+ */
+export const HOLIDAY_SPECIAL: { price: number; hours: number; crew: CrewSize } = { price: 499, hours: 3, crew: 2 };
 
 // ─── South Florida city coordinates ──────────────────────────────────────────
 // [miles_north, miles_east] from a reference point near Homestead

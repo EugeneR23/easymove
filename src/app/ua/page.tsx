@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import CTABanner from '@/components/home/CTABanner';
+import HolidaySpecial from '@/components/home/HolidaySpecial';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import Button from '@/components/ui/Button';
 import { Phone } from 'lucide-react';
@@ -127,6 +128,8 @@ export default function UaLandingPage() {
             </div>
           </div>
         </section>
+
+        <HolidaySpecial locale="ua" />
 
         <section className="section-padding bg-white">
           <div className="container-max max-w-3xl">
