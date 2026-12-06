@@ -64,7 +64,7 @@ export const COST_PAGES: CostPageData[] = [
   slug: 'moving-cost-fort-lauderdale',
   cityName: 'Fort Lauderdale',
   citySlug: 'fort-lauderdale-movers',
-  metaDescription: 'Fort Lauderdale movers cost $129–$219/hr with a 3-hour minimum and no hidden fees. Real local rates, no deposit. Call or WhatsApp 786-305-1844 for a quote.',
+  metaDescription: `Fort Lauderdale moves start at ${ALL_IN_FROM}. Las Olas high-rises, canal streets and drawbridge timing planned before move day. Call 786-305-1844.`,
   answer: `Easy Move Florida charges $129/hour for 2 movers or $179/hour for 3 in Fort Lauderdale, with a 3-hour minimum, plus a truck fee per day that matches the crew rate. Expect the hours, not the rate, to vary: canal-side streets where a smaller truck may be needed, Las Olas towers with their own dock and elevator bookings, and drawbridges on the route can all add time. A typical two-bedroom in Fort Lauderdale finishes between $645 and $1,253 all-in, and there are no weekend or fuel surcharges on top. ${stairsCopy('en')}`,
   intro: 'Fort Lauderdale pricing is simple to state and easy to predict once you know how your address loads. Two movers cost $129 per hour, three cost $179, four cost $219, and the truck is billed per day at the same figure as the crew rate: $129 with two movers, $179 with three, $219 with four. Every job carries a three-hour minimum, after which time is billed in 15-minute increments. There is no deposit, cancellation is free more than 48 hours before the move, and a certificate of insurance for your building is free within 24 hours of booking. The variable is hours, and in Fort Lauderdale hours are set by water: canals decide truck size, bridges decide timing, and tower docks decide when you can start.',
   accessFactors: [

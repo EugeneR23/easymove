@@ -175,7 +175,7 @@ export const CITIES: CityData[] = [
     heroHeadline: 'Boca Raton Movers for Condos, Gated Communities and Houses',
     heroSub: 'East Boca · Mizner Park · Boca West · Delray Beach',
     heroImage: '/images/Real/Boca-Raton.jpg',
-    metaTitle: 'Boca Raton Movers, FL | Easy Move Florida',
+    metaTitle: 'Boca Raton Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription:
       'Boca Raton movers for Boca West, Mizner Park and gated communities. 2 movers $129/hr, no deposit, free COI in 24h, gate registration handled. Call 786-305-1844.',
     intro:
@@ -325,7 +325,7 @@ export const CITIES: CityData[] = [
     heroHeadline: "Coral Gables's Trusted Moving Company",
     heroSub: 'Gables Estates · Old Cutler · Cocoplum · Granada',
     heroImage: '/images/Real/5.png',
-    metaTitle: 'Coral Gables Movers, FL | Easy Move Florida',
+    metaTitle: 'Coral Gables Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription:
       'Coral Gables movers for historic homes and gated estates: Gables Estates, Cocoplum, Old Cutler. 2 movers $129/hr, no deposit, free COI in 24h. Call 786-305-1844.',
     intro:
@@ -593,7 +593,7 @@ export const CITIES: CityData[] = [
     heroHeadline: "Doral's Gated-Community & Downtown Moving Company",
     heroSub: 'Doral Isles · Vintage Estates · Downtown Doral · Trump National',
     heroImage: '/images/Real/2.png',
-    metaTitle: 'Doral Movers, FL | Easy Move Florida',
+    metaTitle: 'Doral Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription:
       'Doral movers — Doral Isles, Vintage Estates, Downtown Doral, Trump National. Gate registration and COI handled, from $129/hr. Call 786-305-1844.',
     intro:
@@ -769,7 +769,7 @@ export const CITIES: CityData[] = [
     heroHeadline: "Miami Beach's High-Rise Moving Company",
     heroSub: 'South Beach · Mid-Beach · North Beach · Collins Avenue · West Avenue · Sunset Harbour',
     heroImage: '/images/Real/Miami.jpg',
-    metaTitle: 'Miami Beach Movers | Easy Move Florida',
+    metaTitle: 'Miami Beach Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription: 'Movers in Miami Beach from $129/hour for 2 movers. Free COI, no weekend or fuel surcharge, no deposit. Call or WhatsApp 786-305-1844 for a written estimate.',
     // Street parking for moves: https://www.miamibeachfl.gov/city-hall/parking/permit-programs/space-rentals/ (checked 2026-11-09)
     intro: "Miami Beach is two moving jobs in one city. On the ocean side you have towers along Collins Avenue with freight elevators, loading docks and a building office that wants a certificate of insurance before anyone touches a hand truck. A few blocks west you have older walk-up buildings with no elevator at all, a narrow stair and a street where the parking space for the truck is rented from the City of Miami Beach in advance. We plan for both. Before your date we look at your street, your building rules and your elevator situation, then we quote hours that reflect what the job actually takes. Two movers are $129 per hour for the crew, with a three-hour minimum and the truck on its own line, and there is no weekend or seasonal surcharge on that rate. Our crew works in English and Russian. Owner Evgenii Romanov answers the phone at 786-305-1844.",
@@ -843,7 +843,7 @@ export const CITIES: CityData[] = [
     heroHeadline: 'Bal Harbour Condo and Tower Movers',
     heroSub: 'Bal Harbour · Surfside · Bay Harbor Islands · Harbour Way · Kane Concourse',
     heroImage: '/images/Real/Miami.jpg',
-    metaTitle: 'Bal Harbour Movers | Easy Move Florida',
+    metaTitle: 'Bal Harbour Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription: 'Bal Harbour, Surfside and Bay Harbor Islands movers. From $129/hour, free COI for your building, no deposit. Call or WhatsApp 786-305-1844 for a written estimate.',
     intro: "Bal Harbour runs on presentation. The towers along Collins have service entrances that residents never see, and management expects a moving crew to use them without being asked twice: shoe covers, floor protection, no cardboard in the lobby, no raised voices at the valet stand. Surfside sits a few blocks south with lower buildings and a mix of oceanfront condos and single-family homes. Bay Harbor Islands is different again - two small islands connected by the Broad Causeway, streets barely wide enough for a full-size truck, and low-rise buildings where the parking is under the structure. One quote covers all three, but the plan behind it is not the same. We survey the property, confirm what your association requires in writing, and give you a written number before your date. Our crew works in English and Russian. Reach Evgenii Romanov at 786-305-1844.",
     neighborhoods: ['Bal Harbour Village', 'Bal Harbour Shops district', 'Surfside', 'Bay Harbor Islands', 'East Island', 'West Island', 'Kane Concourse', 'Harbour Way', 'Harding Avenue', 'Collins Avenue oceanfront', 'Indian Creek Drive', 'Bal Bay Drive'],
@@ -913,7 +913,7 @@ export const CITIES: CityData[] = [
     heroHeadline: 'North Miami Beach Movers for Condos and Houses',
     heroSub: 'Eastern Shores · Highland Village · Sunkist Grove · Fulford-by-the-Sea · Uleta',
     heroImage: '/images/Real/Miami.jpg',
-    metaTitle: 'North Miami Beach Movers | Easy Move Florida',
+    metaTitle: 'North Miami Beach Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription: 'North Miami Beach movers from $129/hour for two movers, truck on its own line. Free COI, no deposit, no hidden fees. Call or text 786-305-1844 for a written estimate.',
     intro: "North Miami Beach has more housing stock built before 1975 than almost anywhere else in the county, and that shapes every move here. Eastern Shores is canal-front single-family homes on cul-de-sacs, where the question is whether a truck can turn around at the end of your street. West of Biscayne you have Highland Village and Sunkist Grove, older single-story houses with carports and mature trees over the driveway. In between sit the mid-century condo buildings along 163rd Street and Biscayne Boulevard - solid buildings with small elevators, tight lobbies and associations that still want paperwork on file before you move a stick of furniture. We look at yours before quoting. Two movers start at $129 per hour for the crew with a three-hour minimum, the truck on its own line, no deposit, and nothing added for weekends. The crew works in English and Russian. Call Evgenii Romanov on 786-305-1844.",
     neighborhoods: ['Eastern Shores', 'Highland Village', 'Sunkist Grove', 'Fulford-by-the-Sea', 'Uleta', 'Skylake', 'Greynolds Park area', 'Oak Grove', 'Biscayne Boulevard corridor', 'NE 163rd Street corridor', 'Maule Lake', 'Sans Souci Estates'],
@@ -1070,7 +1070,7 @@ export const CITIES: CityData[] = [
     heroHeadline: 'Weston Movers Who Handle the HOA',
     heroSub: 'Weston Hills · Windmill Ranch Estates · Savanna · The Ridges · Bonaventure · Weston Isles',
     heroImage: '/images/Real/Fort-Lauderdale.jpg',
-    metaTitle: 'Weston Movers | Easy Move Florida',
+    metaTitle: 'Weston Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription: 'Weston movers for large gated single-family homes. Free COI for your HOA, 3 movers $179/hr, no deposit, no surcharges. Written estimate. Call 786-305-1844.',
     intro: "Weston runs on rules. Almost every address sits inside a gated community with an active association, and the paperwork around a move day here is stricter than anywhere else in Broward: an access list at the guard house, an approved window, an insurance certificate on file before a truck is allowed through. The homes are large too, mostly single-family with four bedrooms and up, garages, offices and outdoor furniture that has to travel. That combination punishes movers who show up unprepared and rewards planning. We deal with the association side first and treat move day as the easy part. Easy Move Florida is run by its owner, Evgenii Romanov, from a base in Hollywood, half an hour away. Three movers are $179 an hour, four are $219, with a three-hour minimum and the truck as its own daily line at the same figure. Large Weston houses commonly land between $1,611 and $2,327. Reach us on 786-305-1844.",
     neighborhoods: [
@@ -1153,7 +1153,7 @@ export const CITIES: CityData[] = [
     heroHeadline: 'Family Movers in Coral Springs',
     heroSub: 'Eagle Trace · Wyndham Lakes · Ramblewood · Turtle Run · Heron Bay · Coral Creek',
     heroImage: '/images/Real/Fort-Lauderdale.jpg',
-    metaTitle: 'Coral Springs Movers | Easy Move Florida',
+    metaTitle: 'Coral Springs Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription: 'Coral Springs movers for family homes and townhouses. 3 movers $179/hr, 3-hour minimum, free HOA certificate, no deposit, no surcharges. Call 786-305-1844.',
     intro: "Coral Springs moves are family moves. The households we load here are usually three or four bedroom homes and townhouses with children in them, which shapes the whole day: the date is chosen around a school calendar, the kids’ rooms are packed last and unpacked first, and the garage holds a decade of bicycles, sports gear and holiday boxes that nobody counted when they thought about how big the job was. Townhouse sections add a second problem, because interior lanes and short driveways in this city were not laid out with a 26-foot truck in mind. We plan both before quoting. Easy Move Florida is owned by Evgenii Romanov and based in Hollywood. Three movers cost $179 an hour, the truck is a separate daily line at the same $179, and the minimum is three hours. A typical three-bedroom home takes six to eight hours, so $1,253 to $1,611 all in. Call 786-305-1844 or send the details over WhatsApp.",
     neighborhoods: [
@@ -1239,7 +1239,7 @@ export const CITIES: CityData[] = [
     heroHeadline: 'Movers For Sunrise Condos And Homes',
     heroSub: 'Sunrise Lakes · Welleby · Sawgrass corridor · Sunrise Golf Village · Sunrise Bay · Village Green',
     heroImage: '/images/Real/Fort-Lauderdale.jpg',
-    metaTitle: 'Sunrise Movers | Easy Move Florida',
+    metaTitle: 'Sunrise Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription: 'Movers in Sunrise FL for condos and houses. 2 movers $129/hr, 3 movers $179/hr, truck on its own line, free COI. English and Russian. Call 786-305-1844.',
     intro: "Sunrise runs from the older condo associations around Sunrise Lakes and Sunrise Golf Village to the single-family streets of Welleby and the newer developments along the Sawgrass corridor. Those are three different move days. A fourth-floor condo with one small elevator and a written loading rule is not the same job as a two-storey house with a driveway you can back a 26-foot truck into, and the estimate should not pretend otherwise. Easy Move Florida is owner-run by Evgenii Romanov and based in Hollywood, about 20 miles south, so we travel out to Sunrise rather than working from a yard in the city. That is not a problem — it means we start early and confirm access details before the truck rolls. Rates are $129 an hour for two movers, $179 for three, $219 for four, with a three-hour minimum and the truck billed as its own line at the same figure as the crew rate. The crew works in English and Russian.",
     neighborhoods: [
@@ -1325,7 +1325,7 @@ export const CITIES: CityData[] = [
     heroHeadline: 'Delray Beach Moving, Downtown To Oceanfront',
     heroSub: 'Atlantic Avenue · Pineapple Grove · Lake Ida · Delray Beach Club area · Tropic Isle · Seagate',
     heroImage: '/images/Real/Boca-Raton.jpg',
-    metaTitle: 'Delray Beach Movers | Easy Move Florida',
+    metaTitle: 'Delray Beach Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription: 'Delray Beach movers: $129/hr for 2, $179/hr for 3, truck on its own line, free COI for your association. Owner-run, English and Russian. 786-305-1844.',
     intro: "Delray Beach is the hardest kind of move to guess at from a phone call. Downtown lofts sit above shops on Atlantic Avenue where the kerb is metered, the alley is shared and nobody wants a truck parked across a storefront at lunchtime. Oceanfront condos on the barrier island have freight elevators, dock windows and management offices with approval paperwork. West of the city, 55+ associations run their own rules on which days a move may happen at all. Easy Move Florida is owner-run by Evgenii Romanov out of Hollywood, roughly 40 miles south, so a Delray job is normally an early start with the crew on the road before dawn. We do not have a branch in Delray and will not pretend to. What we do have is a rate that does not move: $129 an hour for two movers, $179 for three, $219 for four, three-hour minimum, truck billed as its own line. English and Russian spoken.",
     neighborhoods: [
@@ -1408,7 +1408,7 @@ export const CITIES: CityData[] = [
     heroHeadline: 'Boynton Beach 55+ And Gated Moving',
     heroSub: 'Valencia communities · Hunters Run · Indian Spring · Ocean Ridge side · Quantum Village · Renaissance Commons',
     heroImage: '/images/Real/Boca-Raton.jpg',
-    metaTitle: 'Boynton Beach Movers | Easy Move Florida',
+    metaTitle: 'Boynton Beach Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription: 'Boynton Beach movers for 55+, gated and beachside condo communities. $129/hr 2 movers, $179/hr 3, free COI, no deposit. Call or WhatsApp 786-305-1844.',
     intro: "More of Boynton Beach lives behind a gate than not. West of the turnpike the large 55+ and country-club communities set their own move rules, and those rules usually decide the day before the movers do: weekdays only in many of them, a vendor certificate on file before the gate will open, crew names left at the gate house, and quiet hours at both ends. East of Federal Highway the picture flips to beachside condo buildings with freight elevators, service entrances and a loading area shared with every other delivery in the building. Easy Move Florida is owner-run by Evgenii Romanov from a Hollywood base about 46 miles south, so Boynton jobs start early and we do not claim a local branch here. The rate does not change for the distance: $129 an hour for two movers, $179 for three, $219 for four, three-hour minimum, truck on its own line. Crew works in English and Russian.",
     neighborhoods: [
@@ -1570,7 +1570,7 @@ export const CITIES: CityData[] = [
     heroHeadline: 'Miramar Movers From The City Next Door',
     heroSub: 'Southern Broward · bordering Hollywood, Pembroke Pines and West Park',
     heroImage: '/images/Real/2.png',
-    metaTitle: 'Miramar Movers | Easy Move Florida',
+    metaTitle: 'Miramar Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription: 'Movers in Miramar FL for houses and condos. 2 movers $129/hr, 3 movers $179/hr, truck on its own line, free COI. English and Russian. Call 786-305-1844.',
     intro: "Miramar is a city in southern Broward County, bordered by Pembroke Pines, Hollywood, West Park and Miami-Dade County. Easy Move Florida is owner-run by Evgenii Romanov and based in Hollywood, which borders Miramar, so the crew comes over from the next city rather than across the county. Most Miramar moves are houses and townhomes with a driveway, plus condos and rentals where a community office sets the rules. Rates are $129 an hour for two movers, $179 for three, $219 for four, with a three-hour minimum and the truck billed as its own line at the same figure as the crew rate. The crew works in English and Russian.",
     neighborhoods: [],
@@ -1631,7 +1631,7 @@ export const CITIES: CityData[] = [
     heroHeadline: 'Pembroke Park Movers, A Few Minutes Away',
     heroSub: 'A small town between Hollywood, Hallandale Beach and West Park',
     heroImage: '/images/Real/4.png',
-    metaTitle: 'Pembroke Park Movers | Easy Move Florida',
+    metaTitle: 'Pembroke Park Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription: 'Movers in Pembroke Park FL, including mobile home moves of everything inside. 2 movers $129/hr, 3-hour minimum, truck on its own line. English and Russian. Call 786-305-1844.',
     intro: "Pembroke Park is a small town in Broward County, next to Hollywood, Hallandale Beach and West Park. Almost half of its residents live in mobile homes, so many moves here are the contents of a mobile home or a small apartment rather than a large house. Easy Move Florida is owner-run by Evgenii Romanov and based in Hollywood, next door. Rates are $129 an hour for two movers, $179 for three, $219 for four, with a three-hour minimum and the truck billed as its own line at the same figure as the crew rate. For a small move, two movers and the minimum are often enough. The crew works in English and Russian.",
     neighborhoods: [],
@@ -1684,7 +1684,7 @@ export const CITIES: CityData[] = [
     heroHeadline: 'Lauderdale Lakes Movers For Homes And Offices',
     heroSub: 'Between Tamarac, Lauderhill, Oakland Park and Fort Lauderdale',
     heroImage: '/images/Real/6.png',
-    metaTitle: 'Lauderdale Lakes Movers | Easy Move Florida',
+    metaTitle: 'Lauderdale Lakes Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription: 'Movers in Lauderdale Lakes FL for apartments, condos and offices. 2 movers $129/hr, 3 movers $179/hr, truck on its own line, free COI. Call 786-305-1844.',
     intro: "Lauderdale Lakes is a city in Broward County, bordered by Tamarac to the north, Lauderhill to the west and south, Oakland Park to the east and Fort Lauderdale to the southeast. Easy Move Florida is owner-run by Evgenii Romanov and based in Hollywood, south of Fort Lauderdale, so we drive up for Lauderdale Lakes jobs and plan the start time around that. Apartments, condos with an association, houses and small offices are all part of the work here. Rates are $129 an hour for two movers, $179 for three, $219 for four, with a three-hour minimum and the truck billed as its own line at the same figure as the crew rate. The crew works in English and Russian.",
     neighborhoods: [],
@@ -1741,7 +1741,7 @@ export const CITIES: CityData[] = [
     heroHeadline: 'North Miami Movers On Biscayne Bay',
     heroSub: 'Northeast Miami-Dade · between North Miami Beach, Biscayne Park and the bay',
     heroImage: '/images/Real/Miami.jpg',
-    metaTitle: 'North Miami Movers | Easy Move Florida',
+    metaTitle: 'North Miami Movers: Local Moving Company from $129/hr | Easy Move Florida',
     metaDescription: 'Movers in North Miami FL for apartments, condos and houses. 2 movers $129/hr, 3 movers $179/hr, truck on its own line, free COI. English and Russian. Call 786-305-1844.',
     intro: "North Miami is a city in northeast Miami-Dade County on Biscayne Bay, about ten miles north of downtown Miami. It borders North Miami Beach to the north, Biscayne Park to the south, and Bay Harbor Islands and Sunny Isles Beach across the bay to the east. Easy Move Florida is owner-run by Evgenii Romanov and based in Hollywood, a short drive north in Broward, so the crew comes down for North Miami jobs. Apartments, condos with an association and houses are all part of the work here. Rates are $129 an hour for two movers, $179 for three, $219 for four, with a three-hour minimum and the truck billed as its own line at the same figure as the crew rate. The crew works in English and Russian.",
     neighborhoods: [
