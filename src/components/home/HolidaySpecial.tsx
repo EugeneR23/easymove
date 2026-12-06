@@ -1,15 +1,21 @@
-import { MessageCircle } from 'lucide-react';
+import { MessageCircle, Phone, Mail } from 'lucide-react';
 import { HOLIDAY_SPECIAL } from '@/lib/pricing';
-import { whatsappUrl } from '@/lib/data/contact';
+import { telHref, emailHref, whatsappUrl } from '@/lib/data/contact';
 
 /**
  * The holiday offer as a coupon at the top of the hero's text column on the
- * three homepages: on screen before any scrolling (owner, 2026-12-05), and
- * aligned with the headline instead of spanning the page above it. The whole
- * coupon is one link to WhatsApp; the phone is already in the header.
+ * three homepages: on screen before any scrolling (owner, 2026-12-05).
  *
- * The notches are a CSS mask (.ticket in globals.css), so they cut through to
- * the hero photo instead of being circles painted in a guessed colour.
+ * Under the coupon, three ways to ask for the quote (owner, 2026-12-06):
+ * WhatsApp with the message written, a call, and an email whose body already
+ * lists what the coordinator needs to price the move. ContactClickTracker
+ * counts all three by their href, so nothing here reports on its own.
+ *
+ * Motion, all CSS (globals.css, .ticket-*): the coupon drops in once on load,
+ * and a light sweeps across the gold stub every few seconds to pull the eye to
+ * the price. Both stop under prefers-reduced-motion. The notches are a mask,
+ * so they cut through to the photo.
+ *
  * Every figure comes from HOLIDAY_SPECIAL in pricing.ts. Remove the three
  * <HolidaySpecial /> lines when the offer ends.
  */
@@ -17,56 +23,89 @@ type Locale = 'en' | 'ru' | 'ua';
 
 const { price, hours, crew, until } = HOLIDAY_SPECIAL;
 
-const COPY: Record<Locale, { title: string; what: string; until: string; book: string; waMessage: string }> = {
+const COPY: Record<Locale, {
+  title: string; what: string; until: string; ask: string;
+  whatsapp: string; call: string; email: string;
+  waMessage: string; mailSubject: string; mailBody: string;
+}> = {
   en: {
     title: 'Holiday special',
     what: `${hours} hours, ${crew} movers and a truck`,
     until: until.en,
-    book: 'Book on WhatsApp',
+    ask: 'Ask for your quote',
+    whatsapp: 'WhatsApp',
+    call: 'Call',
+    email: 'Email',
     waMessage: `Hi, I'd like the $${price} holiday special`,
+    mailSubject: `Holiday special $${price}: quote request`,
+    mailBody: `Hi, I'd like the $${price} holiday special.\n\nMove date:\nFrom (city):\nTo (city):\nHome size:\nMy phone:\n`,
   },
   ru: {
     title: 'Праздничная акция',
     what: `${hours} часа, ${crew} грузчика и трак`,
     until: until.ru,
-    book: 'Забронировать в WhatsApp',
+    ask: 'Запросить расчёт',
+    whatsapp: 'WhatsApp',
+    call: 'Позвонить',
+    email: 'Email',
     waMessage: `Здравствуйте, хочу праздничное предложение за $${price}`,
+    mailSubject: `Праздничная акция $${price}: запрос расчёта`,
+    mailBody: `Здравствуйте, хочу праздничное предложение за $${price}.\n\nДата переезда:\nОткуда (город):\nКуда (город):\nРазмер жилья:\nМой телефон:\n`,
   },
   ua: {
     title: 'Святкова акція',
     what: `${hours} години, ${crew} вантажники і трак`,
     until: until.ua,
-    book: 'Забронювати у WhatsApp',
+    ask: 'Запитати розрахунок',
+    whatsapp: 'WhatsApp',
+    call: 'Подзвонити',
+    email: 'Email',
     waMessage: `Вітаю, хочу святкову пропозицію за $${price}`,
+    mailSubject: `Святкова акція $${price}: запит розрахунку`,
+    mailBody: `Вітаю, хочу святкову пропозицію за $${price}.\n\nДата переїзду:\nЗвідки (місто):\nКуди (місто):\nРозмір житла:\nМій телефон:\n`,
   },
 };
+
+const btn =
+  'inline-flex items-center justify-center gap-1.5 min-h-[48px] px-2 text-sm sm:text-base font-semibold transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold';
 
 export default function HolidaySpecial({ locale = 'en', className = '' }: { locale?: Locale; className?: string } = {}) {
   const t = COPY[locale] ?? COPY.en;
   return (
-    <a
-      href={whatsappUrl(t.waMessage)}
-      target="_blank"
-      rel="noopener noreferrer"
-      data-promo="holiday-special"
-      aria-label={`${t.title}: $${price}, ${t.what}. ${t.until}. ${t.book}`}
-      className={`ticket group flex w-full max-w-[30rem] drop-shadow-[0_10px_28px_rgba(0,0,0,0.45)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold ${className}`}
-    >
-      <span className="flex shrink-0 w-[var(--stub)] items-center justify-center bg-gradient-gold border-r-2 border-dashed border-charcoal/25">
-        <span className="font-display font-bold text-charcoal leading-none text-4xl sm:text-5xl">${price}</span>
-      </span>
+    <div data-promo="holiday-special" className={`ticket-in w-full max-w-[30rem] ${className}`}>
+      <div className="ticket flex drop-shadow-[0_10px_28px_rgba(0,0,0,0.45)]">
+        <div className="ticket-sheen relative overflow-hidden flex shrink-0 w-[var(--stub)] items-center justify-center bg-gradient-gold border-r-2 border-dashed border-charcoal/25">
+          <p className="relative font-display font-bold text-charcoal leading-none text-4xl sm:text-5xl">${price}</p>
+        </div>
+        <div className="flex-1 min-w-0 bg-charcoal/85 backdrop-blur-sm ring-1 ring-inset ring-gold/35 px-3.5 py-3.5 sm:px-5 sm:py-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+            <p className="font-display text-white text-lg sm:text-xl font-semibold leading-tight">{t.title}</p>
+            <p className="text-gold text-sm">{t.until}</p>
+          </div>
+          <p className="text-gray-200 text-base leading-snug mt-1">{t.what}</p>
+          <p className="text-gray-400 text-sm mt-2">{t.ask}</p>
+        </div>
+      </div>
 
-      <span className="flex-1 min-w-0 bg-charcoal/85 backdrop-blur-sm ring-1 ring-inset ring-gold/35 px-3.5 py-3.5 sm:px-5 sm:py-4 transition-colors duration-200 group-hover:bg-charcoal/95">
-        <span className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
-          <span className="font-display text-white text-lg sm:text-xl font-semibold leading-tight">{t.title}</span>
-          <span className="text-gold text-sm">{t.until}</span>
-        </span>
-        <span className="block text-gray-200 text-base leading-snug mt-1">{t.what}</span>
-        <span className="mt-2.5 inline-flex items-center gap-1.5 text-gold text-sm font-semibold underline-offset-4 group-hover:underline">
-          <MessageCircle size={15} aria-hidden />
-          {t.book}
-        </span>
-      </span>
-    </a>
+      <div className="grid grid-cols-3 gap-2 mt-2">
+        <a
+          href={whatsappUrl(t.waMessage)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`${btn} bg-gradient-gold text-charcoal hover:brightness-105`}
+        >
+          <MessageCircle size={17} aria-hidden className="shrink-0" />
+          {t.whatsapp}
+        </a>
+        <a href={telHref()} className={`${btn} border border-white/25 bg-charcoal/70 backdrop-blur-sm text-white hover:border-gold hover:bg-charcoal/90`}>
+          <Phone size={17} aria-hidden className="shrink-0 text-gold" />
+          {t.call}
+        </a>
+        <a href={emailHref(t.mailSubject, t.mailBody)} className={`${btn} border border-white/25 bg-charcoal/70 backdrop-blur-sm text-white hover:border-gold hover:bg-charcoal/90`}>
+          <Mail size={17} aria-hidden className="shrink-0 text-gold" />
+          {t.email}
+        </a>
+      </div>
+    </div>
   );
 }

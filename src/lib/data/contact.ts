@@ -35,8 +35,10 @@ export const smsHref = (body?: string): string =>
   `sms:${PHONE.e164}${body ? `?&body=${encodeURIComponent(body)}` : ''}`;
 
 export const EMAIL = 'romanov@easy-move-florida.com';
-export const emailHref = (subject?: string): string =>
-  `mailto:${EMAIL}${subject ? `?subject=${encodeURIComponent(subject)}` : ''}`;
+export const emailHref = (subject?: string, body?: string): string => {
+  const q = [subject && `subject=${encodeURIComponent(subject)}`, body && `body=${encodeURIComponent(body)}`].filter(Boolean).join('&');
+  return `mailto:${EMAIL}${q ? `?${q}` : ''}`;
+};
 
 /**
  * City and state only. Until 2026-11-09 this carried "2130 Stirling Rd, 33020",
