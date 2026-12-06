@@ -111,7 +111,7 @@ export default function UaLandingPage() {
         <section className="relative bg-charcoal py-20 md:py-24 overflow-hidden">
           <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-gold" />
           <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-            <HolidaySpecial locale="ua" />
+            <HolidaySpecial locale="ua" className="mb-8" />
             <p className="text-gold text-xs font-semibold tracking-[0.3em] uppercase mb-4">Південна Флорида</p>
             <h1 className="font-display text-3xl md:text-5xl font-bold text-white leading-tight mb-6">
               Переїзди в Південній Флориді — сайт українською

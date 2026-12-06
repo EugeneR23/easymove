@@ -92,11 +92,11 @@ export default function HeroSection() {
       ))}
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-28 pb-12 lg:pt-32 lg:pb-16">
-        <HolidaySpecial />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
 
           {/* ── Left: Headline ─────────────────────────────────────── */}
           <div className="lg:col-span-6">
+            <HolidaySpecial className="hero-slide-l mb-6" />
             {/* Eyebrow badge */}
             <div
               className="hero-slide-l inline-flex items-center gap-2 border border-gold/40 bg-black/20 backdrop-blur-[2px] px-4 py-1.5 mb-3"

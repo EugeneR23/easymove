@@ -182,6 +182,21 @@ input, select, textarea {
   .hero-rise, .hero-slide-l, .hero-card { animation: none; }
 }
 
+/* Holiday coupon: two half-circle notches where the stub meets the body.
+   Each mask layer covers half the height and carries one notch, so the
+   layers add up to the whole coupon minus the two bites. */
+.ticket {
+  --stub: 5.75rem;
+  --notch: 9px;
+  -webkit-mask:
+    radial-gradient(circle var(--notch) at var(--stub) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--stub) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+          mask:
+    radial-gradient(circle var(--notch) at var(--stub) 0, transparent 98%, #000) top / 100% 51% no-repeat,
+    radial-gradient(circle var(--notch) at var(--stub) 100%, transparent 98%, #000) bottom / 100% 51% no-repeat;
+}
+@media (min-width: 640px) { .ticket { --stub: 8.5rem; } }
+
 /* Scroll reveals for <AnimateIn>. Replaces motion/react's useInView on every
    page that only needed a fade-and-slide: the library cost 928ms of script
    evaluation on pages made of static text. Transition, not keyframes, so the

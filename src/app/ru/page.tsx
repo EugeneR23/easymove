@@ -109,11 +109,11 @@ export default function RuHomePage() {
           <div className="absolute bottom-0 left-0 right-0 h-px gold-separator z-[3]" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-28 pb-12 lg:pt-32 lg:pb-16">
-            <HolidaySpecial locale="ru" />
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
 
               {/* Left */}
               <div className="lg:col-span-6">
+                <HolidaySpecial locale="ru" className="mb-6" />
                 <div className="inline-flex items-center gap-2 border border-gold/40 bg-black/20 backdrop-blur-[2px] px-4 py-1.5 mb-6">
                   <span className="w-1.5 h-1.5 rounded-full bg-gold inline-block shrink-0" />
                   <span className="text-gold text-xs font-semibold tracking-[0.08em] sm:tracking-[0.2em] uppercase">
