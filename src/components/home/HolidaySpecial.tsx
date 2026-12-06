@@ -30,7 +30,7 @@ const COPY: Record<Locale, {
 }> = {
   en: {
     title: 'Holiday special',
-    what: `${hours} hours, ${crew} movers and a truck`,
+    what: `${hours} hours, ${crew} movers, 1 truck`,
     until: until.en,
     ask: 'Ask for your quote',
     whatsapp: 'WhatsApp',
@@ -42,7 +42,7 @@ const COPY: Record<Locale, {
   },
   ru: {
     title: 'Праздничная акция',
-    what: `${hours} часа, ${crew} грузчика и трак`,
+    what: `${hours} часа, ${crew} грузчика, 1 трак`,
     until: until.ru,
     ask: 'Запросить расчёт',
     whatsapp: 'WhatsApp',
@@ -54,7 +54,7 @@ const COPY: Record<Locale, {
   },
   ua: {
     title: 'Святкова акція',
-    what: `${hours} години, ${crew} вантажники і трак`,
+    what: `${hours} години, ${crew} вантажники, 1 трак`,
     until: until.ua,
     ask: 'Запитати розрахунок',
     whatsapp: 'WhatsApp',
