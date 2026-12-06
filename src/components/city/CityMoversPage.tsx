@@ -17,7 +17,7 @@ import { RU_NAMES, UA_NAMES } from '@/lib/data/cityNames';
 import { CITIES_RU } from '@/lib/data/citiesRu';
 import { CITIES_UA } from '@/lib/data/citiesUa';
 import { COST_PAGES, COST_PAGES_RU, COST_PAGES_UA , EXTERNAL_COST_PAGES } from '@/lib/data/costPages';
-import { HOURLY_RATE, MIN_HOURS } from '@/lib/pricing';
+import { HOURLY_RATE, MIN_HOURS, OFFICE_MIN_CREW, STARTING_HOURS, localStartingPrice } from '@/lib/pricing';
 import { bandCrew, bandHours, bandRange } from '@/lib/pricingCopy';
 import { buildingNotesFor } from '@/lib/data/buildingNotes';
 import { BLOG_POSTS } from '@/lib/data/blog';
@@ -234,17 +234,47 @@ function photoAlt(src: string, lang: 'en' | 'ru' | 'ua'): string {
   return alt;
 }
 
+/**
+ * Answers to the query variants every English city page is shown for and sits on
+ * page two with (GSC, 90 days to 2026-12-05): "moving company <city>", "local
+ * movers", "long distance movers <city>", "commercial movers <city>". A city that
+ * already answers one of them in its own words keeps its own answer.
+ */
+function commonFaqs(c: CityData): { q: string; a: string }[] {
+  const has = (re: RegExp) => c.faqs.some((f) => re.test(f.q));
+  const out: { q: string; a: string }[] = [];
+  if (!has(/moving compan/i)) {
+    out.push({
+      q: `Is Easy Move Florida a local moving company for ${c.name}?`,
+      a: `Yes. Easy Move Florida is a Hollywood-based moving company working across Miami-Dade, Broward and Palm Beach counties, ${c.name} included. Local residential moves are billed by the hour: $${HOURLY_RATE[2]} an hour for two movers, $${HOURLY_RATE[3]} for three and $${HOURLY_RATE[4]} for four, with a ${MIN_HOURS}-hour minimum and the truck as its own line. The owner answers the phone himself.`,
+    });
+  }
+  if (!has(/long.distance|out of state|interstate/i)) {
+    out.push({
+      q: `Do you do long-distance moves from ${c.name}?`,
+      a: `Inside Florida, yes. A move from ${c.name} to Orlando, Tampa, Naples or Jacksonville is quoted per job as one written figure, from the volume, the distance and the access at both ends. Interstate moves we do not take: we do not hold the federal authority that carrying household goods across a state line requires, so we refer a licensed carrier, and we can still pack your home before their truck arrives.`,
+    });
+  }
+  if (!has(/office|commercial/i)) {
+    out.push({
+      q: `Do you handle office and commercial moves in ${c.name}?`,
+      a: `Yes. Office moves run evenings and weekends at the same rate, and are never quoted with fewer than ${OFFICE_MIN_CREW} movers: from $${localStartingPrice('office', OFFICE_MIN_CREW).toLocaleString('en-US')} for ${OFFICE_MIN_CREW} movers and ${STARTING_HOURS.office} hours. Send the floor plan or a short video and the building's access rules for a written figure.`,
+    });
+  }
+  return out;
+}
+
 const UI = {
   en: {
     heroAlt: (c: CityData) => photoAlt(c.heroImage, 'en'),
     countyLine: (c: CityData) => `${c.county} County · ${c.state}`,
     ctaEstimate: 'Get a FREE Estimate',
     localExpertise: 'Local Moves',
-    weKnow: (c: CityData) => `Moving in ${c.name}`,
-    coordinatorPara: (c: CityData) => `On every ${c.name} move${c.neighborhoods.length >= 2 ? `, from ${c.neighborhoods[0]} to ${c.neighborhoods[c.neighborhoods.length - 1]},` : ''} the owner, Evgenii Romanov, answers the phone himself. Your building's rules, the elevator window and everything that needs protecting are confirmed before move day, and the crew arrives briefed on them, before a single box is loaded.`,
+    weKnow: (c: CityData) => `Your ${c.name} moving company`,
+    coordinatorPara: (c: CityData) => `Easy Move Florida is a local moving company serving ${c.name}: residential and condo moves, office and commercial moves, packing, and long-distance moves inside Florida. On every ${c.name} move${c.neighborhoods.length >= 2 ? `, from ${c.neighborhoods[0]} to ${c.neighborhoods[c.neighborhoods.length - 1]},` : ''} the owner, Evgenii Romanov, answers the phone himself. Your building's rules, the elevator window and everything that needs protecting are confirmed before move day, and the crew arrives briefed on them, before a single box is loaded.`,
     tags: ['Founder-Led', 'COI Available', 'No Subcontractors', 'Direct: 786-305-1844'],
     whatWeOffer: 'What We Offer',
-    everyMove: (c: CityData) => `Every move in ${c.name} we handle`,
+    everyMove: (c: CityData) => `Moving services in ${c.name}`,
     learnMore: 'Learn More',
     serviceArea: 'Service Area',
     neighborhoods: (c: CityData) => `Neighborhoods We Serve in ${c.name}`,
@@ -400,7 +430,8 @@ export default function CityMoversPage({ city, locale = 'en' }: Props) {
     minHours: MIN_HOURS,
   }));
 
-  const faqSchemaJson = ld(faqNode(city.faqs, locale));
+  const faqs = locale === 'en' ? [...city.faqs, ...commonFaqs(city)] : city.faqs;
+  const faqSchemaJson = ld(faqNode(faqs, locale));
 
   const breadcrumbJson = ld(breadcrumbNode([
     { name: t.breadcrumbHome,  path: prefix || '/' },
@@ -805,7 +836,7 @@ export default function CityMoversPage({ city, locale = 'en' }: Props) {
               </h2>
             </div>
             <div className="space-y-0 divide-y divide-gray-200 border-t border-b border-gray-200">
-              {city.faqs.map((faq) => (
+              {faqs.map((faq) => (
                 <div key={faq.q} className="py-6">
                   <p className="font-semibold text-charcoal mb-2">{faq.q}</p>
                   <p className="text-gray-500 text-sm leading-relaxed">{faq.a}</p>
