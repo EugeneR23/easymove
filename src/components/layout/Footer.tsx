@@ -5,7 +5,7 @@ import { CITIES } from '@/lib/data/cities';
 import { RU_NAMES, UA_NAMES } from '@/lib/data/cityNames';
 import { pathFor } from '@/lib/seo/routes';
 import { requestFormHref } from '@/lib/requestForm';
-import { COST_PAGES } from '@/lib/data/costPages';
+import { COST_PAGES, EXTERNAL_COST_PAGES } from '@/lib/data/costPages';
 import { Phone, Mail, MapPin, MessageCircle } from 'lucide-react';
 import { whatsappUrl, BASE_AREA } from '@/lib/data/contact';
 
@@ -154,11 +154,17 @@ export default function Footer({ locale = 'en' }: { locale?: FooterLocale } = {}
                 // Every city page, read from the data. The hand-kept list that used
                 // to sit here went stale the moment nine new city pages shipped.
                 ...CITIES.map((c) => ({ href: href(c.slug), label: f.city(cityName(c.slug, c.name)) })),
-                { href: '/packing-services', label: 'Packing Services' },
+                { href: href('packing-services'), label: locale === 'ru' ? 'Упаковка вещей' : 'Packing Services' },
+                ...(locale === 'ru' ? [
+                  { href: href('services/storage-solutions'), label: 'Хранение вещей' },
+                  { href: href('services/long-distance-moving'), label: 'Переезд по Флориде' },
+                  { href: href('coi-miami-condo-movers'), label: 'Переезд в кондо с COI' },
+                ] : []),
                 // The cost pages had no footer link at all. Their only inbound link
                 // was the conditional one in the city template, which does not fire
                 // for the 12 English cities that have no cost page of their own.
-                ...COST_PAGES.map((c) => ({ href: href(c.slug), label: f.cost(cityName(c.citySlug, c.cityName)) })),
+                // /moving-cost-miami is its own route (EXTERNAL_COST_PAGES), so it was the one cost page missing here.
+                ...[...EXTERNAL_COST_PAGES, ...COST_PAGES].map((c) => ({ href: href(c.slug), label: f.cost(cityName(c.citySlug, c.cityName)) })),
               ].map((l) => (
                 <li key={l.href}>
                   <Link href={l.href} className="hover:text-gold transition-colors">{l.label}</Link>

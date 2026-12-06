@@ -9,6 +9,7 @@
  * pricing breakdown, and locally-relevant context. Target: 800+ unique words per
  * service page to clear thin-content thresholds.
  */
+import { HOURLY_RATE, MIN_HOURS } from '../pricing';
 
 export interface ServiceContent {
   /** Long-form intro paragraph(s) — 150-300 words. Renders below the short description. */
@@ -110,6 +111,8 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       'Storage coordination: from $200/month in a public self-storage unit',
     ],
     faqs: [
+      { q: 'What are long-distance moving rates in Florida?', a: `There is no per-mile rate card here. A long-distance move inside Florida, such as Miami to Orlando, Tampa, Naples or Jacksonville, is quoted as one written figure from the volume, the distance and the access at both ends. A move between South Florida cities stays hourly: $${HOURLY_RATE[2]} an hour for two movers, $${HOURLY_RATE[3]} for three and $${HOURLY_RATE[4]} for four, a ${MIN_HOURS}-hour minimum, with the truck as its own line.` },
+      { q: 'Is Miami to Fort Lauderdale or Boca Raton a long-distance move?', a: 'No. A move between cities in Miami-Dade, Broward and Palm Beach is local and billed by the hour, drive time included. The route pages listed on this page work the figure out for each home size.' },
       { q: 'Do you move within Florida but outside South Florida - say Miami to Orlando?', a: 'Yes. That is a long-distance move for us and it is quoted individually rather than by the hour: we look at the volume, the distance and the access at both ends, and send one written figure. No deposit to book.' },
       { q: 'Can you move me from Miami to New York?', a: 'No. We do not hold the federal operating authority that interstate household moves require, so we do not quote or take them. Call us and we will point you toward a licensed carrier - that costs you nothing and saves you the round of calls.' },
       { q: 'Can you pack for me even if another company drives?', a: 'Yes, and it is common. Packing runs from $99 per hour for two packers, with a studio package from $297. We box, wrap and label so the long-haul crew loads a home that is ready, which usually saves you money on their end too.' },

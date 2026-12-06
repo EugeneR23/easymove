@@ -17,6 +17,7 @@ import { CheckCircle, Shield, Phone } from 'lucide-react';
 import { alternatesFor } from '@/lib/seo/routes';
 import { lastModified } from '@/lib/seo/lastmod';
 import { CITIES } from '@/lib/data/cities';
+import { ROUTE_EXAMPLES } from '@/lib/data/routeExamples';
 import { PHONE, telHref } from '@/lib/data/contact';
 import { localStartingPrice, OFFICE_MIN_CREW, STARTING_HOURS } from '@/lib/pricing';
 
@@ -305,6 +306,26 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
                       <li key={line} className="flex items-start gap-2 text-sm text-charcoal">
                         <CheckCircle size={14} className="text-gold shrink-0 mt-0.5" />
                         <span>{line}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* City-to-city routes: hourly work, each with its own worked page */}
+              {service.slug === 'long-distance-moving' && (
+                <div className="mb-12">
+                  <h2 className="font-display text-2xl font-semibold text-charcoal mb-4">Moving costs between South Florida cities</h2>
+                  <p className="text-gray-600 text-sm leading-relaxed mb-5">
+                    These routes are not long distance: they are billed by the hour, drive time included, plus the truck for the day. Each page works the figure out for every home size. For a longer run inside Florida, see how we planned{' '}
+                    <Link href="/blog/cutler-bay-to-fort-pierce-long-distance-move" className="text-gold hover:underline">a 145-mile move from Cutler Bay to Fort Pierce</Link>.
+                  </p>
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2">
+                    {ROUTE_EXAMPLES.map((r) => (
+                      <li key={r.slug}>
+                        <Link href={`/moving-cost/${r.slug}`} className="text-sm text-charcoal hover:text-gold underline">
+                          {r.from} to {r.to} moving cost
+                        </Link>
                       </li>
                     ))}
                   </ul>
