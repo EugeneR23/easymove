@@ -109,6 +109,7 @@ export default function RuHomePage() {
           <div className="absolute bottom-0 left-0 right-0 h-px gold-separator z-[3]" />
 
           <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-28 pb-12 lg:pt-32 lg:pb-16">
+            <HolidaySpecial locale="ru" />
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
 
               {/* Left */}
@@ -279,8 +280,6 @@ export default function RuHomePage() {
             </div>
           </div>
         </section>
-
-        <HolidaySpecial locale="ru" />
 
         {/* ══════════════════════ STATS ══════════════════════ */}
         <section className="relative bg-charcoal overflow-hidden">

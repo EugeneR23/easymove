@@ -1,48 +1,36 @@
-import { Clock, Users, Truck, Snowflake, MessageCircle, Phone } from 'lucide-react';
-import { HOLIDAY_SPECIAL, HOURLY_RATE } from '@/lib/pricing';
+import { Snowflake, MessageCircle, Phone } from 'lucide-react';
+import { HOLIDAY_SPECIAL } from '@/lib/pricing';
 import { PHONE, telHref, whatsappUrl } from '@/lib/data/contact';
 
 /**
- * The holiday offer, directly under the hero on the three homepages. Every
- * figure comes from HOLIDAY_SPECIAL in pricing.ts, so the banner cannot drift
- * from the price the owner set. Remove the three <HolidaySpecial /> lines when
- * the offer ends; nothing else depends on it.
+ * The holiday offer, as a strip at the top of the hero on the three homepages,
+ * so it is on screen before any scrolling (owner, 2026-12-05). Every figure
+ * comes from HOLIDAY_SPECIAL in pricing.ts. Remove the three <HolidaySpecial />
+ * lines when the offer ends; nothing else depends on it.
  */
 type Locale = 'en' | 'ru' | 'ua';
 
 const { price, hours, crew, until } = HOLIDAY_SPECIAL;
 
-const COPY: Record<Locale, {
-  eyebrow: string; title: string; hours: string; crew: string; truck: string;
-  note: string; book: string; waMessage: string;
-}> = {
+const COPY: Record<Locale, { label: string; eyebrow: string; items: string[]; book: string; waMessage: string }> = {
   en: {
-    eyebrow: `Holiday offer · ${until.en}`,
-    title: 'Holiday Special',
-    hours: `${hours} hours`,
-    crew: `${crew} movers`,
-    truck: '1 truck',
-    note: `One flat price for the first ${hours} hours, truck included. Extra time at the regular $${HOURLY_RATE[crew]}/hr.`,
+    label: 'Holiday Special',
+    eyebrow: `Holiday Special · ${until.en}`,
+    items: [`${hours} hours`, `${crew} movers`, '1 truck'],
     book: `Book for $${price}`,
     waMessage: `Hi, I'd like the $${price} holiday special`,
   },
   ru: {
-    eyebrow: `Праздничное предложение · ${until.ru}`,
-    title: 'Holiday Special',
-    hours: `${hours} часа`,
-    crew: `${crew} грузчика`,
-    truck: '1 трак',
-    note: `Одна цена за первые ${hours} часа, трак включён. Дополнительное время по обычной ставке $${HOURLY_RATE[crew]}/час.`,
+    label: 'Праздничная акция',
+    eyebrow: `Праздничная акция · ${until.ru}`,
+    items: [`${hours} часа`, `${crew} грузчика`, '1 трак'],
     book: `Забронировать за $${price}`,
     waMessage: `Здравствуйте, хочу праздничное предложение за $${price}`,
   },
   ua: {
-    eyebrow: `Святкова пропозиція · ${until.ua}`,
-    title: 'Holiday Special',
-    hours: `${hours} години`,
-    crew: `${crew} вантажники`,
-    truck: '1 трак',
-    note: `Одна ціна за перші ${hours} години, трак включено. Додатковий час за звичайною ставкою $${HOURLY_RATE[crew]}/год.`,
+    label: 'Святкова акція',
+    eyebrow: `Святкова акція · ${until.ua}`,
+    items: [`${hours} години`, `${crew} вантажники`, '1 трак'],
     book: `Забронювати за $${price}`,
     waMessage: `Вітаю, хочу святкову пропозицію за $${price}`,
   },
@@ -50,62 +38,55 @@ const COPY: Record<Locale, {
 
 export default function HolidaySpecial({ locale = 'en' }: { locale?: Locale } = {}) {
   const t = COPY[locale] ?? COPY.en;
-  const items = [
-    { icon: Clock, label: t.hours },
-    { icon: Users, label: t.crew },
-    { icon: Truck, label: t.truck },
-  ];
   return (
-    <section aria-label={t.title} className="relative bg-charcoal overflow-hidden px-4 py-10 md:py-14">
-      <div className="absolute inset-0 grain-overlay" />
-      <div className="relative max-w-5xl mx-auto border border-gold/50 bg-gradient-to-br from-gold/[0.14] via-transparent to-gold/[0.08] shadow-[0_0_60px_rgba(201,168,76,0.12)]">
-        <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-gold" />
-        <Snowflake aria-hidden className="absolute -top-6 -right-6 w-32 h-32 md:w-44 md:h-44 text-gold/10" strokeWidth={1} />
-        <Snowflake aria-hidden className="absolute -bottom-8 -left-8 w-28 h-28 text-gold/[0.07]" strokeWidth={1} />
+    <aside
+      aria-label={t.label}
+      data-promo="holiday-special"
+      className="relative overflow-hidden mb-8 lg:mb-10 border border-gold/60 bg-charcoal/85 backdrop-blur-sm shadow-[0_0_48px_rgba(201,168,76,0.18)]"
+    >
+      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-gold" />
+      <Snowflake aria-hidden className="absolute -top-5 -right-5 w-24 h-24 text-gold/10" strokeWidth={1} />
 
-        <div className="relative grid gap-8 md:grid-cols-[auto_1fr] md:items-center md:gap-12 p-6 sm:p-10 md:p-12">
-          <div className="text-center md:text-left">
-            <p className="inline-flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-[0.2em]">
-              <Snowflake size={14} aria-hidden />
-              {t.eyebrow}
-            </p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-white mt-3">{t.title}</h2>
-            <p className="font-display font-bold leading-none mt-3 text-7xl sm:text-8xl md:text-9xl bg-gradient-gold bg-clip-text text-transparent">
+      <div className="relative flex flex-col gap-4 p-4 sm:p-5 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:px-8">
+        <div>
+          <p className="inline-flex items-center gap-2 text-gold text-xs font-semibold uppercase tracking-[0.14em] sm:tracking-[0.2em]">
+            <Snowflake size={14} aria-hidden className="shrink-0" />
+            {t.eyebrow}
+          </p>
+          <div className="flex items-center gap-4 sm:gap-6 mt-2">
+            <p className="font-display font-bold leading-none text-5xl sm:text-6xl bg-gradient-gold bg-clip-text text-transparent">
               ${price}
             </p>
-          </div>
-
-          <div>
-            <ul className="grid grid-cols-3 gap-2 sm:gap-4">
-              {items.map(({ icon: Icon, label }) => (
-                <li key={label} className="flex flex-col items-center gap-2 border border-white/15 bg-white/[0.04] px-2 py-4 sm:py-5 text-center">
-                  <Icon aria-hidden className="w-6 h-6 sm:w-7 sm:h-7 text-gold" />
-                  <span className="text-white font-semibold text-base sm:text-lg leading-tight">{label}</span>
+            <ul className="flex flex-wrap items-center gap-x-3 gap-y-1 text-white font-semibold text-base sm:text-xl">
+              {t.items.map((item, i) => (
+                <li key={item} className="flex items-center gap-3">
+                  {i > 0 && <span aria-hidden className="w-1 h-1 rounded-full bg-gold" />}
+                  {item}
                 </li>
               ))}
             </ul>
-            <p className="text-gray-300 text-sm sm:text-base leading-relaxed mt-5 text-center md:text-left">{t.note}</p>
-            <div className="flex flex-col sm:flex-row gap-3 mt-6">
-              <a
-                href={whatsappUrl(t.waMessage)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-gradient-gold text-charcoal font-semibold text-base px-6 py-4 min-h-[52px] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
-              >
-                <MessageCircle size={18} aria-hidden />
-                {t.book}
-              </a>
-              <a
-                href={telHref()}
-                className="inline-flex items-center justify-center gap-2 border border-white/25 text-white font-semibold text-base px-6 py-4 min-h-[52px] transition-colors duration-200 hover:bg-white/[0.06] hover:border-white/40"
-              >
-                <Phone size={18} aria-hidden className="text-gold" />
-                {PHONE.display}
-              </a>
-            </div>
           </div>
         </div>
+
+        <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a
+            href={whatsappUrl(t.waMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center justify-center gap-2 bg-gradient-gold text-charcoal font-semibold text-base px-6 py-3 min-h-[48px] transition-transform duration-150 hover:scale-[1.02] active:scale-[0.98]"
+          >
+            <MessageCircle size={18} aria-hidden />
+            {t.book}
+          </a>
+          <a
+            href={telHref()}
+            className="hidden sm:inline-flex items-center justify-center gap-2 border border-white/25 text-white font-semibold text-base px-6 py-3 min-h-[48px] transition-colors duration-200 hover:bg-white/[0.06] hover:border-white/40"
+          >
+            <Phone size={18} aria-hidden className="text-gold" />
+            {PHONE.display}
+          </a>
+        </div>
       </div>
-    </section>
+    </aside>
   );
 }

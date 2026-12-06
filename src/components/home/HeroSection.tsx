@@ -5,6 +5,7 @@ import { THUMBTACK } from '@/lib/data/credentials';
 import Link from 'next/link';
 import Image from 'next/image';
 import Button from '@/components/ui/Button';
+import HolidaySpecial from '@/components/home/HolidaySpecial';
 import { Phone, ArrowRight, CheckCircle, MessageCircle, Star } from 'lucide-react';
 import { localStartingPrice, packingStartingPrice, startingHours, crewOptions, effectiveCrew, TRUCK_FEE, HOURLY_RATE, PACKING_HOURLY_RATE } from '@/lib/pricing';
 import { formatCurrency } from '@/lib/utils';
@@ -91,6 +92,7 @@ export default function HeroSection() {
       ))}
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-28 pb-12 lg:pt-32 lg:pb-16">
+        <HolidaySpecial />
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
 
           {/* ── Left: Headline ─────────────────────────────────────── */}
