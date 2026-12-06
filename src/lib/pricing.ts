@@ -55,8 +55,12 @@ export const minInvoice = (crew: CrewSize): number => MIN_HOURS * HOURLY_RATE[cr
 /**
  * Holiday offer. Owner, 2026-12-05: «holidays special: $499 - 3 hours 2 guys 1 truck».
  * One flat figure in place of minInvoice(2); it changes no calculator or quote.
+ * Owner, 2026-12-06: «до 15го января». The date is printed, nothing hides the banner on it.
  */
-export const HOLIDAY_SPECIAL: { price: number; hours: number; crew: CrewSize } = { price: 499, hours: 3, crew: 2 };
+export const HOLIDAY_SPECIAL: { price: number; hours: number; crew: CrewSize; until: Record<'en' | 'ru' | 'ua', string> } = {
+  price: 499, hours: 3, crew: 2,
+  until: { en: 'Until January 15', ru: 'До 15 января', ua: 'До 15 січня' },
+};
 
 // ─── South Florida city coordinates ──────────────────────────────────────────
 // [miles_north, miles_east] from a reference point near Homestead

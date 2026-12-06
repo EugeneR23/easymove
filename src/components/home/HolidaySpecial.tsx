@@ -10,14 +10,14 @@ import { PHONE, telHref, whatsappUrl } from '@/lib/data/contact';
  */
 type Locale = 'en' | 'ru' | 'ua';
 
-const { price, hours, crew } = HOLIDAY_SPECIAL;
+const { price, hours, crew, until } = HOLIDAY_SPECIAL;
 
 const COPY: Record<Locale, {
   eyebrow: string; title: string; hours: string; crew: string; truck: string;
   note: string; book: string; waMessage: string;
 }> = {
   en: {
-    eyebrow: 'Limited holiday offer',
+    eyebrow: `Holiday offer · ${until.en}`,
     title: 'Holiday Special',
     hours: `${hours} hours`,
     crew: `${crew} movers`,
@@ -27,7 +27,7 @@ const COPY: Record<Locale, {
     waMessage: `Hi, I'd like the $${price} holiday special`,
   },
   ru: {
-    eyebrow: 'Праздничное предложение',
+    eyebrow: `Праздничное предложение · ${until.ru}`,
     title: 'Holiday Special',
     hours: `${hours} часа`,
     crew: `${crew} грузчика`,
@@ -37,7 +37,7 @@ const COPY: Record<Locale, {
     waMessage: `Здравствуйте, хочу праздничное предложение за $${price}`,
   },
   ua: {
-    eyebrow: 'Святкова пропозиція',
+    eyebrow: `Святкова пропозиція · ${until.ua}`,
     title: 'Holiday Special',
     hours: `${hours} години`,
     crew: `${crew} вантажники`,
