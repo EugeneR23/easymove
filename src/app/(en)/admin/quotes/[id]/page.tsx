@@ -40,7 +40,7 @@ export default function QuoteDetailPage() {
 
   async function sendReviewRequest() {
     if (!quote?.phone) return;
-    if (!confirm(`Send a Google review request SMS to ${quote.firstName}?\n${quote.phone}`)) return;
+    if (!confirm(`Send a Thumbtack review request SMS to ${quote.firstName}?\n${quote.phone}`)) return;
     setSendingReview(true);
     try {
       const res = await fetch('/api/review-request', {
@@ -192,7 +192,7 @@ export default function QuoteDetailPage() {
           {/* Review Request */}
           <div className="bg-white border border-gray-100 p-6">
             <h2 className="font-semibold text-charcoal mb-1 text-sm uppercase tracking-wider">Review Request</h2>
-            <p className="text-xs text-gray-400 mb-4">Send a Google review link via SMS after the move is complete.</p>
+            <p className="text-xs text-gray-400 mb-4">Send a Thumbtack review link via SMS after the move is complete.</p>
             {reviewSent ? (
               <div className="flex items-center gap-2 text-green-600 text-sm font-medium">
                 <Star size={14} className="fill-green-600 text-green-600" />

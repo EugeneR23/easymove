@@ -40,7 +40,7 @@ export default function LeadDetailPage() {
 
   async function sendReviewRequest() {
     if (!lead?.phone) return;
-    if (!confirm(`Send a Google review request SMS to ${lead.firstName}?\n${lead.phone}`)) return;
+    if (!confirm(`Send a Thumbtack review request SMS to ${lead.firstName}?\n${lead.phone}`)) return;
     setSendingReview(true);
     try {
       const res = await fetch('/api/review-request', {
@@ -141,7 +141,7 @@ export default function LeadDetailPage() {
             </Button>
 
             <div className="border-t border-gray-100 pt-4 mt-2">
-              <p className="text-xs text-gray-400 mb-3">Send a Google review link via SMS after the move.</p>
+              <p className="text-xs text-gray-400 mb-3">Send a Thumbtack review link via SMS after the move.</p>
               {reviewSent ? (
                 <div className="flex items-center gap-2 text-green-600 text-sm font-medium">
                   <Star size={14} className="fill-green-600 text-green-600" />

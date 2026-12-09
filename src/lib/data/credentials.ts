@@ -42,12 +42,12 @@ export const GOOGLE_BUSINESS: {
 } = {
   profileUrl: 'https://maps.app.goo.gl/o4bkrBqVUpgvKyF97',
   placeId: 'ChIJJcPs4dykvagR_uQxPaSlY_8',
-  // Google's documented write-review link for this place ID. Checked 2026-10-11:
-  // the place ID decodes to feature 0xa8bda4dce1ecc325:0xff63a5a43d31e4fe, the
-  // same feature the profileUrl above resolves to ("Easy Move Florida"). The
-  // g.page/r/... short link from the dashboard can replace it once the profile
-  // is verified; both open the same review box.
-  reviewUrl: 'https://search.google.com/local/writereview?placeid=ChIJJcPs4dykvagR_uQxPaSlY_8',
+  // Was the writereview link for this place ID. Owner, 2026-12-08: the Google
+  // profile is gone, so that link opened nothing and a customer who wanted to
+  // leave a review had nowhere to do it. Review requests and the /reviews
+  // button now use THUMBTACK.reviewUrl. Put a working Google link back here
+  // only once a profile exists again.
+  reviewUrl: null,
   // Re-checked on the live profile 2026-10-02: 5.0 across 9 reviews.
   rating: '5.0',
   reviewCount: 9,
@@ -83,6 +83,11 @@ export const THUMBTACK = {
   rating: '4.7',
   reviewCount: 33,
   topProYear: 2024,
+  // Review link for customers who did not book through Thumbtack. Opened
+  // 2026-12-08: a star-rating form titled "How would you rate your overall
+  // experience with EASY MOVE. MOVING SERVICES & PACKING". The public profile
+  // above has no write-a-review button for visitors, so it is not a substitute.
+  reviewUrl: 'https://www.thumbtack.com/reviews/services/474342774303219734/write-customer-review',
 } as const;
 
 /**

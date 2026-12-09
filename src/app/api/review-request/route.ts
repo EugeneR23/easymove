@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { sendSMS, sendEmail, senderVerified, customerFromEmail } from '@/lib/notify';
 import { unauthorizedUnlessAdmin } from '@/lib/auth';
-import { GOOGLE_BUSINESS } from '@/lib/data/credentials';
+import { THUMBTACK } from '@/lib/data/credentials';
 
-const REVIEW_URL = process.env.GOOGLE_REVIEW_URL || GOOGLE_BUSINESS.reviewUrl || '';
+// Owner, 2026-12-08: the Google profile is gone, so requests point at Thumbtack.
+const REVIEW_URL = THUMBTACK.reviewUrl;
 
 /**
  * Trigger a post-move review request via SMS, email, or both.
@@ -46,7 +47,6 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: 'Phone or email required' }, { status: 400 });
     }
     if (!REVIEW_URL) {
-      console.warn('[review-request] GOOGLE_REVIEW_URL not set');
       return NextResponse.json({ error: 'Review URL not configured' }, { status: 500 });
     }
 
@@ -61,7 +61,7 @@ export async function POST(req: NextRequest) {
     if ((channel === 'sms' || channel === 'both') && body.phone) {
       const smsBody =
         `Hi ${firstName}! It was a pleasure handling${moveContext}. ` +
-        `If you have 30 seconds, an honest Google review means everything to a small business like ours:\n${REVIEW_URL}\n` +
+        `If you have 30 seconds, an honest review on Thumbtack means everything to a small business like ours:\n${REVIEW_URL}\n` +
         (mentionRussian
           ? `If our Russian-speaking crew made a difference for you, mentioning that helps other families find us.\n`
           : '') +
@@ -73,15 +73,15 @@ export async function POST(req: NextRequest) {
     }
 
     if ((channel === 'email' || channel === 'both') && body.email) {
-      const subject = `Quick favor, ${firstName}? — A Google review for Easy Move Florida`;
+      const subject = `Quick favor, ${firstName}? — A review for Easy Move Florida`;
       const html = `
         <div style="font-family:-apple-system,Segoe UI,sans-serif;max-width:540px;margin:0 auto;color:#1C1C1E;">
           <p>Hi ${firstName},</p>
           <p>Thanks again for trusting us with${moveContext}. It was a pleasure to work with you.</p>
-          <p>If you have 30 seconds, an honest Google review means everything to a small, founder-led business like ours. New clients read these before booking — your words help more than you'd think.</p>
+          <p>If you have 30 seconds, an honest review on Thumbtack means everything to a small, founder-led business like ours. New clients read these before booking — your words help more than you'd think.</p>
           <p style="text-align:center;margin:32px 0;">
             <a href="${REVIEW_URL}" style="background:#C9A84C;color:#fff;padding:14px 28px;text-decoration:none;font-weight:bold;letter-spacing:1px;text-transform:uppercase;font-size:13px;">
-              Leave a Google Review
+              Leave a Review on Thumbtack
             </a>
           </p>
           <p>Even one or two sentences is more than enough.${mentionRussian

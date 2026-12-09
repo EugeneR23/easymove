@@ -21,6 +21,7 @@ const THUMBTACK_RATING = THUMBTACK.rating;
 const THUMBTACK_REVIEW_COUNT = THUMBTACK.reviewCount;
 const GOOGLE_PROFILE_URL = GOOGLE_BUSINESS.profileUrl;
 const GOOGLE_LEAVE_REVIEW_URL = GOOGLE_BUSINESS.reviewUrl;
+const THUMBTACK_LEAVE_REVIEW_URL = THUMBTACK.reviewUrl;
 
 export const metadata: Metadata = {
   title: { absolute: `Client Reviews — ${THUMBTACK.rating} on Thumbtack, ${GOOGLE_BUSINESS.rating} on Google | Easy Move Florida` },
@@ -276,7 +277,7 @@ export default function ReviewsPage() {
             <p className="text-gray-500 leading-relaxed mb-8 max-w-xl mx-auto">
               Was your move smooth? A review takes 60 seconds and it is how other South Florida families find a mover they can check up on.
             </p>
-            <a href={GOOGLE_LEAVE_REVIEW_URL ?? THUMBTACK_URL} target="_blank" rel="noopener noreferrer">
+            <a href={GOOGLE_LEAVE_REVIEW_URL ?? THUMBTACK_LEAVE_REVIEW_URL} target="_blank" rel="noopener noreferrer">
               <Button size="lg" variant="primary" className="inline-flex items-center gap-2">
                 <Star size={16} className="fill-white" />
                 {GOOGLE_LEAVE_REVIEW_URL ? 'Leave a review on Google' : 'Leave a review on Thumbtack'}
