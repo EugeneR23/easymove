@@ -16,19 +16,20 @@ export default function ProjectGallery({ photos, slug }: { photos: ProjectPhoto[
   };
   const step = (d: number) => setI((n) => (n + d + photos.length) % photos.length);
   const cur = photos[i];
+  const single = photos.length === 1;
 
   return (
     <>
-      <ul className="grid grid-cols-2 md:grid-cols-3 gap-3">
+      <ul className={single ? 'max-w-md' : 'grid grid-cols-2 md:grid-cols-3 gap-3'}>
         {photos.map((ph, n) => (
           <li key={ph.src}>
-            <button type="button" onClick={() => open(n)} className="relative block w-full aspect-[4/3] overflow-hidden bg-gray-100 group" aria-label={`Open photo: ${ph.alt}`}>
+            <button type="button" onClick={() => open(n)} className={`relative block w-full ${single ? 'aspect-[3/4]' : 'aspect-[4/3]'} overflow-hidden bg-gray-100 group`} aria-label={`Open photo: ${ph.alt}`}>
               <Image
                 src={ph.src}
                 alt={ph.alt}
                 fill
                 priority={n < 2}
-                sizes="(min-width: 768px) 33vw, 50vw"
+                sizes={single ? '(min-width: 768px) 448px, 100vw' : '(min-width: 768px) 33vw, 50vw'}
                 className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
               />
             </button>

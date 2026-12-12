@@ -42,6 +42,7 @@
   ],
   "result": "The move was completed in 8 hours on December 1, 2026. The total paid was $1,299.",
   "relatedPost": { "slug": "oceanside-plaza-miami-beach-to-davie-move", "kind": "writeup" },
-  "photos": [],
-  "illustration": { "src": "/images/Real/9.jpg", "alt": "Shrink-wrapped furniture and luggage in a high-rise elevator lobby with city views", "width": 1125, "height": 807 }
+  "photos": [
+    { "src": "/images/projects/condo-move-miami-beach-to-davie/miami-beach-condo-moving-1.webp", "alt": "Loaded box truck with its ramp down at the building loading area in Miami Beach, on the condo move to Davie", "width": 768, "height": 1024, "cover": true }
+  ]
 }
