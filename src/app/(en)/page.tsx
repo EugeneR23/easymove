@@ -14,6 +14,8 @@ import BuildingHOASection from '@/components/home/BuildingHOASection';
 import ServiceAreasSection from '@/components/home/ServiceAreasSection';
 import TestimonialsSection from '@/components/home/TestimonialsSection';
 import FAQSection from '@/components/home/FAQSection';
+import RecentProjects from '@/components/projects/RecentProjects';
+import { getPublishedProjects } from '@/lib/data/projects';
 import FounderBlock from '@/components/home/FounderBlock';
 import CTABanner from '@/components/home/CTABanner';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
@@ -59,6 +61,7 @@ export default function HomePage() {
         <BuildingHOASection />
         <ServiceAreasSection />
         <TestimonialsSection />
+        <RecentProjects projects={getPublishedProjects()} title="Recent moves we completed" className="bg-white" />
         <FAQSection />
         <FounderBlock />
         <CTABanner />

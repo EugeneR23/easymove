@@ -6,6 +6,8 @@ import Image from 'next/image';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import CTABanner from '@/components/home/CTABanner';
+import RecentProjects from '@/components/projects/RecentProjects';
+import { projectsForService } from '@/lib/data/projects';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import { readOneService, readAllServices } from '@/lib/data/services';
 import { getServiceContent } from '@/lib/data/serviceContent';
@@ -442,6 +444,7 @@ export default function ServiceDetailPage({ params }: { params: { slug: string }
           </div>
         </section>
 
+        <RecentProjects projects={projectsForService(`/services/${service.slug}`)} title={`Real ${service.name.toLowerCase()} projects in South Florida`} className="bg-cream" />
         <CTABanner />
       </main>
       <Footer />

@@ -18,11 +18,15 @@ export interface Attribution {
   utmMedium: string;
   utmCampaign: string;
   gclid: string;
+  /** Last completed-move page viewed this visit (lib/caseEvents), '' if none. */
+  caseStudy: string;
 }
 
 const KEY = 'emfAttribution';
-const FIELDS = ['landingPage', 'referrer', 'utmSource', 'utmMedium', 'utmCampaign', 'gclid'] as const;
-const EMPTY: Attribution = { landingPage: '', referrer: '', utmSource: '', utmMedium: '', utmCampaign: '', gclid: '' };
+/** Same key as lib/caseEvents.ts CASE_KEY; not imported, because that module is client-only. */
+const CASE_KEY = 'emfCaseStudy';
+const FIELDS = ['landingPage', 'referrer', 'utmSource', 'utmMedium', 'utmCampaign', 'gclid', 'caseStudy'] as const;
+const EMPTY: Attribution = { landingPage: '', referrer: '', utmSource: '', utmMedium: '', utmCampaign: '', gclid: '', caseStudy: '' };
 
 /** Browser, first page of the visit. Later pages do not overwrite it. */
 export function captureAttribution(): void {
@@ -42,6 +46,7 @@ export function captureAttribution(): void {
       utmMedium: q.get('utm_medium') ?? '',
       utmCampaign: q.get('utm_campaign') ?? '',
       gclid: q.get('gclid') ?? '',
+      caseStudy: '',
     };
     sessionStorage.setItem(KEY, JSON.stringify(a));
   } catch { /* storage blocked: the lead still goes out, without a source */ }
@@ -51,7 +56,9 @@ export function captureAttribution(): void {
 export function readAttribution(): Attribution {
   try {
     captureAttribution();
-    return sanitizeAttribution(JSON.parse(sessionStorage.getItem(KEY) ?? '{}'));
+    const a = JSON.parse(sessionStorage.getItem(KEY) ?? '{}');
+    // Read live, not from the first-page snapshot: the case may be viewed later in the visit.
+    return sanitizeAttribution({ ...a, caseStudy: sessionStorage.getItem(CASE_KEY) ?? '' });
   } catch {
     return { ...EMPTY };
   }
@@ -79,5 +86,5 @@ export function attributionLine(a: Attribution): string {
       ? [a.utmSource, a.utmMedium, a.utmCampaign].filter(Boolean).join(' / ')
       : a.referrer || (a.landingPage ? 'direct or unknown' : '');
   if (!channel && !a.landingPage) return '';
-  return `Source: ${channel}${a.landingPage ? ` | first page ${a.landingPage}` : ''}`;
+  return `Source: ${channel}${a.landingPage ? ` | first page ${a.landingPage}` : ''}${a.caseStudy ? ` | viewed case /moving-projects/${a.caseStudy}` : ''}`;
 }

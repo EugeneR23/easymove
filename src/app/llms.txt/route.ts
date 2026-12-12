@@ -1,3 +1,4 @@
+import { getPublishedProjects, showsCost, money } from '@/lib/data/projects';
 import { hoursLine } from '@/lib/data/hours';
 import { CITIES } from '@/lib/data/cities';
 import { replyPromise, sameDayCopy, arrivalPromise, parkingPolicy, CANCELLATION, stairsCopy } from '@/lib/data/policies';
@@ -26,6 +27,16 @@ import { AI_SUMMARY } from '@/lib/data/summary';
  * Prerendered at build time. /llms-full.txt is the long-form companion.
  */
 export const dynamic = 'force-static';
+
+const PROJECTS = getPublishedProjects();
+const PROJECTS_BLOCK = PROJECTS.length === 0 ? '' : `
+## Completed moves
+
+Real jobs, each written up from its own receipt. The price on each page is what
+that move cost on its date, not a current rate. Index: https://www.easy-move-florida.com/moving-projects
+
+${PROJECTS.map((p) => `- ${p.title} (${p.dateCompleted}): ${p.crew} movers, ${p.hours} hours${showsCost(p) ? `, ${money(p.cost.total)} total` : ''}. https://www.easy-move-florida.com/moving-projects/${p.slug}`).join('\n')}
+`;
 
 const BODY = `# Easy Move Florida
 
@@ -152,7 +163,7 @@ totals-by-home-size table and the access realities that move the hour count.
 | Miami | https://www.easy-move-florida.com/moving-cost-miami |
 
 Worked cost examples for city-to-city routes, every home size: https://www.easy-move-florida.com/moving-cost
-
+${PROJECTS_BLOCK}
 ## Ukrainian-language pages
 
 The site publishes pages in Ukrainian for the Ukrainian-speaking community.

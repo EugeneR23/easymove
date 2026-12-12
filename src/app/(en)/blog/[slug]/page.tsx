@@ -10,6 +10,7 @@ import { Calendar, Clock, ArrowLeft, ArrowRight } from 'lucide-react';
 import { getBlogPost, getAllBlogPosts } from '@/lib/data/blog';
 import { renderBlock } from '@/components/blog/renderBlock';
 import { citiesForPost } from '@/lib/data/caseLinks';
+import { getPublishedProjects } from '@/lib/data/projects';
 import { COST_PAGES, EXTERNAL_COST_PAGES } from '@/lib/data/costPages';
 import { CITIES } from '@/lib/data/cities';
 import { ruSlugFor } from '@/lib/data/blogRu';
@@ -80,6 +81,8 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     ],
   });
 
+  // A completed-move page about the same job, if there is one (projects.ts).
+  const caseOfPost = getPublishedProjects().find((x) => x.relatedPost?.slug === post.slug);
   const serviceCities = citiesForPost(post.slug)
     .map((slug) => CITIES.find((c) => c.slug === slug))
     .filter((c): c is NonNullable<typeof c> => !!c);
@@ -151,6 +154,16 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
                     </>
                   )}
                 </p>
+              </aside>
+            )}
+            {caseOfPost && (
+              <aside className="mt-6 bg-gold/5 border border-gold/30 p-5">
+                <p className="text-gold text-xs font-bold tracking-widest uppercase mb-2">
+                  {caseOfPost.relatedPost?.kind === 'estimate' ? 'How the move actually went' : 'The completed move'}
+                </p>
+                <Link href={`/moving-projects/${caseOfPost.slug}`} className="font-display text-lg font-semibold text-charcoal hover:text-gold underline underline-offset-4">
+                  {caseOfPost.title}
+                </Link>
               </aside>
             )}
           </div>

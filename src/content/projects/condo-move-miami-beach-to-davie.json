@@ -1,0 +1,46 @@
+{
+  "slug": "condo-move-miami-beach-to-davie",
+  "status": "published",
+  "title": "2-Bedroom Condo Move from Miami Beach to Davie",
+  "dateCompleted": "2026-12-01",
+  "updatedAt": "2026-12-12",
+  "source": "Receipt RCPT-2026-166 and invoice INV-2026-166",
+  "origin": { "city": "Miami Beach", "cityPage": "/miami-beach-movers" },
+  "destination": { "city": "Davie" },
+  "propertyType": "condo",
+  "moveType": "local",
+  "homeSize": "2br",
+  "crew": 2,
+  "hours": 8,
+  "truck": true,
+  "access": { "elevator": "Elevator reserved from noon to 3 PM at the condo building", "coi": true },
+  "services": ["coi", "furniture-protection", "disassembly", "packing", "tv-packing"],
+  "cost": {
+    "publishable": true,
+    "total": 1299,
+    "lines": [
+      { "label": "Labor: 2 movers, 12:45 PM to 8:45 PM, 8 hours at $129", "amount": 1032 },
+      { "label": "Truck for the drive to Davie, fuel and tolls", "amount": 179 },
+      { "label": "Packing: mattress cover, TV and fragile items, materials included", "amount": 99 },
+      { "label": "Courtesy discount", "amount": -11 }
+    ]
+  },
+  "logistics": "A two-bedroom condo on Collins Avenue in Miami Beach to a house in Davie, about 35 miles away.",
+  "challenges": [
+    "The building's elevator was reserved only from noon to 3 PM.",
+    "The building's management required a certificate of insurance before the move."
+  ],
+  "solutions": [
+    "The loading was done inside the reserved elevator window.",
+    "We asked management for their certificate sample and email the day before, so the certificate went straight to their office."
+  ],
+  "steps": [
+    "The crew started at the condo at 12:45 PM: furniture wrapped, the bed taken apart.",
+    "Everything went down in the reserved elevator to the truck.",
+    "The drive to Davie, then each piece unloaded into its room and the bed put back together.",
+    "The last item was placed at 8:45 PM."
+  ],
+  "result": "The move was completed in 8 hours on December 1, 2026. The total paid was $1,299.",
+  "relatedPost": { "slug": "oceanside-plaza-miami-beach-to-davie-move", "kind": "writeup" },
+  "photos": []
+}

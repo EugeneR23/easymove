@@ -3,6 +3,8 @@ import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import CTABanner from '@/components/home/CTABanner';
+import RecentProjects from '@/components/projects/RecentProjects';
+import { projectsForService } from '@/lib/data/projects';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import Button from '@/components/ui/Button';
 import { Phone, CheckCircle, X } from 'lucide-react';
@@ -415,6 +417,7 @@ export default function CoiMiamiCondoMoversPage() {
           </div>
         </section>
 
+        <RecentProjects projects={projectsForService('/coi-miami-condo-movers')} title={'Real condo moving projects in South Florida'} className="bg-cream" />
         <CTABanner />
       </main>
       <Footer />

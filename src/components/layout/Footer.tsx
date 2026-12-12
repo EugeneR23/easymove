@@ -51,6 +51,7 @@ const FOOTER_COPY: Record<FooterLocale, {
       { key: 'pricing', label: 'Pricing & Costs' },
       { key: 'quote', label: 'Calculate My Move' },
       { key: 'reviews', label: 'Reviews' },
+      { key: 'moving-projects', label: 'Completed Moves' },
       { key: 'contact', label: 'Contact' },
       { key: 'blog', label: 'Resources & Guides' },
     ],

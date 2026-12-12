@@ -1,0 +1,41 @@
+{
+  "slug": "two-stop-move-pompano-beach-to-miami",
+  "status": "published",
+  "title": "Two-Stop Move from Pompano Beach to Miami",
+  "dateCompleted": "2026-12-10",
+  "updatedAt": "2026-12-12",
+  "source": "Receipt RCPT-2026-176",
+  "origin": { "city": "Pompano Beach" },
+  "destination": { "city": "Miami", "cityPage": "/miami-movers" },
+  "moveType": "local",
+  "crew": 2,
+  "hours": 8.5,
+  "truck": true,
+  "stops": 2,
+  "services": ["packing", "tv-packing", "furniture-protection"],
+  "cost": {
+    "publishable": true,
+    "total": 1325.5,
+    "lines": [
+      { "label": "Labor: 2 movers at $129 an hour, 8.5 hours", "amount": 1096.5 },
+      { "label": "Packing materials: TV boxes, shrink wrap, mattress cover", "amount": 50 },
+      { "label": "Truck, fuel and tolls included", "amount": 179 }
+    ]
+  },
+  "logistics": "Two pickups on one day: a bedroom, boxes and TVs from the first address in Pompano Beach, then a couch from a second address, and everything delivered to one apartment in Miami.",
+  "challenges": [
+    "Two pickup addresses on the same day, with the couch collected separately from the rest.",
+    "TVs and a mattress travelling a long way in one load."
+  ],
+  "solutions": [
+    "One truck and one crew ran the whole route: the first pickup, the second pickup, then Miami.",
+    "The TVs went into TV boxes, the furniture into shrink wrap, and the mattress into a cover."
+  ],
+  "steps": [
+    "Bedroom furniture, boxes and TVs loaded at the first address in Pompano Beach.",
+    "The couch picked up at the second address.",
+    "Everything unloaded and placed in the new apartment in Miami."
+  ],
+  "result": "The move was completed in 8.5 hours on December 10, 2026, and paid in full the same day.",
+  "photos": []
+}

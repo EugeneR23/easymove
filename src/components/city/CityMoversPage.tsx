@@ -22,6 +22,8 @@ import { bandCrew, bandHours, bandRange } from '@/lib/pricingCopy';
 import { buildingNotesFor } from '@/lib/data/buildingNotes';
 import { BLOG_POSTS } from '@/lib/data/blog';
 import { casesForCity, CASE_KIND_LABEL } from '@/lib/data/caseLinks';
+import { projectsForCity } from '@/lib/data/projects';
+import RecentProjects from '@/components/projects/RecentProjects';
 import { ROUTE_EXAMPLES, cityRu } from '@/lib/data/routeExamples';
 
 // Russian headings name the city in Russian: "Авентура" and "в Авентуре".
@@ -692,6 +694,12 @@ export default function CityMoversPage({ city, locale = 'en' }: Props) {
         )}
 
         {/* ── Worked examples: blog cases and route cost pages ──────────── */}
+        {/* Completed moves that start or end in this city (projects.ts).
+            English only, like the cases below; renders nothing when none. */}
+        {locale === 'en' && (
+          <RecentProjects projects={projectsForCity(baseSlug)} title={`Recent moves completed in ${city.name}`} className="bg-white" />
+        )}
+
         {/* Cases come from caseLinks.ts and carry their own label (completed
             or estimate); route pages from routeExamples.ts, where either end
             is this city. Russian pages get the Russian route pages; the cases

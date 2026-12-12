@@ -13,6 +13,9 @@ const NAV_LINKS_EN = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
+  // Completed moves (projects.ts); scripts/projects.test.ts fails if none is published.
+  // Desktop shows it from xl up: below that the bar has no room for a sixth item.
+  { href: '/moving-projects', label: 'Projects', desktopFrom: 'xl' },
   { href: '/pricing', label: 'Pricing' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -93,7 +96,8 @@ export default function Header() {
                 href={link.href}
                 hrefLang={'hrefLang' in link ? (link as { hrefLang?: string }).hrefLang : undefined}
                 className={cn(
-                  'text-sm font-medium tracking-wide uppercase transition-colors',
+                  'text-sm font-medium tracking-wide uppercase transition-colors whitespace-nowrap',
+                  'desktopFrom' in link && 'hidden xl:inline',
                   pathname === link.href
                     ? 'text-gold'
                     : 'text-white/80 hover:text-white',
@@ -132,7 +136,7 @@ export default function Header() {
             {/* Phone */}
             <a
               href="tel:+17863051844"
-              className="hidden lg:flex items-center gap-1.5 text-sm text-white/70 hover:text-gold transition-colors"
+              className="hidden lg:flex items-center gap-1.5 text-sm text-white/70 hover:text-gold transition-colors whitespace-nowrap"
             >
               <Phone size={13} className="text-gold" />
               786-305-1844

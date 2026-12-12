@@ -10,6 +10,7 @@ import { hoursLine } from '@/lib/data/hours';
 import { HONEYPOT_FIELD } from '@/lib/leadGuard';
 import { track } from '@vercel/analytics';
 import { readAttribution } from '@/lib/attribution';
+import { trackCase, lastCase } from '@/lib/caseEvents';
 import Step1MoveType from './Step1_MoveType';
 import Step2HomeSize from './Step2_HomeSize';
 import Step5Schedule from './Step5_Schedule';
@@ -137,7 +138,14 @@ function readCalculatorParams(): Partial<WizardData> | null {
   const moveType = type && ['local', 'long-distance', 'packing-only', 'specialty'].includes(type) ? normalizeMoveType(type) : null;
   const homeSize = size && (SIZES as string[]).includes(size) ? (size as HomeSize) : null;
   if (!moveType && !homeSize) return null;
+  // A completed-move page (/moving-projects) also passes its two cities; they
+  // land in the city fields as editable text, nothing more.
+  const city = (v: string | null) => (v ?? '').replace(/[^A-Za-z0-9 .,'-]/g, '').trim().slice(0, 60);
+  const fromCity = city(q.get('from'));
+  const toCity = city(q.get('to'));
   return {
+    ...(fromCity ? { fromCity } : {}),
+    ...(toCity ? { toCity } : {}),
     moveType: moveType ?? 'local',
     inventory: {
       ...DEFAULT_DATA.inventory,
@@ -494,6 +502,8 @@ export default function QuoteWizard() {
           // Vercel Analytics too. This event reached only the dataLayer, so a
           // submitted quote was invisible whenever GTM had not loaded.
           track('quote_submitted', { move_type: data.moveType, home_size: data.inventory.homeSize ?? '' });
+          const viewedCase = lastCase();
+          if (viewedCase) trackCase('case_study_form_submit', { slug: viewedCase, form: 'quote' });
         } catch {}
       } else {
         const msg = payload?.error ?? `Server error ${res.status}`;

@@ -7,6 +7,7 @@ import { BLOG_POSTS_RU, ruSlugFor } from '@/lib/data/blogRu';
 import { CITIES_UA } from '@/lib/data/citiesUa';
 import { lastModified } from '@/lib/seo/lastmod';
 import { ROUTE_EXAMPLES, ROUTE_EXAMPLES_UPDATED } from '@/lib/data/routeExamples';
+import { getPublishedProjects } from '@/lib/data/projects';
 
 const siteUrl = 'https://www.easy-move-florida.com';
 
@@ -258,5 +259,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   ];
 
-  return [...staticRoutes, ...cityRoutes, ...costRoutes, ...serviceRoutes, ...blogRoutes, ...routeExampleRoutes, ...ruRoutes, ...uaRoutes, ...localisedRoutes];
+  // Completed moves (projects.ts). Published only: a draft never reaches the
+  // sitemap, and the index is listed only once there is a case to show.
+  const published = getPublishedProjects();
+  const projectRoutes: MetadataRoute.Sitemap = published.length === 0 ? [] : [
+    { url: `${siteUrl}/moving-projects`, lastModified: new Date(published.map((p) => p.updatedAt).sort().slice(-1)[0]), changeFrequency: 'weekly' as const, priority: 0.7 },
+    ...published.map((p) => ({
+      url: `${siteUrl}/moving-projects/${p.slug}`,
+      lastModified: new Date(p.updatedAt),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
+  ];
+
+  return [...staticRoutes, ...cityRoutes, ...costRoutes, ...serviceRoutes, ...blogRoutes, ...routeExampleRoutes, ...projectRoutes, ...ruRoutes, ...uaRoutes, ...localisedRoutes];
 }

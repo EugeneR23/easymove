@@ -1,0 +1,32 @@
+{
+  "slug": "studio-move-coral-springs-to-parkland",
+  "status": "published",
+  "title": "Studio Move from Coral Springs to Parkland",
+  "dateCompleted": "2026-12-08",
+  "updatedAt": "2026-12-12",
+  "source": "Receipt RCPT-2026-168",
+  "origin": { "city": "Coral Springs", "cityPage": "/coral-springs-movers" },
+  "destination": { "city": "Parkland" },
+  "propertyType": "apartment",
+  "moveType": "local",
+  "homeSize": "studio",
+  "crew": 2,
+  "hours": 3.5,
+  "truck": true,
+  "services": ["furniture-protection", "disassembly"],
+  "cost": {
+    "publishable": true,
+    "total": 565,
+    "lines": [
+      { "label": "Studio move: 2 movers and a truck, Coral Springs to Parkland, 3.5 hours", "amount": 565 }
+    ]
+  },
+  "steps": [
+    "Furniture wrapped and loaded in Coral Springs.",
+    "The bed taken apart for the truck.",
+    "Unloaded and placed in Parkland, and the bed set back up."
+  ],
+  "result": "The move was completed in 3.5 hours on December 8, 2026, and paid in full the same day.",
+  "relatedPost": { "slug": "coral-springs-to-parkland-studio-move", "kind": "estimate" },
+  "photos": []
+}

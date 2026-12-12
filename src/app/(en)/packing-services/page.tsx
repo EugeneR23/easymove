@@ -4,6 +4,8 @@ import Link from 'next/link';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import CTABanner from '@/components/home/CTABanner';
+import RecentProjects from '@/components/projects/RecentProjects';
+import { projectsForService } from '@/lib/data/projects';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import { Phone, Shield, CheckCircle, Package, Clock, Star, ArrowRight } from 'lucide-react';
 import { alternatesFor } from '@/lib/seo/routes';
@@ -302,6 +304,7 @@ export default function PackingServicesPage() {
           </div>
         </section>
 
+        <RecentProjects projects={projectsForService('/packing-services')} title={'Real moves with packing in South Florida'} className="bg-cream" />
         <CTABanner />
       </main>
       <Footer />

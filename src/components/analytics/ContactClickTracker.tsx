@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { track } from '@vercel/analytics';
 import { captureAttribution } from '@/lib/attribution';
+import { trackCase } from '@/lib/caseEvents';
 
 /**
  * Counts taps on phone, WhatsApp and email links, site-wide, with one listener.
@@ -40,6 +41,9 @@ export default function ContactClickTracker() {
         w.dataLayer = w.dataLayer || [];
         w.dataLayer.push({ event: 'contact_click', channel, page });
         track('contact_click', { channel, page });
+        // A call from a completed-move page counts for that case as well.
+        const m = /^\/moving-projects\/([^/?#]+)/.exec(page);
+        if (m && channel === 'phone') trackCase('case_study_phone_click', { slug: m[1] });
       } catch { /* never block the call */ }
     };
     document.addEventListener('click', onClick, { capture: true });
