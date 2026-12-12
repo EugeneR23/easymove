@@ -28,5 +28,6 @@
   ],
   "result": "The move was completed in 3.5 hours on December 8, 2026, and paid in full the same day.",
   "relatedPost": { "slug": "coral-springs-to-parkland-studio-move", "kind": "estimate" },
-  "photos": []
+  "photos": [],
+  "illustration": { "src": "/images/Real/4.png", "alt": "Room with stacked moving boxes and furniture wrapped in plastic and moving pads", "width": 690, "height": 398 }
 }

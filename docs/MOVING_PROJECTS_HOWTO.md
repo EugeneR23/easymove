@@ -23,6 +23,10 @@ its `status` is `"published"` and the change is pushed.
    - replace each photo's `alt` with what the photo shows;
    - optional: `challenges`, `solutions`, `result`, in your own words;
    - `review` only with the customer's permission (`"permission": true`).
+   - no photos of this job? `illustration` may hold one neutral photo from
+     `/images/Real/` (boxes, a loaded truck), never `8.jpg`. The card and the
+     page then say "Photo from another Easy Move Florida job, not from this
+     move." It never goes in the gallery, the schema or the share preview.
 5. Preview: `npm run dev`, then open `http://localhost:3000/moving-projects/<slug>`.
    Drafts show only under `npm run dev`, with a red "Draft preview" bar.
 6. Publish: set `"status": "published"`, run `npm run build` (it fails on a
@@ -38,6 +42,7 @@ Or send Claude the photos and the receipt: the same steps, done for you.
 - a date in the future;
 - cost lines that do not add up to the total;
 - a city page or photo that does not exist, or a photo without real alt text;
+- an `illustration` outside `/images/Real/`, or the hero photo `8.jpg`;
 - a review without permission;
 - a street address, unit number, phone, email or ZIP code anywhere in the case.
 

@@ -27,6 +27,8 @@ const DIR = 'src/content/projects';
 const STATUSES = ['draft', 'published', 'archived'];
 const today = new Date().toISOString().slice(0, 10);
 const ymd = /^\d{4}-\d{2}-\d{2}$/;
+/** The homepage hero; CLAUDE.md forbids it anywhere else. */
+const HERO_PHOTO = '/images/Real/8.jpg';
 
 /** A street number and street word, a unit number, a phone or an email: things that find a home. */
 const PRIVATE: [string, RegExp][] = [
@@ -63,6 +65,14 @@ function validate(p: MovingProject, fileSlug: string): string[] {
     if (!ph.alt || ph.alt.trim().length < 10) e.push(`photo ${ph.src} has no real alt text`);
     if (!(ph.width > 0 && ph.height > 0)) e.push(`photo ${ph.src} has no size`);
   }
+  if (p.illustration) {
+    const ph = p.illustration;
+    // A stand-in photo must be one of the real job photos, never the hero, never generated art.
+    if (!ph.src.startsWith('/images/Real/') || ph.src === HERO_PHOTO) e.push(`illustration ${ph.src} is not a real photo from /images/Real/ (hero excluded)`);
+    if (!existsSync(join('public', ph.src))) e.push(`illustration ${ph.src} is not in public/`);
+    if (!ph.alt || ph.alt.trim().length < 10) e.push(`illustration ${ph.src} has no real alt text`);
+    if (!(ph.width > 0 && ph.height > 0)) e.push(`illustration ${ph.src} has no size`);
+  }
   if (p.review && p.review.permission !== true) e.push('review without the customer\'s permission');
   if (p.relatedPost && !BLOG_POSTS.some((b) => b.slug === p.relatedPost!.slug)) e.push(`related post ${p.relatedPost.slug} does not exist`);
   const text = JSON.stringify(p);
@@ -83,16 +93,21 @@ const planted = {
   review: { text: 'great', author: 'A', permission: false },
   relatedPost: { slug: 'no-such-post', kind: 'writeup' },
   photos: [{ src: '/images/projects/none.webp', alt: '', width: 0, height: 0 }],
+  illustration: { src: '/images/v2/scene-3-loading.jpg', alt: 'x', width: 0, height: 0 },
 } as unknown as MovingProject;
 const errs = validate({ ...planted, status: 'published' } as MovingProject, 'other-name');
 for (const rule of [
   'is not the file name', 'lowercase-hyphenated', 'title missing', 'in the future', 'updatedAt',
   'without a receipt', 'city missing', 'does not exist', 'crew', 'hours', 'publishable', 'add up',
   'is not in public', 'alt text', 'has no size', 'permission', 'related post',
+  'illustration /images/v2/scene-3-loading.jpg is not a real photo', 'illustration /images/v2/scene-3-loading.jpg has no real alt',
+  'illustration /images/v2/scene-3-loading.jpg has no size',
   'street address', 'unit number', 'phone number', 'email address', 'ZIP code',
 ]) {
   check(`rule fires: ${rule}`, errs.some((x) => x.includes(rule)), errs);
 }
+check('rule fires: illustration is the hero photo', validate({ ...planted, illustration: { src: HERO_PHOTO, alt: 'Boxes on a driveway', width: 1, height: 1 } } as MovingProject, 'x').some((x) => x.includes('hero excluded')));
+check('rule fires: illustration missing from disk', validate({ ...planted, illustration: { src: '/images/Real/none.png', alt: 'Boxes on a driveway', width: 1, height: 1 } } as MovingProject, 'x').some((x) => x.includes('illustration /images/Real/none.png is not in public')));
 check('rule fires: bad status', validate(planted, 'Bad Slug').some((x) => x.startsWith('status')));
 
 console.log('\nprojects.test: every case file');

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
+import Image from 'next/image';
 import {
   MapPin, Flag, Home, Users, Clock, Wrench, Building2, DollarSign, CalendarDays, Phone, ArrowRight,
 } from 'lucide-react';
@@ -14,7 +15,7 @@ import CaseTracker from '@/components/projects/CaseTracker';
 import QuoteLink from '@/components/projects/QuoteLink';
 import {
   getPageProjects, getPageProject, relatedProjects, projectFaqs, projectLinks, quoteHref,
-  summaryText, metaDescription, dateText, money, hoursText, showsCost, toCardData, coverPhoto,
+  summaryText, metaDescription, dateText, money, hoursText, showsCost, toCardData, coverPhoto, ILLUSTRATION_NOTE,
   HOME_SIZE_TEXT, MOVE_TYPE_TEXT, PROPERTY_TEXT, SERVICE_TEXT, type MovingProject,
 } from '@/lib/data/projects';
 import { BLOG_POSTS } from '@/lib/data/blog';
@@ -189,6 +190,19 @@ export default function MovingProjectPage({ params }: { params: { slug: string }
             Written up from our own records ({p.source}). Published by {OWNER.alternateNames[0]}, owner of Easy Move Florida.
             No customer name, street address or unit number is printed here.
           </p>
+          {p.illustration && (
+            <figure className="mt-8">
+              <Image
+                src={p.illustration.src}
+                alt={p.illustration.alt}
+                width={p.illustration.width}
+                height={p.illustration.height}
+                sizes="(min-width: 768px) 720px, 100vw"
+                className="w-full h-auto max-h-[480px] object-cover bg-gray-100"
+              />
+              <figcaption className="text-gray-500 text-sm mt-2">{ILLUSTRATION_NOTE}</figcaption>
+            </figure>
+          )}
 
           <H2>Moving requirements</H2>
           <ul className="list-disc list-outside ml-5 space-y-2 text-gray-700 text-base leading-relaxed">

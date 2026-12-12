@@ -73,6 +73,12 @@ export interface MovingProject {
   /** A blog post about the same move: the full write-up, or the estimate before it. */
   relatedPost?: { slug: string; kind: 'writeup' | 'estimate' };
   photos: ProjectPhoto[];
+  /**
+   * A neutral photo from another of our jobs (packed boxes, a loaded truck),
+   * shown only with ILLUSTRATION_NOTE beside it. Never in the gallery, the
+   * schema or the share preview: those say "this is that move".
+   */
+  illustration?: ProjectPhoto;
 }
 
 const ALL: MovingProject[] = (PROJECT_FILES as MovingProject[]).slice();
@@ -276,6 +282,9 @@ export function quoteHref(p: MovingProject): string {
   return `/quote?${q.toString()}`;
 }
 
+/** Printed with every illustration, on the card and on the case page. */
+export const ILLUSTRATION_NOTE = 'Photo from another Easy Move Florida job, not from this move.';
+
 export const coverPhoto = (p: MovingProject): ProjectPhoto | null =>
   p.photos.find((ph) => ph.cover) ?? p.photos[0] ?? null;
 
@@ -298,6 +307,7 @@ export interface ProjectCardData {
   hoursText: string;
   cost: string | null;
   cover: ProjectPhoto | null;
+  illustration: ProjectPhoto | null;
 }
 
 export function toCardData(p: MovingProject): ProjectCardData {
@@ -315,5 +325,6 @@ export function toCardData(p: MovingProject): ProjectCardData {
     hoursText: hoursText(p.hours),
     cost: showsCost(p) ? money(p.cost.total) : null,
     cover: coverPhoto(p),
+    illustration: p.illustration ?? null,
   };
 }

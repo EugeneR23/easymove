@@ -3,10 +3,14 @@ import Image from 'next/image';
 import { Users, Clock, CalendarDays, ArrowRight, MapPin } from 'lucide-react';
 import type { ProjectCardData } from '@/lib/data/projects';
 
+/** Short form of ILLUSTRATION_NOTE for the card; the case page prints it whole. */
+const ILLUSTRATION_BADGE = 'Photo from another of our jobs';
+
 /**
  * One completed move as a card. With no photo of the job, the card shows the
  * route instead of borrowing a picture from somewhere else: a photo on a case
- * card says "this is that move", so it has to be.
+ * card says "this is that move", so it has to be. A neutral photo from another
+ * job may stand in, and then the card says so on the picture itself.
  */
 export default function ProjectCard({ p, priority = false }: { p: ProjectCardData; priority?: boolean }) {
   return (
@@ -24,6 +28,20 @@ export default function ProjectCard({ p, priority = false }: { p: ProjectCardDat
             sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
             className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
           />
+        </div>
+      ) : p.illustration ? (
+        <div className="relative aspect-[4/3] overflow-hidden bg-gray-100">
+          <Image
+            src={p.illustration.src}
+            alt={p.illustration.alt}
+            fill
+            priority={priority}
+            sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+            className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+          />
+          <p className="absolute left-0 bottom-0 bg-charcoal/85 text-white text-xs px-3 py-1.5">
+            {ILLUSTRATION_BADGE}
+          </p>
         </div>
       ) : (
         <div className="relative bg-charcoal px-6 py-7 overflow-hidden">
