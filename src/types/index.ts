@@ -69,6 +69,12 @@ export interface QuotePricing {
   quoteMode: QuoteMode;
   /** Why a Florida job went to a hand-written quote: a city the table does not know, or a leg over 50 miles. */
   customReason?: 'unknown-city' | 'over-distance';
+  /**
+   * Set when the holiday special priced this quote: $price for the first
+   * `hours`, then `extraHours` at the 2-mover rate in 15-minute steps.
+   * `discount` holds the difference from the regular rate card.
+   */
+  holiday?: { price: number; hours: number; extraHours: number; extraFee: number };
 }
 
 export interface Quote {

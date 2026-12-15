@@ -111,6 +111,9 @@ export async function POST(req: NextRequest) {
       toState,
       inventory:         body.inventory         as QuoteInventory,
       addons:            body.addons            as QuoteAddons,
+      // The holiday special is for bookings made by its deadline, so it is
+      // judged now, at the request, never by the move date.
+      bookedOn:          new Date(),
     });
     // The pricing engine can still send a Florida job to a hand quote: a city it
     // does not know, or a leg over 50 miles (owner, 2026-10-11). Its answer wins.

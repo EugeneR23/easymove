@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/lib/utils';
 import type { HomeSize, MoveType, QuoteInventory, QuoteAddons, QuotePricing } from '@/types';
-import { calculatePricing, normalizeMoveType, normalizeCrewSize } from '@/lib/pricing';
+import { calculatePricing, normalizeMoveType, normalizeCrewSize, HOURLY_RATE } from '@/lib/pricing';
 import { GOOGLE_REVIEWS } from '@/lib/data/googleReviews';
 import { hoursLine } from '@/lib/data/hours';
 import { HONEYPOT_FIELD } from '@/lib/leadGuard';
@@ -116,6 +116,7 @@ function getLiveEstimate(data: WizardData) {
     toState,
     inventory: data.inventory,
     addons: data.addons,
+    bookedOn: new Date(),
   });
 }
 
@@ -248,6 +249,11 @@ function SidebarSteps({ current, data, steps }: { current: number; data: WizardD
             {estimate.estimatedHours > 0 && (
               <p className="text-white/30 text-[10px] mt-2">
                 {estimate.crewSize} movers · est. {estimate.estimatedHours} hrs
+              </p>
+            )}
+            {estimate.holiday && (
+              <p className="text-gold/80 text-[10px] mt-1">
+                Holiday special: ${estimate.holiday.price} for the first {estimate.holiday.hours} hrs, then ${HOURLY_RATE[2]}/hr in 15-min steps
               </p>
             )}
             <p className="text-white/20 text-[10px] mt-1">Preliminary — updates as you go</p>

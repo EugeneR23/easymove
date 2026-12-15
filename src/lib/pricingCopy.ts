@@ -21,7 +21,7 @@
  * that is not one of ours, which is the propagation mechanism that actually
  * works, because it makes a human re-read the sentence.
  */
-import { HOURLY_RATE, TRUCK_FEE, MIN_HOURS, PACKING_HOURLY_RATE, CREW_SIZES } from './pricing';
+import { HOURLY_RATE, TRUCK_FEE, MIN_HOURS, PACKING_HOURLY_RATE, CREW_SIZES, HOLIDAY_SPECIAL, HOLIDAY_STEP_FEE, minInvoice } from './pricing';
 import type { CrewSize } from '@/types';
 import { stairsCopy } from './data/policies';
 
@@ -98,6 +98,74 @@ export function offerDescription(): string {
     `The truck is its own line at the same daily figure as the crew rate ` +
     `($${TRUCK_FEE[2]}, $${TRUCK_FEE[3]}, $${TRUCK_FEE[4]}). ` +
     'No deposit, and nothing added for weekends, high season, fuel or elevators. ' +
-    stairsCopy('en')
+    stairsCopy('en') + ' ' +
+    holidaySentence('en')
   );
+}
+
+/**
+ * The holiday special in words, three languages, every figure from pricing.ts.
+ * Owner, 2026-12-15, EN wording: «Holiday Special: $499 for the first 3 hours.
+ * 2 movers + 1 truck. Best for studios and small 1-bedroom moves. Book by
+ * January 15.» The date is for booking, not for the move. Used by the homepage
+ * coupon, /pricing, the FAQs and the price text that AI assistants read.
+ */
+export interface HolidayCopy {
+  title: string;      // "Holiday Special: $499 for the first 3 hours."
+  crew: string;       // "2 movers + 1 truck."
+  best: string;       // "Best for studios and small 1-bedroom moves."
+  bookBy: string;     // "Book by January 15."
+  after: string;      // after 3 h: $129/hr in 15-minute steps ($32.25)
+  extras: string;     // truck included, paid parking extra if needed
+  bigger: string;     // larger homes / packing: written estimate
+  crewOnly: string;   // 2 movers only; 3 movers $179/hr regular terms
+  standard: string;   // $516 is the regular 2-mover minimum outside the offer
+}
+
+export function holidayCopy(locale: CopyLocale = 'en'): HolidayCopy {
+  const { price, hours, crew } = HOLIDAY_SPECIAL;
+  const r2 = HOURLY_RATE[crew];
+  const r3 = HOURLY_RATE[3];
+  const step = HOLIDAY_STEP_FEE.toFixed(2);
+  const std = minInvoice(crew);
+  if (locale === 'ru') return {
+    title: `Праздничная акция: $${price} за первые ${hours} часа.`,
+    crew: `${crew} грузчика + 1 трак.`,
+    best: 'Лучше всего для студий и небольших однокомнатных квартир.',
+    bookBy: 'Забронируйте до 15 января.',
+    after: `После первых ${hours} часов: $${r2}/час с шагом 15 минут ($${step}).`,
+    extras: 'Трак уже включён; платная парковка, если нужна, оплачивается отдельно.',
+    bigger: 'Для больших домов и переездов с упаковкой пришлём письменный расчёт.',
+    crewOnly: `Акция только для бригады из ${crew} грузчиков; 3 грузчика по $${r3}/час на обычных условиях.`,
+    standard: `Вне акции минимальный заказ с ${crew} грузчиками и траком стоит $${std}.`,
+  };
+  if (locale === 'ua') return {
+    title: `Святкова акція: $${price} за перші ${hours} години.`,
+    crew: `${crew} вантажники + 1 трак.`,
+    best: 'Найкраще для студій і невеликих квартир з однією спальнею.',
+    bookBy: 'Забронюйте до 15 січня.',
+    after: `Після перших ${hours} годин: $${r2}/год кроками по 15 хвилин ($${step}).`,
+    extras: 'Трак уже включено; платне паркування, якщо потрібне, оплачується окремо.',
+    bigger: 'Для великих будинків і переїздів з пакуванням надішлемо письмовий розрахунок.',
+    crewOnly: `Акція лише для бригади з ${crew} вантажників; 3 вантажники — $${r3}/год на звичайних умовах.`,
+    standard: `Поза акцією мінімальне замовлення з ${crew} вантажниками й траком коштує $${std}.`,
+  };
+  return {
+    title: `Holiday Special: $${price} for the first ${hours} hours.`,
+    crew: `${crew} movers + 1 truck.`,
+    best: 'Best for studios and small 1-bedroom moves.',
+    bookBy: 'Book by January 15.',
+    after: `After the first ${hours} hours: $${r2}/hr in 15-minute steps ($${step}).`,
+    extras: 'The truck is included; paid parking, if needed, is extra.',
+    bigger: 'Larger homes or moves with packing: ask for a written estimate.',
+    crewOnly: `The special is for ${crew} movers only; 3 movers stay at $${r3}/hr on regular terms.`,
+    standard: `Outside the special, the minimum with ${crew} movers and the truck is $${std}.`,
+  };
+}
+
+/** The whole offer as one paragraph, for FAQ answers, llms.txt and schema text. */
+export function holidaySentence(locale: CopyLocale = 'en', withStandard = true): string {
+  const c = holidayCopy(locale);
+  return [c.title, c.crew, c.best, c.bookBy, c.after, c.extras, c.bigger, c.crewOnly, withStandard ? c.standard : '']
+    .filter(Boolean).join(' ');
 }

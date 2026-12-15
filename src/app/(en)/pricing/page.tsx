@@ -7,8 +7,9 @@ import CTABanner from '@/components/home/CTABanner';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import Button from '@/components/ui/Button';
 import { CheckCircle, X, Phone, Shield, Clock, AlertCircle } from 'lucide-react';
-import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice } from '@/lib/pricing';
-import { bandHours, bandCrew, bandRange } from '@/lib/pricingCopy';
+import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice, HOLIDAY_SPECIAL } from '@/lib/pricing';
+import { bandHours, bandCrew, bandRange, holidaySentence } from '@/lib/pricingCopy';
+import HolidaySpecial from '@/components/home/HolidaySpecial';
 import { POLICY_COPY, stairsCopy } from '@/lib/data/policies';
 import { alternatesFor } from '@/lib/seo/routes';
 import { lastModified } from '@/lib/seo/lastmod';
@@ -99,7 +100,7 @@ const FACTORS = [
 const PRICING_FAQS = [
   {
     q: 'How much does a local move cost in South Florida?',
-    a: `Two movers cost $${HOURLY_RATE[2]}/hour, three movers $${HOURLY_RATE[3]}/hour, with a ${MIN_HOURS}-hour minimum. The truck is a separate line per day charged at the same figure as the crew rate — $${TRUCK_FEE[2]} with two movers, $${TRUCK_FEE[3]} with three — and fuel, tolls and mileage are inside it. A typical 1-bedroom runs $516–$774 all-in; a 2-bedroom $645–$1,253.`,
+    a: `Two movers cost $${HOURLY_RATE[2]}/hour, three movers $${HOURLY_RATE[3]}/hour, with a ${MIN_HOURS}-hour minimum. The truck is a separate line per day charged at the same figure as the crew rate — $${TRUCK_FEE[2]} with two movers, $${TRUCK_FEE[3]} with three — and fuel, tolls and mileage are inside it. A typical 1-bedroom runs $516–$774 all-in; a 2-bedroom $645–$1,253. ${holidaySentence('en', false)}`,
   },
   {
     q: 'What does the truck fee cover?',
@@ -107,7 +108,7 @@ const PRICING_FAQS = [
   },
   {
     q: 'Is the 3-hour minimum charged even if the move is faster?',
-    a: `Yes — ${MIN_HOURS} hours of labour is the smallest booking we take, so the smallest possible invoice is ${MIN_HOURS} hours × your rate + that crew's truck fee: $${minInvoice(2)} with two movers, $${minInvoice(3)} with three. Past the minimum you pay for hours actually worked.`,
+    a: `Yes — ${MIN_HOURS} hours of labour is the smallest booking we take, so the smallest possible invoice is ${MIN_HOURS} hours × your rate + that crew's truck fee: $${minInvoice(2)} with two movers, $${minInvoice(3)} with three. Past the minimum you pay for hours actually worked. During the holiday special (booked by January 15), the first 3 hours with two movers and the truck are $${HOLIDAY_SPECIAL.price} instead of $${minInvoice(2)}.`,
   },
   {
     q: 'Will the price change on move day?',
@@ -239,6 +240,7 @@ export default function PricingPage() {
             <p className="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto mb-4">
               ${HOURLY_RATE[2]}/hour for 2 movers or ${HOURLY_RATE[3]}/hour for 3, with a 3-hour minimum, plus a truck fee per day at the same figure as the crew rate. A typical 1-bedroom runs $516–$774 all-in.
             </p>
+            <HolidaySpecial className="mx-auto text-left mb-6" />
             <p className="text-gray-400 text-sm leading-relaxed max-w-2xl mx-auto mb-8">
               The rate is locked before we start and never changes on move day. No fuel surcharge, no weekend surcharge, nothing on the invoice you didn&rsquo;t approve first.{' '}
               <Link href="/moving-cost" className="text-gold underline">See worked examples by route</Link>.

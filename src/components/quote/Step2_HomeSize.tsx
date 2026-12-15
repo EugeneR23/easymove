@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/lib/utils';
 import type { HomeSize, CrewSize } from '@/types';
-import { localStartingPrice, crewOptions, effectiveCrew, TRUCK_FEE, HOURLY_RATE, PACKING_HOURLY_RATE, QUOTE_CITIES } from '@/lib/pricing';
+import { localStartingPrice, holidayStartingPrice, holidayActive, HOLIDAY_SPECIAL, crewOptions, effectiveCrew, TRUCK_FEE, HOURLY_RATE, PACKING_HOURLY_RATE, QUOTE_CITIES } from '@/lib/pricing';
 import { STAIRS } from '@/lib/data/policies';
 import Button from '@/components/ui/Button';
 import type { WizardData } from './QuoteWizard';
@@ -58,6 +58,9 @@ export default function Step2HomeSize({ data, update, onNext, onBack }: Props) {
   const isLocal   = data.moveType === 'local';
   const isPacking = data.moveType === 'packing-only';
   const showCrew  = isLocal || isPacking;
+  // Holiday special (owner, 2026-12-15): 2 movers on a local move, booked by January 15.
+  const fromLocal = (size: HomeSize, crew: CrewSize) => holidayStartingPrice(size, crew) ?? localStartingPrice(size, crew);
+  const holidayOn = isLocal && holidayActive();
 
   // Property type flow state
   const [propertyType, setPropertyType] = useState<PropertyType | null>(null);
@@ -120,7 +123,7 @@ export default function Step2HomeSize({ data, update, onNext, onBack }: Props) {
       <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mb-8">
         {HOME_SIZES.map((opt) => {
           const selected = inv.homeSize === opt.value;
-          const startPrice = isLocal ? localStartingPrice(opt.value, inv.crewSize ?? 2) : null;
+          const startPrice = isLocal ? fromLocal(opt.value, inv.crewSize ?? 2) : null;
           return (
             <button
               key={opt.value}
@@ -160,7 +163,7 @@ export default function Step2HomeSize({ data, update, onNext, onBack }: Props) {
               // was already computed at $219 — the retired rate, on the same tile.
               const packingRate = PACKING_HOURLY_RATE[crew];
               const localRate   = HOURLY_RATE[crew];
-              const localPrice  = localStartingPrice(inv.homeSize ?? '2br', crew);
+              const localPrice  = fromLocal(inv.homeSize ?? '2br', crew);
               const packingMin  = packingRate * 3;
               return (
                 <button
@@ -195,6 +198,7 @@ export default function Step2HomeSize({ data, update, onNext, onBack }: Props) {
       {showCrew && (
         <p className="text-xs text-gray-400 mb-6 bg-gray-50 p-3 border border-gray-100">
           3-hour minimum applies. All prices are preliminary — final quote confirmed before your appointment.
+          {holidayOn && ` Holiday special with ${HOLIDAY_SPECIAL.crew} movers, booked by January 15: $${HOLIDAY_SPECIAL.price} for the first ${HOLIDAY_SPECIAL.hours} hours, truck included, then $${HOURLY_RATE[HOLIDAY_SPECIAL.crew]}/hr in 15-minute steps.`}
         </p>
       )}
 

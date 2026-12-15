@@ -54,13 +54,44 @@ export const TRUCK_FEE: Record<CrewSize, number> = { 2: 129, 3: 179, 4: 219 };
 export const minInvoice = (crew: CrewSize): number => MIN_HOURS * HOURLY_RATE[crew] + TRUCK_FEE[crew];
 /**
  * Holiday offer. Owner, 2026-12-05: «holidays special: $499 - 3 hours 2 guys 1 truck».
- * One flat figure in place of minInvoice(2); it changes no calculator or quote.
- * Owner, 2026-12-06: «до 15го января». The date is printed, nothing hides the banner on it.
+ * Owner, 2026-12-06: «до 15го января». Owner, 2026-12-15: the date is a BOOKING
+ * deadline, not a move date; after the first 3 hours the time is $129/hr in
+ * 15-minute steps ($32.25); the truck is included; paid parking, if the address
+ * needs it, is extra; 2 movers only, a crew of 3 stays at $179/hr on regular terms.
+ * Outside the offer the 2-mover floor is still minInvoice(2) = $516.
  */
-export const HOLIDAY_SPECIAL: { price: number; hours: number; crew: CrewSize; until: Record<'en' | 'ru' | 'ua', string> } = {
-  price: 499, hours: 3, crew: 2,
-  until: { en: 'Until January 15', ru: 'До 15 января', ua: 'До 15 січня' },
+export const HOLIDAY_SPECIAL: {
+  price: number; hours: number; crew: CrewSize; stepHours: number;
+  /** Last day a booking qualifies, inclusive, Florida time. */
+  bookBy: string;
+  until: Record<'en' | 'ru' | 'ua', string>;
+} = {
+  price: 499, hours: 3, crew: 2, stepHours: 0.25,
+  bookBy: '2027-01-15',
+  until: { en: 'Book by January 15', ru: 'Бронируйте до 15 января', ua: 'Бронюйте до 15 січня' },
 };
+
+/** One 15-minute step past the holiday 3 hours: 0.25 × $129 = $32.25. */
+export const HOLIDAY_STEP_FEE = HOLIDAY_SPECIAL.stepHours * HOURLY_RATE[HOLIDAY_SPECIAL.crew];
+
+/** True while a booking made at `now` still qualifies (to the end of Jan 15, Eastern time). */
+export function holidayActive(now: Date = new Date()): boolean {
+  // 23:59:59 on the bookBy day in Florida (EST, UTC-5, in January).
+  return now.getTime() < Date.parse(`${HOLIDAY_SPECIAL.bookBy}T23:59:59.999-05:00`);
+}
+
+const cents = (n: number): number => Math.round(n * 100) / 100;
+
+/**
+ * Holiday price for a 2-mover job of `hours`: $499 for the first 3 hours, then
+ * $129/hr in 15-minute steps. Parking and stairs are not in it.
+ * 3 h → $499, 3 h 15 min → $531.25, 4 h → $628.
+ */
+export function holidayTotal(hours: number): number {
+  const { price, hours: base, stepHours } = HOLIDAY_SPECIAL;
+  const extra = Math.max(0, Math.ceil((hours - base) / stepHours - 1e-9) * stepHours);
+  return cents(price + extra * HOURLY_RATE[HOLIDAY_SPECIAL.crew]);
+}
 
 // ─── South Florida city coordinates ──────────────────────────────────────────
 // [miles_north, miles_east] from a reference point near Homestead
@@ -239,6 +270,13 @@ interface PricingInput {
   toState?: string;
   inventory: QuoteInventory;
   addons: QuoteAddons;
+  /**
+   * When the booking is made. Only a local 2-mover job booked while
+   * holidayActive() gets HOLIDAY_SPECIAL. Left out, the regular rate card
+   * applies, so the regression figures in scripts/pricing.test.ts do not move
+   * with the calendar.
+   */
+  bookedOn?: Date;
 }
 
 export function calculatePricing(input: PricingInput): QuotePricing {
@@ -340,8 +378,18 @@ export function calculatePricing(input: PricingInput): QuotePricing {
   // A referral carries no figure at all: an out-of-state job is one we do not take,
   // so any number here would be a price for a service that does not exist.
   const priced   = quoteMode === 'priced';
+  // ── 4. Holiday special: a local move with 2 movers, booked by the deadline.
+  // Same hours, priced as $499 for the first 3 and $129/hr in 15-minute steps
+  // after. Stairs and add-ons stay on top, as on any other move.
+  let holiday: QuotePricing['holiday'];
+  if (priced && moveType === 'local' && crew === HOLIDAY_SPECIAL.crew && input.bookedOn && holidayActive(input.bookedOn)) {
+    const extraHours = Math.max(0, estimatedHours - HOLIDAY_SPECIAL.hours);
+    holiday = { price: HOLIDAY_SPECIAL.price, hours: HOLIDAY_SPECIAL.hours, extraHours, extraFee: cents(holidayTotal(estimatedHours) - HOLIDAY_SPECIAL.price) };
+    // Labour to the cent here, so 3 h 15 min is $531.25 and not $531.
+    laborRate = cents(HOURLY_RATE[crew] * estimatedHours);
+  }
   const subtotal = priced ? laborRate + truckFee + accessFee + addonsFee + travelFee : 0;
-  const discount = 0;
+  const discount = holiday ? cents(laborRate + truckFee - holidayTotal(estimatedHours)) : 0;
   const total    = subtotal - discount;
 
   return {
@@ -359,13 +407,16 @@ export function calculatePricing(input: PricingInput): QuotePricing {
     distanceFee:  isLong ? Math.round(estimatedDistance * 0.1) : 0,
     inventoryFee: accessFee,
     discount,
-    total:        Math.round(total),
+    // To the cent: a holiday job is $531.25 at 3 h 15 min. Every regular
+    // quote is whole dollars already, because its labour is rounded above.
+    total:        cents(total),
     currency:     'USD',
     estimatedHours,
     crewSize:     crew,
     isLongDistance: isLong,
     quoteMode,
     ...(customReason ? { customReason } : {}),
+    ...(holiday ? { holiday } : {}),
   };
 }
 
@@ -427,4 +478,14 @@ export function packingStartingPrice(size: HomeSize, crew: CrewSize = 2): number
   // Same crew floor as a move, so the calculator agrees with /packing-services,
   // which has always listed three packers for three bedrooms and larger.
   return Math.round(PACKING_HOURLY_RATE[effectiveCrew(size, crew)] * startingHours(size, true));
+}
+
+/**
+ * The holiday "from" price for the calculators, or null where the offer does
+ * not apply: anything but a local move, a crew other than 2, or after the
+ * booking deadline. Same starting hours as localStartingPrice.
+ */
+export function holidayStartingPrice(size: HomeSize, crew: CrewSize = 2, now: Date = new Date()): number | null {
+  if (!holidayActive(now) || effectiveCrew(size, crew) !== HOLIDAY_SPECIAL.crew) return null;
+  return holidayTotal(startingHours(size));
 }

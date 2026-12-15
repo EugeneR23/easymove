@@ -7,8 +7,9 @@ import CTABanner from '@/components/home/CTABanner';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import Button from '@/components/ui/Button';
 import { CheckCircle, X, Phone, Shield, Clock, AlertCircle } from 'lucide-react';
-import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice } from '@/lib/pricing';
-import { bandHours, bandCrew, bandRange } from '@/lib/pricingCopy';
+import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice, HOLIDAY_SPECIAL } from '@/lib/pricing';
+import { bandHours, bandCrew, bandRange, holidaySentence } from '@/lib/pricingCopy';
+import HolidaySpecial from '@/components/home/HolidaySpecial';
 import { POLICY_COPY, stairsCopy } from '@/lib/data/policies';
 import { alternatesFor } from '@/lib/seo/routes';
 import { lastModified } from '@/lib/seo/lastmod';
@@ -101,7 +102,7 @@ const FACTORS = [
 const PRICING_FAQS = [
   {
     q: 'Сколько берут грузчики за час в Майами?',
-    a: `$${HOURLY_RATE[2]} в час за двоих грузчиков, $${HOURLY_RATE[3]} за троих и $${HOURLY_RATE[4]} за четверых. Минимальный заказ ${MIN_HOURS} часа, дальше счёт идёт шагами по 15 минут. Трак считается один раз за день отдельной строкой: $${TRUCK_FEE[2]}, $${TRUCK_FEE[3]} или $${TRUCK_FEE[4]} по размеру бригады. Самый маленький переезд с траком, двое грузчиков на ${MIN_HOURS} часа, выходит $${minInvoice(2)}.`,
+    a: `$${HOURLY_RATE[2]} в час за двоих грузчиков, $${HOURLY_RATE[3]} за троих и $${HOURLY_RATE[4]} за четверых. Минимальный заказ ${MIN_HOURS} часа, дальше счёт идёт шагами по 15 минут. Трак считается один раз за день отдельной строкой: $${TRUCK_FEE[2]}, $${TRUCK_FEE[3]} или $${TRUCK_FEE[4]} по размеру бригады. Самый маленький переезд с траком, двое грузчиков на ${MIN_HOURS} часа, по обычным ставкам выходит $${minInvoice(2)}. ${holidaySentence('ru', false)}`,
   },
   {
     q: 'Минимум 3 часа взимается, даже если переезд прошёл быстрее?',
@@ -229,6 +230,7 @@ export default function PricingRuPage() {
             <p className="text-gray-300 text-lg leading-relaxed max-w-2xl mx-auto mb-8">
               Почасовые ставки фиксируются до старта. Если работа идёт дольше расчёта — та же ставка. Без надбавок за топливо и выходные, без сюрпризов в день переезда.
             </p>
+            <HolidaySpecial locale="ru" className="mx-auto text-left mb-8" />
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link href="#zayavka">
                 <Button size="lg" variant="primary">Получить смету</Button>
@@ -253,7 +255,7 @@ export default function PricingRuPage() {
                 Это публичные ставки на любой локальный переезд в Южной Флориде. Дальние и специальные переезды оцениваются отдельно — смотрите ниже.
               </p>
               <p className="text-charcoal font-semibold leading-relaxed mt-4">
-                Сколько берут грузчики за час: ${HOURLY_RATE[2]} за двоих, ${HOURLY_RATE[3]} за троих, ${HOURLY_RATE[4]} за четверых. Минимум {MIN_HOURS} часа, с траком от ${minInvoice(2)}.
+                Сколько берут грузчики за час: ${HOURLY_RATE[2]} за двоих, ${HOURLY_RATE[3]} за троих, ${HOURLY_RATE[4]} за четверых. Минимум {MIN_HOURS} часа, с траком от ${minInvoice(2)} по обычным ставкам, по праздничной акции ${HOLIDAY_SPECIAL.price} за первые {HOLIDAY_SPECIAL.hours} часа с двумя грузчиками (бронь до 15 января).
               </p>
             </div>
 

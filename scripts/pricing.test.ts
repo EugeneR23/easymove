@@ -17,6 +17,9 @@ import {
   PACKING_HOURLY_RATE,
   localStartingPrice,
   crewOptions,
+  holidayTotal,
+  holidayActive,
+  holidayStartingPrice,
 } from '../src/lib/pricing';
 import { bandHours, bandRange, bandCrew, BAND_KEYS } from '../src/lib/pricingCopy';
 import { readFileSync } from 'node:fs';
@@ -309,6 +312,46 @@ check('every band key is known to the module', BAND_KEYS.length === 6, BAND_KEYS
   });
   check('Q5: an office asked with 2 movers is priced with 3, 6 hours',
     office.crewSize === 3 && office.estimatedHours === 6, { crew: office.crewSize, hours: office.estimatedHours });
+}
+
+// Owner, 2026-12-15: holiday special. $499 for the first 3 hours, 2 movers +
+// truck, then $129/hr in 15-minute steps; booked by January 15 (the booking
+// date, not the move date). Outside it the 2-mover floor stays $516.
+console.log('\n[holiday] $499 special, booked by January 15');
+{
+  check('regular 2-mover minimum is still $516', minInvoice(2) === 516, minInvoice(2));
+  check('holiday 3 h = $499', holidayTotal(3) === 499, holidayTotal(3));
+  check('holiday 3 h 15 min = $531.25', holidayTotal(3.25) === 531.25, holidayTotal(3.25));
+  check('holiday 4 h = $628', holidayTotal(4) === 628, holidayTotal(4));
+  check('holiday under 3 h still $499', holidayTotal(2.5) === 499, holidayTotal(2.5));
+  check('booked Jan 15, 11 pm Florida time qualifies', holidayActive(new Date('2027-01-15T23:00:00-05:00')), true);
+  check('booked Jan 16 does not qualify', !holidayActive(new Date('2027-01-16T00:00:01-05:00')), false);
+
+  const inDec = new Date('2026-12-20T12:00:00-05:00');
+  const afterIt = new Date('2027-01-20T12:00:00-05:00');
+  const oneBr = (crew: CrewSize, bookedOn?: Date) => calculatePricing({
+    moveType: 'local', estimatedDistance: 0, fromCity: 'Hollywood', toCity: 'Hollywood',
+    fromState: 'FL', toState: 'FL', inventory: { ...inventory, homeSize: '1br', crewSize: crew }, addons, bookedOn,
+  });
+  const promo = oneBr(2, inDec);
+  check('calculator: 1BR Hollywood-Hollywood is 3.25 h', promo.estimatedHours === 3.25, promo.estimatedHours);
+  check('calculator: 3 h 15 min with 2 movers booked in December = $531.25', promo.total === 531.25, promo.total);
+  check('calculator: holiday breakdown is $499 + $32.25',
+    promo.holiday?.price === 499 && promo.holiday?.extraFee === 32.25, promo.holiday);
+  const regular = oneBr(2, afterIt);
+  check('calculator: same job booked after Jan 15 is the regular $548', regular.total === 548 && !regular.holiday, regular.total);
+  check('calculator: no booking date means regular rates', oneBr(2).total === 548, oneBr(2).total);
+  const three = oneBr(3, inDec);
+  check('calculator: 3 movers get no holiday price', !three.holiday && three.total === Math.round(179 * 3.25) + 179, three.total);
+  const packing = calculatePricing({
+    moveType: 'packing-only', estimatedDistance: 0, fromState: 'FL', toState: 'FL',
+    inventory: { ...inventory, homeSize: 'studio', crewSize: 2 }, addons, bookedOn: inDec,
+  });
+  check('packing-only gets no holiday price', !packing.holiday, packing.holiday);
+  check('"from" price for a studio with 2 movers in December is $499',
+    holidayStartingPrice('studio', 2, inDec) === 499, holidayStartingPrice('studio', 2, inDec));
+  check('"from" price with 3 movers is not the holiday price',
+    holidayStartingPrice('studio', 3, inDec) === null, holidayStartingPrice('studio', 3, inDec));
 }
 
 console.log(failed === 0 ? '\nALL PASS' : `\n${failed} FAILURE(S)`);

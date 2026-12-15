@@ -3,7 +3,7 @@ import { replyPromise, RESPONSE } from '@/lib/data/policies';
 import { CheckCircle, Phone, ArrowRight, Shield } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
 import { hoursLine } from '@/lib/data/hours';
-import { PACKING_COST } from '@/lib/pricing';
+import { PACKING_COST, HOURLY_RATE } from '@/lib/pricing';
 import Button from '@/components/ui/Button';
 import type { WizardData } from './QuoteWizard';
 // The shape used to be retyped here and again in QuoteWizard, so a field added
@@ -61,9 +61,21 @@ export default function QuoteSummary({ quote, data, embedded = false }: Props) {
     ? `Route — ~${pricing.travelMiles} mi · ~${pricing.travelMinutes} min, billed as ${travelHours}h inside the hours above`
     : null;
 
+  // Holiday special (owner, 2026-12-15): the first 3 hours with 2 movers and
+  // the truck are one line at $499, then the time past them at $129/hr in
+  // 15-minute steps. Shown that way rather than as a "discount" off the card.
+  const holiday = pricing.holiday;
+  const holidayLines = holiday ? [
+    { label: `Holiday special — first ${holiday.hours} hrs, 2 movers + truck`, value: holiday.price },
+    holiday.extraHours > 0
+      ? { label: `Time after ${holiday.hours} hrs — ${holiday.extraHours}h × $${HOURLY_RATE[2]}/hr, 15-min steps`, value: holiday.extraFee }
+      : null,
+  ] : [];
+
   const lineItems = [
-    pricing.laborRate > 0 ? { label: laborLabel, value: pricing.laborRate } : null,
-    pricing.truckFee  > 0 ? {
+    ...holidayLines,
+    !holiday && pricing.laborRate > 0 ? { label: laborLabel, value: pricing.laborRate } : null,
+    !holiday && pricing.truckFee  > 0 ? {
       label: pricing.isLongDistance
         ? `Long-distance transport${pricing.travelMiles > 0 ? ` — ~${pricing.travelMiles} mi` : ''}`
         : 'Truck — per day at the crew rate (fuel, tolls & mileage included)',
@@ -75,7 +87,7 @@ export default function QuoteSummary({ quote, data, embedded = false }: Props) {
       value: pricing.accessFee,
     } : null,
     ...addonLines,
-    pricing.discount  > 0 ? { label: 'Discount', value: -pricing.discount } : null,
+    !holiday && pricing.discount  > 0 ? { label: 'Discount', value: -pricing.discount } : null,
   ].filter(Boolean) as { label: string; value: number }[];
 
   return (
@@ -128,6 +140,11 @@ export default function QuoteSummary({ quote, data, embedded = false }: Props) {
               {isLocal && pricing.estimatedHours > 0 && (
                 <p className="text-gray-500 text-xs">
                   {pricing.crewSize} movers · est. {pricing.estimatedHours} hrs · 3-hr minimum
+                </p>
+              )}
+              {holiday && (
+                <p className="text-gold text-xs mt-3 leading-snug">
+                  Holiday special, booked by January 15. Paid parking, if your address needs it, is extra.
                 </p>
               )}
               <p className="text-gray-600 text-xs mt-3 leading-snug">

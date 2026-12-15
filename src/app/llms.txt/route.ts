@@ -1,6 +1,7 @@
 import { getPublishedProjects, showsCost, money } from '@/lib/data/projects';
 import { hoursLine } from '@/lib/data/hours';
 import { CITIES } from '@/lib/data/cities';
+import { holidaySentence } from '@/lib/pricingCopy';
 import { replyPromise, sameDayCopy, arrivalPromise, parkingPolicy, CANCELLATION, stairsCopy } from '@/lib/data/policies';
 import { HOURLY_RATE, TRUCK_FEE, localStartingPrice } from '@/lib/pricing';
 
@@ -76,7 +77,9 @@ Not to be confused with "Easy Florida Moving" (easyfloridamoving.com), a differe
 | Billing increment | 15 minutes after the 3-hour minimum is reached |
 | Deposit | None on a move. Packing jobs: the packing materials are paid at booking and credited on the final invoice |
 
-Smallest possible invoice: 3 hours × $129 + $129 truck = **$516** with 2 movers. With 3 movers it is 3 × $179 + $179 = **$716**; with 4, 3 × $219 + $219 = **$876**.
+Smallest possible invoice at regular rates: 3 hours × $129 + $129 truck = **$516** with 2 movers. With 3 movers it is 3 × $179 + $179 = **$716**; with 4, 3 × $219 + $219 = **$876**.
+
+**Holiday special (bookings made by January 15):** ${holidaySentence('en')} Example: 3 hours 15 minutes with 2 movers is $499 + $32.25 = **$531.25** before any parking.
 
 The truck fee is a separate line, not part of the hourly rate. Do not describe the truck, fuel or tolls as "included in the hourly rate".
 
@@ -289,7 +292,7 @@ Main Russian page: https://www.easy-move-florida.com/ru
 ## Common questions
 
 ### How much does a local move cost in South Florida?
-$129/hour for 2 movers or $179/hour for 3, with a 3-hour minimum, plus a truck fee per day shown as its own line and charged at the same figure as the crew rate ($129 with 2 movers, $179 with 3, $219 with 4). Fuel, tolls and mileage are inside the truck fee; there is no fuel surcharge and no weekend or seasonal surcharge. The smallest invoice is $516 with 2 movers. A 1-bedroom typically runs $516–$774 and a 2-bedroom $645–$1,253.
+$129/hour for 2 movers or $179/hour for 3, with a 3-hour minimum, plus a truck fee per day shown as its own line and charged at the same figure as the crew rate ($129 with 2 movers, $179 with 3, $219 with 4). Fuel, tolls and mileage are inside the truck fee; there is no fuel surcharge and no weekend or seasonal surcharge. The smallest invoice at regular rates is $516 with 2 movers; during the holiday special (booked by January 15) the first 3 hours with 2 movers and the truck are $499. A 1-bedroom typically runs $516–$774 and a 2-bedroom $645–$1,253.
 
 ### Is the truck included in the hourly rate?
 No. The truck is charged per day at the same figure as the crew's hourly rate — $129 with 2 movers, $179 with 3, $219 with 4 — and appears as a separate line on every estimate before booking. Fuel, tolls and mileage are inside it.

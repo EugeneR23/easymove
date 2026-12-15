@@ -7,7 +7,7 @@ import Image from 'next/image';
 import Button from '@/components/ui/Button';
 import HolidaySpecial from '@/components/home/HolidaySpecial';
 import { Phone, ArrowRight, CheckCircle, MessageCircle, Star } from 'lucide-react';
-import { localStartingPrice, packingStartingPrice, startingHours, crewOptions, effectiveCrew, TRUCK_FEE, HOURLY_RATE, PACKING_HOURLY_RATE } from '@/lib/pricing';
+import { localStartingPrice, holidayStartingPrice, packingStartingPrice, startingHours, crewOptions, effectiveCrew, TRUCK_FEE, HOURLY_RATE, PACKING_HOURLY_RATE } from '@/lib/pricing';
 import { formatCurrency } from '@/lib/utils';
 import { whatsappUrl } from '@/lib/data/contact';
 import type { HomeSize, CrewSize, MoveType } from '@/types';
@@ -41,9 +41,13 @@ export default function HeroSection() {
 
   const showSizeGrid = moveType === 'local' || moveType === 'packing-only';
   const sizeHours = homeSize ? startingHours(homeSize, moveType === 'packing-only') : null;
+  // Holiday special (owner, 2026-12-15): a local move with 2 movers, booked by
+  // January 15, is $499 for the first 3 hours, then $129/hr in 15-minute steps.
+  const fromLocal = (size: HomeSize, c: CrewSize) => holidayStartingPrice(size, c) ?? localStartingPrice(size, c);
+  const holidayPrice = homeSize && moveType === 'local' ? holidayStartingPrice(homeSize, crew) : null;
   const price =
     homeSize && moveType === 'local'
-      ? localStartingPrice(homeSize, crew)
+      ? fromLocal(homeSize, crew)
       : homeSize && moveType === 'packing-only'
         ? packingPrice(homeSize, crew)
         : null;
@@ -247,7 +251,7 @@ export default function HeroSection() {
                     <div className="grid grid-cols-3 gap-1.5 mb-5">
                       {SIZES.map(s => {
                         const sizePrice = moveType === 'local'
-                          ? localStartingPrice(s.value, crew)
+                          ? fromLocal(s.value, crew)
                           : packingPrice(s.value, crew);
                         return (
                           <button
@@ -278,7 +282,7 @@ export default function HeroSection() {
                     {crewOptions(homeSize).map(c => {
                       const isActive = crew === c;
                       const crewPrice = moveType === 'local'
-                        ? localStartingPrice(homeSize, c)
+                        ? fromLocal(homeSize, c)
                         : packingPrice(homeSize, c);
                       return (
                         <button
@@ -307,12 +311,19 @@ export default function HeroSection() {
                   <div className="bg-charcoal p-5 text-center mb-5 relative overflow-hidden">
                     <div className="absolute inset-0 grain-overlay opacity-50" />
                     <div className="relative">
-                      <p className="text-gold text-[10px] uppercase tracking-[0.2em] font-semibold mb-1">Your starting price</p>
+                      <p className="text-gold text-[10px] uppercase tracking-[0.2em] font-semibold mb-1">
+                        {holidayPrice !== null ? 'Holiday special price' : 'Your starting price'}
+                      </p>
                       <p className="font-display text-4xl font-bold text-white mb-1">{formatCurrency(price)}</p>
                       <p className="text-gray-400 text-xs">
                         {sizeHours} hrs · {crew} {moveType === 'packing-only' ? 'packers' : 'movers'}
-                        {moveType === 'local' ? ` · incl. $${TRUCK_FEE[crew]} truck` : ''}
+                        {moveType === 'local' ? (holidayPrice !== null ? ' · truck included' : ` · incl. $${TRUCK_FEE[crew]} truck`) : ''}
                       </p>
+                      {holidayPrice !== null && homeSize && (
+                        <p className="text-gray-400 text-xs mt-1">
+                          Book by January 15 · then ${HOURLY_RATE[2]}/hr in 15-min steps · regular price {formatCurrency(localStartingPrice(homeSize, crew))}
+                        </p>
+                      )}
                     </div>
                   </div>
                 )}

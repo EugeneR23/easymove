@@ -1,5 +1,6 @@
 import { MessageCircle, Phone, Mail } from 'lucide-react';
 import { HOLIDAY_SPECIAL } from '@/lib/pricing';
+import { holidayCopy } from '@/lib/pricingCopy';
 import { telHref, emailHref, whatsappUrl } from '@/lib/data/contact';
 
 /**
@@ -16,21 +17,23 @@ import { telHref, emailHref, whatsappUrl } from '@/lib/data/contact';
  * the price. Both stop under prefers-reduced-motion. The notches are a mask,
  * so they cut through to the photo.
  *
- * Every figure comes from HOLIDAY_SPECIAL in pricing.ts. Remove the three
- * <HolidaySpecial /> lines when the offer ends.
+ * Every figure comes from HOLIDAY_SPECIAL in pricing.ts, and the offer's words
+ * from holidayCopy() in pricingCopy.ts (owner, 2026-12-15): the deadline is for
+ * booking, the time past 3 hours, truck and parking, larger jobs and the crew
+ * rule sit right under the price. Remove the three <HolidaySpecial /> lines
+ * when the offer ends.
  */
 type Locale = 'en' | 'ru' | 'ua';
 
-const { price, hours, crew, until } = HOLIDAY_SPECIAL;
+const { price, until } = HOLIDAY_SPECIAL;
 
 const COPY: Record<Locale, {
-  title: string; what: string; until: string; ask: string;
+  title: string; until: string; ask: string;
   whatsapp: string; call: string; email: string;
   waMessage: string; mailSubject: string; mailBody: string;
 }> = {
   en: {
-    title: 'Holiday special',
-    what: `${hours} hours, ${crew} movers, 1 truck`,
+    title: 'Holiday Special',
     until: until.en,
     ask: 'Ask for your quote',
     whatsapp: 'WhatsApp',
@@ -42,7 +45,6 @@ const COPY: Record<Locale, {
   },
   ru: {
     title: 'Праздничная акция',
-    what: `${hours} часа, ${crew} грузчика, 1 трак`,
     until: until.ru,
     ask: 'Запросить расчёт',
     whatsapp: 'WhatsApp',
@@ -54,7 +56,6 @@ const COPY: Record<Locale, {
   },
   ua: {
     title: 'Святкова акція',
-    what: `${hours} години, ${crew} вантажники, 1 трак`,
     until: until.ua,
     ask: 'Запитати розрахунок',
     whatsapp: 'WhatsApp',
@@ -71,6 +72,7 @@ const btn =
 
 export default function HolidaySpecial({ locale = 'en', className = '' }: { locale?: Locale; className?: string } = {}) {
   const t = COPY[locale] ?? COPY.en;
+  const h = holidayCopy(locale);
   return (
     <div data-promo="holiday-special" className={`ticket-in w-full max-w-[30rem] ${className}`}>
       <div className="ticket flex drop-shadow-[0_10px_28px_rgba(0,0,0,0.45)]">
@@ -82,12 +84,17 @@ export default function HolidaySpecial({ locale = 'en', className = '' }: { loca
             <p className="font-display text-white text-lg sm:text-xl font-semibold leading-tight">{t.title}</p>
             <p className="text-gold text-sm">{t.until}</p>
           </div>
-          <p className="text-gray-200 text-base leading-snug mt-1">{t.what}</p>
-          <p className="text-gray-400 text-sm mt-2">{t.ask}</p>
+          <p className="text-gray-200 text-base leading-snug mt-1">{h.title.replace(/^[^:]*:\s*/, '')} {h.crew}</p>
+          <p className="text-gray-400 text-sm leading-snug mt-1">{h.best}</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-2 mt-2">
+      <p className="mt-2 bg-charcoal/70 backdrop-blur-sm px-3.5 py-2.5 sm:px-5 text-gray-300 text-sm leading-snug">
+        {h.after} {h.extras} {h.crewOnly} {h.bigger}
+      </p>
+
+      <p className="text-gray-300 text-sm mt-2">{t.ask}</p>
+      <div className="grid grid-cols-3 gap-2 mt-1.5">
         <a
           href={whatsappUrl(t.waMessage)}
           target="_blank"
