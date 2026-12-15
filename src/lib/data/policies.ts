@@ -29,7 +29,8 @@ export const DEPOSIT = {
    * Owner, 2026-12-05: when a deposit is taken at all, it is the owner's call
    * per job, it is credited toward the work, and it is refunded in full if the
    * customer cancels more than this many hours before the move; after that it
-   * is kept. Not rendered anywhere yet: the site still says "No deposit".
+   * is kept. Owner, 2026-12-15: the site no longer says "no deposit" anywhere,
+   * and says nothing about a deposit instead.
    */
   perJobRefundNoticeHours: 24,
 } as const;
@@ -235,8 +236,7 @@ interface PolicyCopy {
 export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
   en: {
     deposit:
-      'No deposit is taken on a move. You book the date and pay when the work is done. ' +
-      'Packing jobs are the one exception: the packing materials are paid at booking, because we buy them for you before the day. ' +
+      'On a packing job the packing materials are paid at booking, because we buy them for you before the day. ' +
       'That amount is credited in full on your final invoice, and if you cancel more than 48 hours ahead it is refunded, less any materials already bought.',
     cancellation:
       `Cancel or reschedule free of charge with more than ${CANCELLATION.freeNoticeHours} hours' notice. ` +
@@ -245,7 +245,7 @@ export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
     payment:
       `Payment is collected on site roughly ${PAYMENT.collectedMinutesBeforeFinish[0]}–${PAYMENT.collectedMinutesBeforeFinish[1]} minutes ` +
       'before the crew finishes, once the final hour count is clear, so you can see the work before you pay for it. ' +
-      `Cash, card (Visa, MasterCard, Amex, Discover — no surcharge), Apple Pay, or Zelle to ${PAYMENT.zelleAddress}, ` +
+      `Cash, card (Visa, MasterCard, Amex, Discover), Apple Pay, or Zelle to ${PAYMENT.zelleAddress}, ` +
       'which is the only Zelle address we use. A request to send Zelle anywhere else does not come from us.',
     surcharges:
       'Nothing is added for weekends, high season, fuel, elevators or long carries. ' +
@@ -258,8 +258,7 @@ export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
   },
   ru: {
     deposit:
-      'На переезд депозита нет. Вы бронируете дату и платите, когда работа сделана. ' +
-      'Исключение одно, упаковка: материалы оплачиваются при брони, потому что мы закупаем их для вас заранее. ' +
+      'При упаковке материалы оплачиваются при брони, потому что мы закупаем их для вас заранее. ' +
       'Эта сумма полностью засчитывается в итоговый счёт, а при отмене больше чем за 48 часов возвращается за вычетом уже купленных материалов.',
     cancellation:
       `Отменить или перенести бесплатно можно больше чем за ${CANCELLATION.freeNoticeHours} часов. ` +
@@ -268,7 +267,7 @@ export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
     payment:
       `Оплата на месте, примерно за ${PAYMENT.collectedMinutesBeforeFinish[0]}–${PAYMENT.collectedMinutesBeforeFinish[1]} минут ` +
       'до конца работы, когда уже понятно итоговое количество часов — чтобы вы видели результат до того, как платите. ' +
-      `Наличные, карта (Visa, MasterCard, Amex, Discover — без комиссии), Apple Pay или Zelle на ${PAYMENT.zelleAddress}. ` +
+      `Наличные, карта (Visa, MasterCard, Amex, Discover), Apple Pay или Zelle на ${PAYMENT.zelleAddress}. ` +
       'Это единственный наш адрес Zelle: просьба отправить на другой адрес или телефон исходит не от нас.',
     surcharges:
       'Ничего не добавляется за выходные, высокий сезон, топливо, лифты или длинный пронос. ' +
@@ -281,8 +280,7 @@ export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
   },
   uk: {
     deposit:
-      'На переїзд депозиту немає. Ви бронюєте дату й платите, коли роботу зроблено. ' +
-      'Виняток один, пакування: матеріали оплачуються під час бронювання, бо ми купуємо їх для вас заздалегідь. ' +
+      'При пакуванні матеріали оплачуються під час бронювання, бо ми купуємо їх для вас заздалегідь. ' +
       'Ця сума повністю зараховується в підсумковий рахунок, а при скасуванні більш ніж за 48 годин повертається за вирахуванням уже куплених матеріалів.',
     cancellation:
       `Скасувати або перенести безкоштовно можна більш ніж за ${CANCELLATION.freeNoticeHours} години. ` +
@@ -291,7 +289,7 @@ export const POLICY_COPY: Record<'en' | 'ru' | 'uk', PolicyCopy> = {
     payment:
       `Оплата на місці, приблизно за ${PAYMENT.collectedMinutesBeforeFinish[0]}–${PAYMENT.collectedMinutesBeforeFinish[1]} хвилин ` +
       'до кінця роботи, коли вже зрозуміла підсумкова кількість годин. ' +
-      `Готівка, картка (без комісії), Apple Pay або Zelle на ${PAYMENT.zelleAddress} — це єдина наша адреса Zelle.`,
+      `Готівка, картка, Apple Pay або Zelle на ${PAYMENT.zelleAddress} — це єдина наша адреса Zelle.`,
     surcharges:
       'Нічого не додається за вихідні, високий сезон, пальне, ліфти чи довгий пронос. ' +
       'Ви платите за тією ставкою, за якою забронювали. ' +

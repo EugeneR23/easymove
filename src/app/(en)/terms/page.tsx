@@ -69,7 +69,7 @@ export default function TermsPage() {
               <p>We accept:</p>
               <ul>
                 <li>Cash</li>
-                <li>Credit and debit cards (Visa, MasterCard, Amex, Discover) — no surcharge</li>
+                <li>Credit and debit cards (Visa, MasterCard, Amex, Discover)</li>
                 <li>Apple Pay</li>
                 <li>
                   Zelle to <strong>romanov@easy-move-florida.com</strong> — the only Zelle address we use.

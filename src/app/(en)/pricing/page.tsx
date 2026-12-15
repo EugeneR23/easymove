@@ -115,10 +115,6 @@ const PRICING_FAQS = [
     a: 'The hourly rate never changes — not for weekends, not if the job runs long. If something turns up that is not on the estimate (a garage nobody mentioned, an extra room, a piece that needs crating), the crew stops, you get the revised number, and work continues only after you say yes.',
   },
   {
-    q: 'Do you charge a deposit?',
-    a: 'No deposit on any move. Packing jobs are the one exception: the packing materials are paid at booking, because we buy them for you before the day, and that amount comes off your final invoice. You can cancel or reschedule free of charge more than 48 hours before the move.',
-  },
-  {
     q: 'How do you bill — by the minute, quarter-hour, or hour?',
     a: '15-minute increments after the 3-hour minimum is hit. We do not round up to the next hour, and if we finish early the invoice is smaller.',
   },
@@ -128,7 +124,7 @@ const PRICING_FAQS = [
   },
   {
     q: 'When and how do I pay?',
-    a: 'Payment is collected on site roughly 45–60 minutes before the job wraps, once the final hour count is clear. We take card (Visa, MasterCard, Amex, Discover), Zelle, Apple Pay, and cash — no card surcharge. Our only Zelle address is romanov@easy-move-florida.com; if anyone asks you to Zelle a different address or phone number, it is not us.',
+    a: 'Payment is collected on site roughly 45–60 minutes before the job wraps, once the final hour count is clear. We take card (Visa, MasterCard, Amex, Discover), Zelle, Apple Pay, and cash. Our only Zelle address is romanov@easy-move-florida.com; if anyone asks you to Zelle a different address or phone number, it is not us.',
   },
   {
     q: 'Can I cancel or reschedule?',
