@@ -72,7 +72,7 @@ const FAQS = [
   },
   {
     q: 'What is the cheapest a Miami move can cost?',
-    a: `$${MIN_INVOICE}. That is the ${MIN_HOURS}-hour minimum with two movers ($${MIN_HOURS * HOURLY_RATE[2]}) plus the $${TRUCK_FEE[2]} truck fee. Nothing books below it, because a crew and a truck are committed to the job either way.`,
+    a: `Our regular minimum is $${MIN_INVOICE}. That is the ${MIN_HOURS}-hour minimum with two movers ($${MIN_HOURS * HOURLY_RATE[2]}) plus the $${TRUCK_FEE[2]} truck fee. Ask whether a promotion applies to your move.`,
   },
   {
     q: 'What hidden fees do moving companies add in Miami?',
@@ -166,7 +166,7 @@ export default function MovingCostMiamiPage() {
               Movers in Miami cost <strong className="text-white">${HOURLY_RATE[2]} per hour for a crew of two</strong> or{' '}
               <strong className="text-white">${HOURLY_RATE[3]} per hour for a crew of three</strong>, with a {MIN_HOURS}-hour
               minimum, plus <strong className="text-white">a truck fee per day that matches the crew rate</strong> — ${TRUCK_FEE[2]} with two movers, ${TRUCK_FEE[3]} with three. That makes the
-              smallest possible invoice ${MIN_INVOICE}. A 1-bedroom apartment typically lands at $516–$774 all-in and a
+              regular minimum ${MIN_INVOICE}. A 1-bedroom apartment typically lands at $516–$774 all-in and a
               2-bedroom at $645–$1,253.
             </p>
             <p className="text-gray-400 leading-relaxed mb-8">

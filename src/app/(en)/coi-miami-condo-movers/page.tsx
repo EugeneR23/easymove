@@ -153,7 +153,7 @@ const FAQS = [
   },
   {
     q: 'Does handling the building paperwork cost extra on the move?',
-    a: `No. Local moves are billed hourly — ${HOURLY_RATE[2]}/hour for two movers, ${HOURLY_RATE[3]}/hour for three, a ${MIN_HOURS}-hour minimum, plus a truck fee for the day charged at the same figure as the crew rate (${TRUCK_FEE[2]} with two, ${TRUCK_FEE[3]} with three). The smallest possible invoice is ${MIN_INVOICE}. Building coordination is part of the service, not a line item.`,
+    a: `No. Local moves are billed hourly — ${HOURLY_RATE[2]}/hour for two movers, ${HOURLY_RATE[3]}/hour for three, a ${MIN_HOURS}-hour minimum, plus a truck fee for the day charged at the same figure as the crew rate (${TRUCK_FEE[2]} with two, ${TRUCK_FEE[3]} with three). The regular minimum is ${MIN_INVOICE}. Building coordination is part of the service, not a line item.`,
   },
   {
     q: 'Can you do the same at both ends of the move?',
@@ -349,7 +349,7 @@ export default function CoiMiamiCondoMoversPage() {
               Nothing. The move itself is billed hourly — ${HOURLY_RATE[2]}/hour for two movers,{' '}
               ${HOURLY_RATE[3]}/hour for three, a {MIN_HOURS}-hour minimum, plus a truck fee for the day
               charged at the crew rate (${TRUCK_FEE[2]} with two, ${TRUCK_FEE[3]} with three), which puts the
-              smallest possible invoice at ${MIN_INVOICE}.
+              regular minimum at ${MIN_INVOICE}.
             </p>
             <ul className="divide-y divide-gray-100 border-y border-gray-100">
               {NO_FEES.map((f) => (

@@ -108,7 +108,7 @@ const PRICING_FAQS = [
   },
   {
     q: 'Is the 3-hour minimum charged even if the move is faster?',
-    a: `Yes — ${MIN_HOURS} hours of labour is the smallest booking we take, so the smallest possible invoice is ${MIN_HOURS} hours × your rate + that crew's truck fee: $${minInvoice(2)} with two movers, $${minInvoice(3)} with three. Past the minimum you pay for hours actually worked. During the holiday special (booked by January 15), the first 3 hours with two movers and the truck are $${HOLIDAY_SPECIAL.price} instead of $${minInvoice(2)}.`,
+    a: `Yes — ${MIN_HOURS} hours of labour is the smallest booking we take, so the regular minimum is ${MIN_HOURS} hours × your rate + that crew's truck fee: $${minInvoice(2)} with two movers, $${minInvoice(3)} with three. Past the minimum you pay for hours actually worked. During the holiday special (booked by January 15), the first 3 hours with two movers and the truck are $${HOLIDAY_SPECIAL.price} instead of $${minInvoice(2)}.`,
   },
   {
     q: 'Will the price change on move day?',
