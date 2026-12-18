@@ -170,3 +170,117 @@ export async function listRecentLeads(limit = 50): Promise<AirtableLead[]> {
   const data = JSON.parse(text) as { records: Array<{ id: string; createdTime: string; fields: Record<string, unknown> }> };
   return data.records.map((r) => ({ id: r.id, createdAt: r.createdTime, fields: r.fields }));
 }
+
+/**
+ * The CRM key for a phone: its last ten digits, or null when it has fewer.
+ * "(786) 305-1844", "786-305-1844" and "+1 786 305 1844" are one customer.
+ */
+export function phoneKey(raw: string | undefined): string | null {
+  const digits = (raw ?? '').replace(/\D/g, '');
+  return digits.length >= 10 ? digits.slice(-10) : null;
+}
+
+/** How far back a request with the same phone counts as a repeat. */
+export const REPEAT_WINDOW_DAYS = 30;
+
+export interface PriorLead {
+  recordId: string;
+  refId: string;
+  createdAt: string;
+  notes: string;
+}
+
+/**
+ * The newest open lead with this phone created in the last REPEAT_WINDOW_DAYS,
+ * or null. A lead that is Completed, Lost or Cancelled is closed: a customer
+ * who comes back after that is a new lead, not a repeat.
+ *
+ * Eugene, 2026-12-18: repeat requests from one phone are merged into the
+ * first row instead of becoming new leads, so the CRM and the generate_lead
+ * count are one row per customer. Throws when Airtable is unreachable; the
+ * routes treat that as "no prior lead" so a lookup can never lose a lead.
+ */
+export async function findRecentLeadByPhone(phone: string | undefined): Promise<PriorLead | null> {
+  const key = phoneKey(phone);
+  if (!key) return null;
+  const { token, baseId, table } = cfg();
+  if (!token || !baseId) throw new NotConfiguredError('airtable');
+
+  // key is ten digits and nothing else, so it cannot break out of the string.
+  const filter = [
+    `RIGHT(REGEX_REPLACE({Phone} & '', '[^0-9]', ''), 10) = '${key}'`,
+    `IS_AFTER(CREATED_TIME(), DATEADD(NOW(), -${REPEAT_WINDOW_DAYS}, 'days'))`,
+    `NOT({Status} = 'Completed')`,
+    `NOT({Status} = 'Lost')`,
+    `NOT({Status} = 'Cancelled')`,
+    `NOT({Completed})`,
+  ].join(', ');
+  const qs = new URLSearchParams();
+  qs.set('filterByFormula', `AND(${filter})`);
+  qs.set('maxRecords', '5');
+
+  const url = `${AIRTABLE_API}/${encodeURIComponent(baseId)}/${encodeURIComponent(table)}?${qs.toString()}`;
+  const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, cache: 'no-store' });
+  const text = await res.text().catch(() => '');
+  if (!res.ok) throw new Error(`Airtable ${res.status}: ${text.slice(0, 200)}`);
+
+  const data = JSON.parse(text) as { records: Array<{ id: string; createdTime: string; fields: Record<string, unknown> }> };
+  const newest = [...data.records].sort((a, b) => b.createdTime.localeCompare(a.createdTime))[0];
+  if (!newest) return null;
+  const refId = typeof newest.fields['Ref ID'] === 'string' ? (newest.fields['Ref ID'] as string) : '';
+  return {
+    recordId: newest.id,
+    refId:    refId || newest.id,
+    createdAt: newest.createdTime,
+    notes:    typeof newest.fields['Notes'] === 'string' ? (newest.fields['Notes'] as string) : '',
+  };
+}
+
+/** Append a dated line to a lead's Notes. Status and every other field stay as they are. */
+export async function appendLeadNote(prior: PriorLead, note: string): Promise<void> {
+  const { token, baseId, table } = cfg();
+  if (!token || !baseId) throw new NotConfiguredError('airtable');
+  const url = `${AIRTABLE_API}/${encodeURIComponent(baseId)}/${encodeURIComponent(table)}`;
+  const notes = [prior.notes, note].filter(Boolean).join('\n\n');
+  const res = await fetch(url, {
+    method: 'PATCH',
+    headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ records: [{ id: prior.recordId, fields: { Notes: notes } }], typecast: true }),
+  });
+  if (!res.ok) {
+    const text = await res.text().catch(() => '');
+    throw new Error(`Airtable ${res.status}: ${text.slice(0, 200)}`);
+  }
+}
+
+/**
+ * Save a lead: appended to `prior` when there is one, a new row otherwise.
+ * If the append fails the lead is written as a new row, so a repeat can cost
+ * a duplicate row but never a lost lead. Resolves to whether it was merged.
+ */
+export async function saveLead(
+  fields: Record<string, unknown>,
+  prior: PriorLead | null,
+  repeatNote: string,
+): Promise<{ merged: boolean }> {
+  if (prior) {
+    try {
+      await appendLeadNote(prior, repeatNote);
+      return { merged: true };
+    } catch (err) {
+      console.error('[airtable] repeat append failed, writing a new row instead:', err);
+    }
+  }
+  await sendToAirtable(fields);
+  return { merged: false };
+}
+
+/** The route-side lookup: any failure means "no prior lead". */
+export async function priorLeadOrNull(phone: string | undefined): Promise<PriorLead | null> {
+  try {
+    return await findRecentLeadByPhone(phone);
+  } catch (err) {
+    if (!(err instanceof NotConfiguredError)) console.error('[airtable] repeat lookup failed, treating as new:', err);
+    return null;
+  }
+}

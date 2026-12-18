@@ -3,7 +3,7 @@ import { unauthorizedUnlessAdmin } from '@/lib/auth';
 import { readAllLeads, createLead } from '@/lib/data/leads';
 import { generateId } from '@/lib/utils';
 import { sendEmail, sendTelegram, sendSMS, tgEscape, ownerEmailEnabled } from '@/lib/notify';
-import { sendToAirtable, normalizeSource } from '@/lib/airtable';
+import { saveLead, priorLeadOrNull, normalizeSource } from '@/lib/airtable';
 import { rateLimited, isHoneypotFilled, hasContact } from '@/lib/leadGuard';
 import { sendCustomerConfirmation, confirmationNote, customerLocale } from '@/lib/customerEmail';
 import { attributionLine, sanitizeAttribution } from '@/lib/attribution';
@@ -105,9 +105,15 @@ export async function POST(req: NextRequest) {
       assignedTo: '',
     };
 
+    // A request from a phone that already has an open lead from the last 30
+    // days is the same customer: it joins that row and keeps its Ref ID.
+    const prior = await priorLeadOrNull(lead.phone);
+    if (prior) lead.id = prior.refId;
+
     const name = [lead.firstName, lead.lastName].filter(Boolean).join(' ') || 'Unknown';
     const sourceLine = attributionLine(sanitizeAttribution(body.attribution));
-    const headline = SOURCE_LABEL[lead.source] + (locale !== 'en' ? ` (${locale.toUpperCase()})` : '');
+    const headline = (prior ? `REPEAT (Ref ${prior.refId}, first ${prior.createdAt.slice(0, 10)}) — ` : '')
+      + SOURCE_LABEL[lead.source] + (locale !== 'en' ? ` (${locale.toUpperCase()})` : '');
     console.log(`[api/leads] Lead built: id=${lead.id} source=${lead.source} locale=${locale}`);
 
     // ── 3. Local /tmp storage (best-effort cache — not primary, never blocks) ─
@@ -173,8 +179,13 @@ export async function POST(req: NextRequest) {
 
     // ── 6. Airtable (primary) + notifications in parallel ─────────────────────
     const noteTag = `[${lead.source}${locale !== 'en' ? ' ' + locale : ''}${lead.homeSize ? ' ' + lead.homeSize : ''}]`;
+    const repeatNote = [
+      `Repeat ${lead.createdAt.slice(0, 10)}:`, noteTag, name, lead.phone, lead.email,
+      lead.moveType, lead.fromCity || lead.toCity ? `${lead.fromCity ?? '?'} -> ${lead.toCity ?? '?'}` : '',
+      lead.moveDate ? `date ${lead.moveDate}` : '', lead.message, sourceLine ? `[${sourceLine}]` : '',
+    ].filter(Boolean).join(' ');
     const [airtableResult, tgResult, smsResult, emailResult] = await Promise.allSettled([
-      sendToAirtable({
+      saveLead({
         'Created At':   new Date(lead.createdAt).toISOString().split('T')[0],
         'Ref ID':       lead.id,
         'Source':       normalizeSource(lead.source),
@@ -191,7 +202,7 @@ export async function POST(req: NextRequest) {
         ...(lead.moveDate ? { 'Job Date': lead.moveDate } : {}),
         'Completed':    false,
         'Deposit Paid': false,
-      }),
+      }, prior, repeatNote),
       sendTelegram(tg),
       sendSMS(
         lead.phone,
@@ -227,7 +238,12 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    return NextResponse.json({ id: lead.id, customerEmail: status.customerEmail }, { status: 201 });
+    // `repeat` tells the form not to count this as a new lead in analytics.
+    const merged = airtableResult.status === 'fulfilled' && airtableResult.value.merged;
+    return NextResponse.json(
+      { id: lead.id, customerEmail: status.customerEmail, ...(merged ? { repeat: true } : {}) },
+      { status: 201 },
+    );
   } catch (err) {
     console.error('[api/leads] Unexpected error:', err);
     return NextResponse.json({ error: 'Failed to create lead. Please call 786-305-1844.' }, { status: 500 });

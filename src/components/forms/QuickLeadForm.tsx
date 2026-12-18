@@ -148,7 +148,7 @@ export default function QuickLeadForm({
         throw new Error(typeof payload?.error === 'string' ? payload.error : `HTTP ${res.status}`);
       }
       setState('ok');
-      reportLead({ leadId: payload?.id, form: variant, locale, honeypot: form.hp, vercelEvent: 'lead_submitted' });
+      reportLead({ response: payload, form: variant, locale, honeypot: form.hp, vercelEvent: 'lead_submitted' });
     } catch (err) {
       console.error('[QuickLeadForm] submit failed:', err);
       setError(t.failed);

@@ -497,7 +497,7 @@ export default function QuoteWizard() {
         setSubmittedQuote(payload);
         try {
           reportLead({
-            leadId: payload?.id, form: 'quote', locale: 'en', honeypot: data[HONEYPOT_FIELD],
+            response: payload, form: 'quote', locale: 'en', honeypot: data[HONEYPOT_FIELD],
             vercelEvent: 'quote_submitted',
             vercelProps: { move_type: data.moveType, home_size: data.inventory.homeSize ?? '' },
           });

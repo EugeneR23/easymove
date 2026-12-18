@@ -38,17 +38,22 @@ async function main() {
 
   console.log('\n[1] reportLead rules');
   check('no id (a 2xx without a lead) -> no event',
-    reportLead({ leadId: undefined, form: 'contact', locale: 'en', vercelEvent: 'lead_submitted' }) === false && layer().length === 0, layer());
+    reportLead({ response: { id: undefined }, form: 'contact', locale: 'en', vercelEvent: 'lead_submitted' }) === false && layer().length === 0, layer());
   check('empty id -> no event',
-    reportLead({ leadId: '  ', form: 'contact', locale: 'en', vercelEvent: 'lead_submitted' }) === false && layer().length === 0, layer());
+    reportLead({ response: { id: '  ' }, form: 'contact', locale: 'en', vercelEvent: 'lead_submitted' }) === false && layer().length === 0, layer());
   check('filled honeypot -> no event, even with an id',
-    reportLead({ leadId: 'botid1', form: 'full', locale: 'en', honeypot: 'http://spam', vercelEvent: 'lead_submitted' }) === false && layer().length === 0, layer());
+    reportLead({ response: { id: 'botid1' }, form: 'full', locale: 'en', honeypot: 'http://spam', vercelEvent: 'lead_submitted' }) === false && layer().length === 0, layer());
   check('accepted lead -> one event',
-    reportLead({ leadId: 'abc123', form: 'quote', locale: 'en', vercelEvent: 'quote_submitted' }) === true && layer().length === 1, layer());
+    reportLead({ response: { id: 'abc123' }, form: 'quote', locale: 'en', vercelEvent: 'quote_submitted' }) === true && layer().length === 1, layer());
   check('same id again -> still one event',
-    reportLead({ leadId: 'abc123', form: 'quote', locale: 'en', vercelEvent: 'quote_submitted' }) === false && layer().length === 1, layer());
+    reportLead({ response: { id: 'abc123' }, form: 'quote', locale: 'en', vercelEvent: 'quote_submitted' }) === false && layer().length === 1, layer());
   check('a second lead -> a second event',
-    reportLead({ leadId: 'def456', form: 'callback', locale: 'ru', vercelEvent: 'lead_submitted' }) === true && layer().length === 2, layer());
+    reportLead({ response: { id: 'def456' }, form: 'callback', locale: 'ru', vercelEvent: 'lead_submitted' }) === true && layer().length === 2, layer());
+
+  check('a repeat request merged into an open lead -> no event',
+    reportLead({ response: { id: 'ghi789', repeat: true }, form: 'contact', locale: 'en', vercelEvent: 'lead_submitted' }) === false && layer().length === 2, layer());
+  check('no body at all -> no event',
+    reportLead({ response: null, form: 'contact', locale: 'en', vercelEvent: 'lead_submitted' }) === false && layer().length === 2, layer());
 
   const ev = layer()[0] ?? {};
   check('event carries the id the CRM stores as Ref ID', ev.lead_id === 'abc123', ev);

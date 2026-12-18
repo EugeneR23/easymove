@@ -4,7 +4,7 @@ import { readAllQuotes, createQuote } from '@/lib/data/quotes';
 import { calculatePricing, estimateLocalDistance, routeMode, MOVE_TYPES, LONG_DISTANCE_THRESHOLD_MILES } from '@/lib/pricing';
 import { generateId } from '@/lib/utils';
 import { sendEmail, sendTelegram, sendSMS, tgEscape, ownerEmailEnabled } from '@/lib/notify';
-import { sendToAirtable } from '@/lib/airtable';
+import { saveLead, priorLeadOrNull } from '@/lib/airtable';
 import { rateLimited, isHoneypotFilled, hasContact } from '@/lib/leadGuard';
 import { sendCustomerConfirmation, confirmationNote, customerLocale } from '@/lib/customerEmail';
 import { attributionLine, sanitizeAttribution } from '@/lib/attribution';
@@ -147,6 +147,12 @@ export async function POST(req: NextRequest) {
       assignedTo:  '',
     };
 
+    // Same customer, same phone, open lead in the last 30 days: the quote joins
+    // that row and keeps its Ref ID instead of counting as a new lead.
+    const prior = await priorLeadOrNull(quote.phone);
+    if (prior) quote.id = prior.refId;
+    const repeatTag = prior ? `REPEAT (Ref ${prior.refId}, first ${prior.createdAt.slice(0, 10)})` : '';
+
     const name = `${quote.firstName} ${quote.lastName}`.trim() || 'Unknown';
     const sourceLine = attributionLine(sanitizeAttribution(body.attribution));
     console.log(`[api/quotes] Quote built: id=${quote.id} name="${name}" total=$${pricing.total}`);
@@ -218,9 +224,9 @@ export async function POST(req: NextRequest) {
       : mode === 'custom' ? '📋 FLORIDA LONG-DISTANCE: custom quote, no automatic price'
       : null;
     const priceTag = mode === 'priced' ? `$${quote.pricing.total}` : 'not priced';
-    const subject = modeBanner
+    const subject = (repeatTag ? `${repeatTag} — ` : '') + (modeBanner
       ? `${modeBanner} — ${name} · ${quote.fromCity || '?'} → ${quote.toCity || '?'}`
-      : `🔥 New Quote — ${name} · ${quote.fromCity || '?'} → ${quote.toCity || '?'} · ${priceTag}`;
+      : `🔥 New Quote — ${name} · ${quote.fromCity || '?'} → ${quote.toCity || '?'} · ${priceTag}`);
 
     const html = `
       <div style="font-family:Arial,sans-serif;max-width:600px">
@@ -304,6 +310,7 @@ export async function POST(req: NextRequest) {
 
     // Build Telegram detail lines — only include fields the client actually filled in
     const tgLines: string[] = [
+      ...(repeatTag ? [`🔁 <b>${repeatTag}</b>`] : []),
       modeBanner ? `<b>${modeBanner}</b>` : `🔥 <b>NEW QUOTE</b>`,
       `👤 <b>${tgEscape(name)}</b>`,
       `📞 <b>${tgEscape(quote.phone) || '—'}</b>`,
@@ -354,8 +361,15 @@ export async function POST(req: NextRequest) {
     // Airtable failure still returns 500 — but only after notifications are sent.
     console.log('[api/quotes] Writing to Airtable + sending notifications in parallel...');
 
+    const repeatNote = [
+      `Repeat ${quote.createdAt.slice(0, 10)}: [quote_form]`, name, quote.phone, quote.email,
+      quote.moveType, quote.inventory.homeSize, `${quote.fromCity || '?'} -> ${quote.toCity || '?'}`,
+      quote.preferredDate ? `date ${quote.preferredDate}` : '',
+      mode === 'priced' ? `est $${quote.pricing.total}` : 'not priced',
+      (body.notes as string) || '', sourceLine ? `[${sourceLine}]` : '',
+    ].filter(Boolean).join(' ');
     const [airtableResult, tgResult, smsResult, emailResult] = await Promise.allSettled([
-      sendToAirtable({
+      saveLead({
         'Created At':      new Date(quote.createdAt).toISOString().split('T')[0],
         'Ref ID':          quote.id,
         'Source':          'quote_form',
@@ -377,7 +391,7 @@ export async function POST(req: NextRequest) {
         ...(quote.preferredDate ? { 'Job Date': quote.preferredDate } : {}),
         'Completed':       false,
         'Deposit Paid':    false,
-      }),
+      }, prior, repeatNote),
       sendTelegram(tg),
       sendSMS(
         quote.phone,
@@ -429,7 +443,9 @@ export async function POST(req: NextRequest) {
       console.warn('[api/quotes] Airtable write failed — lead captured via Telegram/email, CRM sync missed');
     }
 
-    return NextResponse.json(quote, { status: 201 });
+    // `repeat` tells the wizard not to count this as a new lead in analytics.
+    const merged = airtableResult.status === 'fulfilled' && airtableResult.value.merged;
+    return NextResponse.json(merged ? { ...quote, repeat: true } : quote, { status: 201 });
   } catch (err) {
     console.error('[api/quotes] Unexpected error:', err);
     return NextResponse.json({ error: 'Failed to create quote' }, { status: 500 });

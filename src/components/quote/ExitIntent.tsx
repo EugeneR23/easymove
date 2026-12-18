@@ -46,7 +46,7 @@ export default function ExitIntent() {
       });
       if (!res.ok) throw new Error('Failed');
       const payload = await res.json().catch(() => ({}));
-      reportLead({ leadId: payload?.id, form: 'popup', locale: 'en', vercelEvent: 'lead_submitted' });
+      reportLead({ response: payload, form: 'popup', locale: 'en', vercelEvent: 'lead_submitted' });
       setSent(true);
       setTimeout(dismiss, 3000);
     } catch {

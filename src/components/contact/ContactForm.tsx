@@ -43,7 +43,7 @@ export default function ContactForm() {
       });
       if (!res.ok) throw new Error('Failed');
       const payload = await res.json().catch(() => ({}));
-      reportLead({ leadId: payload?.id, form: 'contact', locale: 'en', honeypot: form.hp, vercelEvent: 'lead_submitted' });
+      reportLead({ response: payload, form: 'contact', locale: 'en', honeypot: form.hp, vercelEvent: 'lead_submitted' });
       setSuccess(true);
     } catch {
       setError('Something went wrong. Please call us at 786-305-1844.');
