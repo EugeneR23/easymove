@@ -1,4 +1,4 @@
-# GTM → GA4: черновик изменения (2026-12-18, не опубликовано)
+# GTM → GA4 и Ads: изменение к публикации (2026-12-18, решение Евгения, публикует он сам)
 
 ## Что найдено
 
@@ -29,23 +29,51 @@ dataLayer.push({
 })
 ```
 
-Только после 2xx с `id`, не для заполненного honeypot, один раз на `lead_id`.
+Только после 2xx с `id`, не для заполненного honeypot, не для повторной заявки
+(сервер ответил `repeat: true`), один раз на `lead_id`.
 Имени, телефона, почты, адреса, текста сообщения в событии нет.
 
-## Что сделать в GTM (владельцу, вручную)
+## Что сделать в GTM и Ads (Евгению, вручную)
 
-1. Admin → Import Container → файл `ga4-generate-lead.json` → рабочая область
-   **новая** → **Merge** → **Rename conflicting**. Добавятся: Google tag
-   `G-TLER4CW41D` на Initialization – All Pages; тег GA4 Event
-   `generate_lead` с четырьмя параметрами; триггер Custom Event
-   `generate_lead`; четыре переменные Data Layer.
-2. Рекомендация, не в файле: у тега Google Ads Conversion заменить триггер
-   `gtm.formSubmit` (All Forms) на `CE — generate_lead`. Сейчас конверсия
-   засчитывается и на отказе 502/429, и на боте, и на любой форме сайта.
-   Это меняет учёт конверсий в Ads — решение владельца.
-3. Preview (Tag Assistant) на **локальной сборке или preview-деплое**, не на
-   проде: отправить форму с подменённым ответом — `generate_lead` один раз,
-   на 502/429 — ни одного. Публиковать только после этого.
+Решение Евгения 2026-12-18 («Все три»): опубликовать и перевести конверсию Ads
+на `generate_lead`. У Claude нет доступа на запись ни в GTM, ни в Ads (ключи
+SearchOps только на чтение), поэтому каждый шаг ниже — клик Евгения под его
+Google-аккаунтом.
+
+**Почему триггер пока шире, чем `generate_lead`.** Пока ветка
+`fix/lead-tracking-cost-miami` не задеплоена, живой сайт шлёт `lead_submitted`
+и `quote_submitted`. Если перевести Ads только на `generate_lead` до деплоя,
+конверсии станут нулём. Триггер в файле ловит все три имени; тег GA4 всегда
+шлёт событие с именем `generate_lead`. После деплоя триггер сужается (шаг 7).
+
+1. tagmanager.google.com → контейнер `GTM-K7PHS2LP` → **Admin** →
+   **Import Container** → файл `docs/gtm/ga4-generate-lead.json` → Workspace:
+   **New** (имя `GA4 generate_lead`) → **Merge** → **Rename conflicting tags,
+   triggers, and variables** → Confirm. Добавятся: Google tag `G-TLER4CW41D`
+   (Initialization – All Pages), тег GA4 Event `generate_lead`, триггер
+   `CE — lead (generate_lead + old names until deploy)`, четыре переменные
+   Data Layer.
+2. **Tags** → тег конверсии Google Ads (Conversion ID `11433063687`, label
+   `eEfhCLqmh-AbEIfq2ssq`) → **Triggering**: убрать триггер Form Submission
+   (All Forms), добавить `CE — lead (generate_lead + old names until deploy)`.
+   В том же теге поле **Transaction ID** = `{{DLV - lead_id}}`: Ads не
+   засчитает один `lead_id` дважды. Save.
+3. **Preview** → адрес `https://easy-move-florida.com`. Только смотреть, форму
+   на проде не отправлять. В Tag Assistant: на загрузке сработал Google tag
+   `G-TLER4CW41D`; тег Ads на загрузке не сработал.
+4. **Submit** → Version name `GA4 + Ads on lead event` → **Publish**.
+5. Google Ads → Goals → Conversions → эту конверсию: Count = **One**, если там
+   стоит Every. Повторные заявки сайт теперь сливает в одну строку CRM, и
+   считать их отдельными конверсиями незачем.
+6. Проверка после публикации без настоящей заявки: через 24–48 часов в GA4
+   Realtime/Reports появляются `page_view` и `session_start` (сейчас ноль).
+   Первая настоящая заявка покажет `generate_lead` в DebugView/Events.
+7. **После деплоя ветки:** триггер `CE — lead…` → условие `Event` → `equals`
+   `generate_lead` (убрать regex), переименовать в `CE — generate_lead`,
+   Submit → Publish. Иначе после деплоя бот с honeypot снова не отличим: старые
+   имена шлёт только старый код, но лишний вход в триггере лучше закрыть.
+
+Откат: Admin → Versions → версия 7 → Publish.
 
 ## Что сделать в GA4 (владельцу)
 

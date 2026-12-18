@@ -65,14 +65,14 @@
         "accountId": "0",
         "containerId": "0",
         "triggerId": "903",
-        "name": "CE — generate_lead",
+        "name": "CE — lead (generate_lead + old names until deploy)",
         "type": "CUSTOM_EVENT",
         "customEventFilter": [
           {
-            "type": "EQUALS",
+            "type": "MATCH_REGEX",
             "parameter": [
               { "type": "TEMPLATE", "key": "arg0", "value": "{{_event}}" },
-              { "type": "TEMPLATE", "key": "arg1", "value": "generate_lead" }
+              { "type": "TEMPLATE", "key": "arg1", "value": "^(generate_lead|lead_submitted|quote_submitted)$" }
             ]
           }
         ]
