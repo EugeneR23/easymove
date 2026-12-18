@@ -6,7 +6,8 @@ import CTABanner from '@/components/home/CTABanner';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import Button from '@/components/ui/Button';
 import { Phone, CheckCircle, X } from 'lucide-react';
-import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice } from '@/lib/pricing';
+import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice, holidayActive } from '@/lib/pricing';
+import { bandCrew, bandHours, bandRange, holidayCopy } from '@/lib/pricingCopy';
 import { alternatesFor } from '@/lib/seo/routes';
 import { lastModified } from '@/lib/seo/lastmod';
 import { ogCard } from '@/lib/seo/og';
@@ -17,10 +18,14 @@ const siteUrl = 'https://www.easy-move-florida.com';
 // This URL was live and indexed before the 2026-07-30 rewrite. The H1 is kept
 // verbatim. GSC 2026-12-05: position 11, 242 impressions, no clicks, so the title
 // now carries the all-in minimum from the rate card while keeping its words.
+// GSC 2026-11-17..12-14: 341 impressions, 0 clicks, position 11.5, for "miami
+// moving rates", "miami moving cost", "price for movers in miami" and "miami
+// moving company hourly rate". Title and description lead with those words and
+// the hourly rate; every figure is still from pricing.ts.
 export const metadata: Metadata = {
-  title: { absolute: `Movers Cost in Miami: 2026 Prices from $${minInvoice(2)} | Easy Move Florida` },
+  title: { absolute: `Miami Moving Cost 2026: Movers $${HOURLY_RATE[2]}/hr, from $${minInvoice(2)} | Easy Move Florida` },
   description:
-    'Easy Move Florida in Miami: $129/hr for 2 movers, $179/hr for 3, 3-hour minimum + truck at the crew rate. A 1-bedroom runs $516–$774 all-in. Full 2026 breakdown.',
+    `Miami moving rates: 2 movers $${HOURLY_RATE[2]}/hr, 3 movers $${HOURLY_RATE[3]}/hr, ${MIN_HOURS}-hour minimum plus the truck at the crew rate. A 1-bedroom runs ${bandRange('1br')} all-in. Get a moving estimate.`,
   alternates: alternatesFor('moving-cost-miami', 'en'),
   openGraph: {
     type: 'article',
@@ -42,13 +47,22 @@ const MIN_INVOICE = minInvoice(2);
 //   Studio  3–4h × $129 + $129   1BR  3–5h × $129 + $129
 //   2BR     4h × $129 + $129  →  6h × $179 + $179
 //   3BR     6–8h × $179 + $179   4+   8–12h × $179 + $179
-const TOTALS = [
-  { size: 'Studio',        hours: '3–4 hours',  crew: '2 movers',   total: '$516–$645' },
-  { size: '1 bedroom',     hours: '3–5 hours',  crew: '2 movers',   total: '$516–$774' },
-  { size: '2 bedrooms',    hours: '4–6 hours',  crew: '2–3 movers', total: '$645–$1,253' },
-  { size: '3 bedrooms',    hours: '6–8 hours',  crew: '3 movers',   total: '$1,253–$1,611' },
-  { size: '4+ bedrooms',   hours: '8–12 hours', crew: '3–4 movers', total: '$1,611–$2,327+' },
-];
+// Since 2026-12-18 the rows come from pricingCopy's bands, the same ones /pricing
+// and the city pages print (pinned in scripts/pricing.test.ts [12]). The 4+ row
+// used to say "3–4 movers" here and "3 movers" on /pricing.
+const TOTALS = ([
+  ['studio', 'Studio'], ['1br', '1 bedroom'], ['2br', '2 bedrooms'], ['3br', '3 bedrooms'], ['4br', '4+ bedrooms'],
+] as const).map(([key, size]) => ({
+  size,
+  hours: `${bandHours(key)} hours`,
+  crew: `${bandCrew(key)} movers`,
+  total: bandRange(key),
+}));
+
+// The holiday offer, worded and dated by the owner (pricing.ts HOLIDAY_SPECIAL,
+// pricingCopy holidayCopy). Read at build time: a build after the booking
+// deadline leaves it out, so the page needs a rebuild after January 15.
+const HOLIDAY = holidayActive() ? holidayCopy('en') : null;
 
 const HIDDEN_FEES = [
   { fee: 'Fuel surcharge', us: false, note: 'Fuel, tolls and mileage are inside the truck fee.' },
@@ -68,11 +82,11 @@ const FAQS = [
   },
   {
     q: 'How much does moving a 1-bedroom apartment cost in Miami?',
-    a: `A 1-bedroom typically takes 3 to 5 hours with two movers, which works out to $516–$774 all-in: hours × $${HOURLY_RATE[2]} plus the $${TRUCK_FEE[2]} truck fee. A Brickell or Edgewater high-rise sits at the upper end because the freight elevator window controls the pace; a ground-floor walk-up with parking at the door lands at the lower end.`,
+    a: `A 1-bedroom typically takes 3 to 5 hours with two movers, which works out to ${bandRange('1br')} all-in: hours × $${HOURLY_RATE[2]} plus the $${TRUCK_FEE[2]} truck fee. A Brickell or Edgewater high-rise sits at the upper end because the freight elevator window controls the pace; a ground-floor walk-up with parking at the door lands at the lower end.`,
   },
   {
     q: 'What is the cheapest a Miami move can cost?',
-    a: `Our regular minimum is $${MIN_INVOICE}. That is the ${MIN_HOURS}-hour minimum with two movers ($${MIN_HOURS * HOURLY_RATE[2]}) plus the $${TRUCK_FEE[2]} truck fee. Ask whether a promotion applies to your move.`,
+    a: `Our regular minimum is $${MIN_INVOICE}. That is the ${MIN_HOURS}-hour minimum with two movers ($${MIN_HOURS * HOURLY_RATE[2]}) plus the $${TRUCK_FEE[2]} truck fee.${HOLIDAY ? ` ${HOLIDAY.title} ${HOLIDAY.crew} ${HOLIDAY.bookBy} ${HOLIDAY.after} ${HOLIDAY.extras} ${HOLIDAY.crewOnly}` : ''}`,
   },
   {
     q: 'What hidden fees do moving companies add in Miami?',
@@ -166,16 +180,24 @@ export default function MovingCostMiamiPage() {
               Movers in Miami cost <strong className="text-white">${HOURLY_RATE[2]} per hour for a crew of two</strong> or{' '}
               <strong className="text-white">${HOURLY_RATE[3]} per hour for a crew of three</strong>, with a {MIN_HOURS}-hour
               minimum, plus <strong className="text-white">a truck fee per day that matches the crew rate</strong> — ${TRUCK_FEE[2]} with two movers, ${TRUCK_FEE[3]} with three. That makes the
-              regular minimum ${MIN_INVOICE}. A 1-bedroom apartment typically lands at $516–$774 all-in and a
-              2-bedroom at $645–$1,253.
+              regular minimum ${MIN_INVOICE}. A 1-bedroom apartment typically lands at {bandRange('1br')} all-in and a
+              2-bedroom at {bandRange('2br')}.
             </p>
+            {HOLIDAY && (
+              <div className="border border-gold/40 px-4 py-3 mb-4">
+                <p className="text-white font-semibold">{HOLIDAY.title} {HOLIDAY.crew} {HOLIDAY.bookBy}</p>
+                <p className="text-gray-400 text-sm leading-relaxed mt-1">
+                  {HOLIDAY.after} {HOLIDAY.extras} {HOLIDAY.crewOnly} {HOLIDAY.bigger}
+                </p>
+              </div>
+            )}
             <p className="text-gray-400 leading-relaxed mb-8">
               Those are our published rates, verified July 30, 2026. Below: what drives the hour count in Miami buildings,
               which fees other movers add that we do not, and how to get a number you can rely on.
             </p>
             <div className="flex flex-col sm:flex-row gap-3">
               <Link href="/quote">
-                <Button size="lg" variant="primary">Get a Written Estimate</Button>
+                <Button size="lg" variant="primary">Get a moving estimate</Button>
               </Link>
               <a href="tel:+17863051844">
                 <Button size="lg" variant="ghost" className="inline-flex items-center gap-2 text-white border-white/20">

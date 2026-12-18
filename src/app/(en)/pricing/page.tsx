@@ -239,7 +239,8 @@ export default function PricingPage() {
             <HolidaySpecial className="mx-auto text-left mb-6" />
             <p className="text-gray-400 text-sm leading-relaxed max-w-2xl mx-auto mb-8">
               The rate is locked before we start and never changes on move day. No fuel surcharge, no weekend surcharge, nothing on the invoice you didn&rsquo;t approve first.{' '}
-              <Link href="/moving-cost" className="text-gold underline">See worked examples by route</Link>.
+              <Link href="/moving-cost" className="text-gold underline">See worked examples by route</Link>{' '}
+              or <Link href="/moving-cost-miami" className="text-gold underline">what movers cost in Miami</Link>.
             </p>
             <div className="flex flex-col sm:flex-row gap-3 justify-center">
               <Link href="/quote">

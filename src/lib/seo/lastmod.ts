@@ -31,6 +31,7 @@ export const CONTENT_FLOOR = '2026-11-09';
 
 /** Served path to YYYY-MM-DD, only for pages changed after the floor. */
 export const NEWER: Record<string, string> = {
+  '/moving-cost-miami': '2026-12-18',
   // Index of the worked cost examples, first published 2026-12-03. The route pages
   // themselves are dated by ROUTE_EXAMPLES_UPDATED, as blog posts are by updatedAt.
   // Russian twin added 2026-12-04, and the English index gained its hreflang pair.
