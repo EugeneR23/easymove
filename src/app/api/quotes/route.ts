@@ -3,7 +3,7 @@ import { unauthorizedUnlessAdmin } from '@/lib/auth';
 import { readAllQuotes, createQuote } from '@/lib/data/quotes';
 import { calculatePricing, estimateLocalDistance, routeMode, MOVE_TYPES, LONG_DISTANCE_THRESHOLD_MILES } from '@/lib/pricing';
 import { generateId } from '@/lib/utils';
-import { sendEmail, sendTelegram, sendSMS, tgEscape, ownerEmailEnabled } from '@/lib/notify';
+import { sendEmail, sendTelegram, sendSMS, tgEscape, ownerEmailEnabled, type SmsResult } from '@/lib/notify';
 import { saveLead, priorLeadOrNull } from '@/lib/airtable';
 import { rateLimited, isHoneypotFilled, hasContact } from '@/lib/leadGuard';
 import { sendCustomerConfirmation, confirmationNote, customerLocale } from '@/lib/customerEmail';
@@ -159,7 +159,8 @@ export async function POST(req: NextRequest) {
 
     // Customer confirmation before the owner alert, so the alert can say
     // whether the customer heard back.
-    const confirmation = await sendCustomerConfirmation(quote.email, {
+    // A repeat gets no second confirmation email or SMS (Eugene, 2026-12-18).
+    const confirmation = prior ? null : await sendCustomerConfirmation(quote.email, {
       locale,
       firstName: quote.firstName,
       ref: quote.id,
@@ -169,7 +170,7 @@ export async function POST(req: NextRequest) {
         ? { total: pricing.total, crewSize: pricing.crewSize, estimatedHours: pricing.estimatedHours }
         : undefined,
     });
-    status.customerEmail = confirmation.sent;
+    status.customerEmail = confirmation?.sent ?? false;
     const confirmationLine = confirmationNote(confirmation);
 
     // ── 3. Local /tmp storage (best-effort cache — not primary, never blocks) ─
@@ -393,7 +394,7 @@ export async function POST(req: NextRequest) {
         'Deposit Paid':    false,
       }, prior, repeatNote),
       sendTelegram(tg),
-      sendSMS(
+      prior ? Promise.resolve<SmsResult>({ sent: false, reason: 'repeat' }) : sendSMS(
         quote.phone,
         `Hi ${quote.firstName || 'there'}! This is Evgenii from Easy Move Florida. Thank you for your request — we're reviewing it now and will contact you shortly with your confirmed quote. Feel free to call or text me directly: 786-305-1844. Reply STOP to opt out.`,
       ),

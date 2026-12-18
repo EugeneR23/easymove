@@ -95,6 +95,8 @@ async function main() {
     check(`${route} looks up the phone before writing`, /priorLeadOrNull\(/.test(src), null);
     check(`${route} writes through saveLead, never sendToAirtable directly`, /saveLead\(/.test(src) && !/sendToAirtable\(/.test(src), null);
     check(`${route} answers repeat: true on a merge`, /repeat: true/.test(src), null);
+    check(`${route} sends a repeat no second confirmation email`, /prior \? null : await sendCustomerConfirmation\(/.test(src), null);
+    check(`${route} sends a repeat no second SMS`, /prior \? Promise\.resolve<SmsResult>\(\{ sent: false, reason: 'repeat' \}\) : sendSMS\(/.test(src), null);
     check(`${route} keeps the 502 for a lead that reached no one`,
       /!status\.airtable && !status\.telegram && !status\.email[\s\S]{0,400}status: 502/.test(src), null);
   }

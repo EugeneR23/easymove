@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { unauthorizedUnlessAdmin } from '@/lib/auth';
 import { readAllLeads, createLead } from '@/lib/data/leads';
 import { generateId } from '@/lib/utils';
-import { sendEmail, sendTelegram, sendSMS, tgEscape, ownerEmailEnabled } from '@/lib/notify';
+import { sendEmail, sendTelegram, sendSMS, tgEscape, ownerEmailEnabled, type SmsResult } from '@/lib/notify';
 import { saveLead, priorLeadOrNull, normalizeSource } from '@/lib/airtable';
 import { rateLimited, isHoneypotFilled, hasContact } from '@/lib/leadGuard';
 import { sendCustomerConfirmation, confirmationNote, customerLocale } from '@/lib/customerEmail';
@@ -126,10 +126,11 @@ export async function POST(req: NextRequest) {
 
     // ── 4. Customer confirmation first, so the owner's alert can say whether
     //       the customer heard back.
-    const confirmation = await sendCustomerConfirmation(lead.email, {
+    // A repeat gets no second confirmation email or SMS (Eugene, 2026-12-18).
+    const confirmation = prior ? null : await sendCustomerConfirmation(lead.email, {
       locale, firstName: lead.firstName, ref: lead.id,
     });
-    status.customerEmail = confirmation.sent;
+    status.customerEmail = confirmation?.sent ?? false;
     const confirmationLine = confirmationNote(confirmation);
 
     // ── 5. Owner notification content ─────────────────────────────────────────
@@ -204,7 +205,7 @@ export async function POST(req: NextRequest) {
         'Deposit Paid': false,
       }, prior, repeatNote),
       sendTelegram(tg),
-      sendSMS(
+      prior ? Promise.resolve<SmsResult>({ sent: false, reason: 'repeat' }) : sendSMS(
         lead.phone,
         'Thanks for contacting Easy Move Florida. We received your request and will reach out shortly with your confirmed quote. Reply STOP to opt out.',
       ),

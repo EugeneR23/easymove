@@ -140,7 +140,9 @@ export async function sendCustomerConfirmation(to: string | undefined, input: Co
 }
 
 /** One line for the owner: did the customer hear back automatically? */
-export function confirmationNote(r: CustomerEmailResult): string {
+export function confirmationNote(r: CustomerEmailResult | null): string {
+  // null: a repeat request; the customer was confirmed the first time.
+  if (!r) return 'Repeat request: customer already got a confirmation, not sent again';
   if (r.sent) return 'Customer got an automatic confirmation email';
   if (r.reason === 'no-recipient') return 'No customer email given — call them';
   if (r.reason === 'sender-not-verified') return 'Customer confirmation NOT sent: Resend domain not verified yet — call them';

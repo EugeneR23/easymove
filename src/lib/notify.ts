@@ -119,7 +119,9 @@ function normalizePhone(phone: string): string {
  */
 export type SmsResult =
   | { sent: true }
-  | { sent: false; reason: 'not-configured' | 'no-recipient' | 'failed'; detail?: string };
+  // 'repeat': a repeat request merged into an open lead; the customer already
+  // got this SMS for it (Eugene, 2026-12-18: do not send twice).
+  | { sent: false; reason: 'not-configured' | 'no-recipient' | 'failed' | 'repeat'; detail?: string };
 
 /**
  * Send an SMS to the customer via Twilio.
