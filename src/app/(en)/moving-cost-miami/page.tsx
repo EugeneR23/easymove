@@ -25,7 +25,7 @@ const siteUrl = 'https://www.easy-move-florida.com';
 export const metadata: Metadata = {
   title: { absolute: `Miami Moving Cost 2026: Movers $${HOURLY_RATE[2]}/hr, from $${minInvoice(2)} | Easy Move Florida` },
   description:
-    `Miami moving rates: 2 movers $${HOURLY_RATE[2]}/hr, 3 movers $${HOURLY_RATE[3]}/hr, ${MIN_HOURS}-hour minimum plus the truck at the crew rate. A 1-bedroom runs ${bandRange('1br')} all-in. Get a moving estimate.`,
+    `Miami moving rates: 2 movers $${HOURLY_RATE[2]}/hr, 3 movers $${HOURLY_RATE[3]}/hr, ${MIN_HOURS}-hour minimum + truck at the crew rate. 1-bedroom: ${bandRange('1br')} all-in. Get a moving estimate.`,
   alternates: alternatesFor('moving-cost-miami', 'en'),
   openGraph: {
     type: 'article',
@@ -176,6 +176,12 @@ export default function MovingCostMiamiPage() {
             <h1 className="font-display text-3xl md:text-5xl font-bold text-white leading-tight mb-6">
               How Much Do Movers Cost in Miami? (2026 Prices)
             </h1>
+            {/* On a 375 px screen the rate paragraph pushes the button row
+                below the fold (measured at 1024 px), so phones get the
+                estimate button right under the heading as well. */}
+            <Link href="/quote" className="sm:hidden block mb-6">
+              <Button size="lg" variant="primary" className="w-full">Get a moving estimate</Button>
+            </Link>
             <p className="text-gray-200 text-lg leading-relaxed mb-4">
               Movers in Miami cost <strong className="text-white">${HOURLY_RATE[2]} per hour for a crew of two</strong> or{' '}
               <strong className="text-white">${HOURLY_RATE[3]} per hour for a crew of three</strong>, with a {MIN_HOURS}-hour
