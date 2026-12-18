@@ -13,7 +13,7 @@ import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import CTABanner from '@/components/home/CTABanner';
 import HolidaySpecial from '@/components/home/HolidaySpecial';
 import FAQSection from '@/components/home/FAQSection';
-import { localStartingPrice, packingStartingPrice, startingHours, crewOptions, effectiveCrew, HOURLY_RATE, PACKING_HOURLY_RATE } from '@/lib/pricing';
+import { localStartingPrice, holidayStartingPrice, packingStartingPrice, startingHours, crewOptions, effectiveCrew, HOURLY_RATE, PACKING_HOURLY_RATE, TRUCK_FEE, HOLIDAY_SPECIAL } from '@/lib/pricing';
 import { replyPromise, sameDayCopy, RESPONSE } from '@/lib/data/policies';
 import { GOOGLE_REVIEWS } from '@/lib/data/googleReviews';
 import QuickLeadForm from '@/components/forms/QuickLeadForm';
@@ -83,8 +83,12 @@ export default function RuHomePage() {
 
   const showSizeGrid = moveType === 'local' || moveType === 'packing-only';
   const sizeHours = homeSize ? startingHours(homeSize, moveType === 'packing-only') : null;
+  // Holiday special, same as the English calculator (owner, 2026-12-18: the RU
+  // calculator still showed the regular $516 floor while the offer was $499).
+  const fromLocal = (size: HomeSize, c: CrewSize) => holidayStartingPrice(size, c) ?? localStartingPrice(size, c);
+  const holidayPrice = homeSize && moveType === 'local' ? holidayStartingPrice(homeSize, crew) : null;
   const price =
-    homeSize && moveType === 'local' ? localStartingPrice(homeSize, crew)
+    homeSize && moveType === 'local' ? fromLocal(homeSize, crew)
       : homeSize && moveType === 'packing-only' ? packingPrice(homeSize, crew)
         : null;
 
@@ -194,7 +198,7 @@ export default function RuHomePage() {
                         <p className="text-charcoal text-[11px] font-semibold uppercase tracking-wider mb-2">Размер жилья</p>
                         <div className="grid grid-cols-3 gap-1.5 mb-5">
                           {SIZES.map(s => {
-                            const sp = moveType === 'local' ? localStartingPrice(s.value, crew) : packingPrice(s.value, crew);
+                            const sp = moveType === 'local' ? fromLocal(s.value, crew) : packingPrice(s.value, crew);
                             return (
                               <button key={s.value} onClick={() => { setHomeSize(s.value); setCrew((c) => effectiveCrew(s.value, c)); }}
                                 className={`py-2.5 px-2 text-center border transition-all duration-150 ${homeSize === s.value ? 'border-gold bg-gold text-charcoal' : 'border-gray-200 text-gray-500 hover:border-gold/40 hover:bg-gold/5'}`}
@@ -211,7 +215,7 @@ export default function RuHomePage() {
                     {homeSize && showSizeGrid && (
                       <div className="grid grid-cols-2 gap-1.5 mb-5">
                         {crewOptions(homeSize).map(c => {
-                          const cp = moveType === 'local' ? localStartingPrice(homeSize, c) : packingPrice(homeSize, c);
+                          const cp = moveType === 'local' ? fromLocal(homeSize, c) : packingPrice(homeSize, c);
                           return (
                             <button key={c} onClick={() => setCrew(c)}
                               className={`py-3 text-center border transition-all duration-150 ${crew === c ? 'border-gold bg-gold/10' : 'border-gray-200 hover:border-gold/40'}`}
@@ -228,9 +232,14 @@ export default function RuHomePage() {
                       <div className="bg-charcoal p-5 text-center mb-5 relative overflow-hidden">
                         <div className="absolute inset-0 grain-overlay opacity-50" />
                         <div className="relative">
-                          <p className="text-gold text-[10px] uppercase tracking-[0.2em] font-semibold mb-1">Стоимость от</p>
+                          <p className="text-gold text-[10px] uppercase tracking-[0.2em] font-semibold mb-1">{holidayPrice !== null ? 'Праздничная цена' : 'Стоимость от'}</p>
                           <p className="font-display text-4xl font-bold text-white mb-1">{formatCurrency(price)}</p>
-                          <p className="text-gray-400 text-xs">{sizeHours} ч · {crew} {moveType === 'packing-only' ? 'упаковщ.' : 'мувера'}{moveType === 'local' ? ' · сумма с траком' : ''}</p>
+                          <p className="text-gray-400 text-xs">{sizeHours} ч · {crew} {moveType === 'packing-only' ? 'упаковщ.' : 'мувера'}{moveType === 'local' ? (holidayPrice !== null ? ' · трак включён' : ` · с траком $${TRUCK_FEE[crew]}`) : ''}</p>
+                          {holidayPrice !== null && homeSize && (
+                            <p className="text-gray-400 text-xs mt-1">
+                              {HOLIDAY_SPECIAL.until.ru} · дальше ${HOURLY_RATE[HOLIDAY_SPECIAL.crew]}/час шагами по 15 мин · обычная цена {formatCurrency(localStartingPrice(homeSize, crew))}
+                            </p>
+                          )}
                         </div>
                       </div>
                     )}
