@@ -8,7 +8,7 @@ import { calculatePricing, normalizeMoveType, normalizeCrewSize, HOURLY_RATE } f
 import { GOOGLE_REVIEWS } from '@/lib/data/googleReviews';
 import { hoursLine } from '@/lib/data/hours';
 import { HONEYPOT_FIELD } from '@/lib/leadGuard';
-import { track } from '@vercel/analytics';
+import { reportLead } from '@/lib/leadEvent';
 import { readAttribution } from '@/lib/attribution';
 import { trackCase, lastCase } from '@/lib/caseEvents';
 import Step1MoveType from './Step1_MoveType';
@@ -496,18 +496,11 @@ export default function QuoteWizard() {
         console.log(tag, 'SUCCESS — triggering QuoteSummary');
         setSubmittedQuote(payload);
         try {
-          /* eslint-disable */
-          const w = window as unknown as Record<string, unknown>;
-          w['dataLayer'] = (w['dataLayer'] as unknown[]) || [];
-          (w['dataLayer'] as unknown[]).push({
-            event: 'quote_submitted',
-            move_type: data.moveType,
-            home_size: data.inventory.homeSize,
+          reportLead({
+            leadId: payload?.id, form: 'quote', locale: 'en', honeypot: data[HONEYPOT_FIELD],
+            vercelEvent: 'quote_submitted',
+            vercelProps: { move_type: data.moveType, home_size: data.inventory.homeSize ?? '' },
           });
-          /* eslint-enable */
-          // Vercel Analytics too. This event reached only the dataLayer, so a
-          // submitted quote was invisible whenever GTM had not loaded.
-          track('quote_submitted', { move_type: data.moveType, home_size: data.inventory.homeSize ?? '' });
           const viewedCase = lastCase();
           if (viewedCase) trackCase('case_study_form_submit', { slug: viewedCase, form: 'quote' });
         } catch {}

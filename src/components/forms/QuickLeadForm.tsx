@@ -1,6 +1,6 @@
 'use client';
 import { useState, useEffect } from 'react';
-import { track } from '@vercel/analytics';
+import { reportLead } from '@/lib/leadEvent';
 import { CheckCircle, Phone, AlertCircle } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { replyPromise } from '@/lib/data/policies';
@@ -143,17 +143,12 @@ export default function QuickLeadForm({
           [HONEYPOT_FIELD]: form.hp,
         }),
       });
+      const payload = await res.json().catch(() => ({}));
       if (!res.ok) {
-        const payload = await res.json().catch(() => ({}));
         throw new Error(typeof payload?.error === 'string' ? payload.error : `HTTP ${res.status}`);
       }
       setState('ok');
-      try {
-        const w = window as unknown as { dataLayer?: unknown[] };
-        w.dataLayer = w.dataLayer || [];
-        w.dataLayer.push({ event: 'lead_submitted', form: variant, locale });
-        track('lead_submitted', { form: variant, locale });
-      } catch { /* analytics never blocks a lead */ }
+      reportLead({ leadId: payload?.id, form: variant, locale, honeypot: form.hp, vercelEvent: 'lead_submitted' });
     } catch (err) {
       console.error('[QuickLeadForm] submit failed:', err);
       setError(t.failed);

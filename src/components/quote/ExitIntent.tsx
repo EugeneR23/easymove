@@ -1,6 +1,7 @@
 'use client';
 import { replyPromise } from '@/lib/data/policies';
 import { readAttribution } from '@/lib/attribution';
+import { reportLead } from '@/lib/leadEvent';
 import { useState, useEffect, useRef } from 'react';
 import { X, Phone } from 'lucide-react';
 
@@ -44,6 +45,8 @@ export default function ExitIntent() {
         body: JSON.stringify({ phone: phone.trim(), source: 'popup', attribution: readAttribution(), createdAt: new Date().toISOString() }),
       });
       if (!res.ok) throw new Error('Failed');
+      const payload = await res.json().catch(() => ({}));
+      reportLead({ leadId: payload?.id, form: 'popup', locale: 'en', vercelEvent: 'lead_submitted' });
       setSent(true);
       setTimeout(dismiss, 3000);
     } catch {

@@ -8,7 +8,7 @@ import Link from 'next/link';
 import { replyPromise } from '@/lib/data/policies';
 import HoneypotField from '@/components/ui/HoneypotField';
 import { HONEYPOT_FIELD } from '@/lib/leadGuard';
-import { track } from '@vercel/analytics';
+import { reportLead } from '@/lib/leadEvent';
 import { readAttribution } from '@/lib/attribution';
 
 export default function ContactForm() {
@@ -42,13 +42,8 @@ export default function ContactForm() {
         }),
       });
       if (!res.ok) throw new Error('Failed');
-      try {
-        const w = window as unknown as { dataLayer?: unknown[] };
-        w.dataLayer = w.dataLayer || [];
-        w.dataLayer.push({ event: 'lead_submitted', form: 'contact', locale: 'en' });
-        // Vercel Analytics too, so the count does not depend on GTM loading.
-        track('lead_submitted', { form: 'contact', locale: 'en' });
-      } catch { /* analytics never blocks a lead */ }
+      const payload = await res.json().catch(() => ({}));
+      reportLead({ leadId: payload?.id, form: 'contact', locale: 'en', honeypot: form.hp, vercelEvent: 'lead_submitted' });
       setSuccess(true);
     } catch {
       setError('Something went wrong. Please call us at 786-305-1844.');
