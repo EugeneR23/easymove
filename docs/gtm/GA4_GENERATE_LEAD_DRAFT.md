@@ -1,5 +1,27 @@
 # GTM → GA4 и Ads: изменение к публикации (2026-12-18, решение Евгения, публикует он сам)
 
+## Итог 2026-12-18: новый контейнер GTM-NXM8CTS5
+
+Старый контейнер `GTM-K7PHS2LP` не нашёлся ни в одном доступном аккаунте
+(e9639940431@gmail.com видит только Orium; Google Ads и ресурс GA4 Easy Move
+принадлежат etbcompanyllc24@gmail.com). Евгений: «создай». Сделано:
+
+- Аккаунт GTM «Easy Move Florida» (6439052249), контейнер `easy-move-florida.com`,
+  **GTM-NXM8CTS5**, владелец e9639940431@gmail.com. Содержимое импортировано из
+  `docs/gtm/easymove-container.json` и опубликовано как версия 2.
+- Перенесено из старой версии 7 один в один: Google tag `AW-11433063687`
+  (Initialization), Conversion Linker (url passthrough), Clarity `w1nh5qwlya`
+  (Custom HTML вместо шаблона галереи, тот же скрипт).
+- Новое: Google tag `G-TLER4CW41D`, событие GA4 `generate_lead` с четырьмя
+  параметрами, конверсия Ads `eEfhCLqmh-AbEIfq2ssq` на `generate_lead` с
+  Transaction ID = `lead_id` вместо «любой отправки формы».
+- Сайт переключён на `GTM-NXM8CTS5`. Старый контейнер больше не грузится.
+
+Остаётся владельцу аккаунта etbcompanyllc24@gmail.com: в GA4 отметить
+`generate_lead` как key event; в Ads у конверсии Count = One.
+Шаги ниже относятся к старому контейнеру и сохранены как история.
+
+
 ## Что найдено
 
 - Опубликованный контейнер `GTM-K7PHS2LP`, версия 7 (публичный `gtm.js`,

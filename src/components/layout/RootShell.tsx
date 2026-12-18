@@ -389,7 +389,7 @@ export default function RootShell({
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe
-            src="https://www.googletagmanager.com/ns.html?id=GTM-K7PHS2LP"
+            src="https://www.googletagmanager.com/ns.html?id=GTM-NXM8CTS5"
             height="0"
             width="0"
             style={{ display: 'none', visibility: 'hidden' }}

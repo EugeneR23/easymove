@@ -20,7 +20,7 @@ import { useEffect } from 'react';
  * and sits far enough out that it does not re-enter the performance budget.
  */
 const IDLE_MS = 8000;
-const GTM_ID = 'GTM-K7PHS2LP';
+const GTM_ID = 'GTM-NXM8CTS5';
 const EVENTS = ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'] as const;
 
 declare global {
