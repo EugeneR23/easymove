@@ -7,6 +7,8 @@ import ExitIntent from '@/components/quote/ExitIntent';
 import { Shield, Clock, Phone, Star } from 'lucide-react';
 import { alternatesFor } from '@/lib/seo/routes';
 import { ogCard } from '@/lib/seo/og';
+import { GOOGLE_REVIEWS } from '@/lib/data/googleReviews';
+import { hoursLine } from '@/lib/data/hours';
 
 export const metadata: Metadata = {
   title: { absolute: 'Get a Free Moving Estimate in South Florida — Easy Move Florida' },
@@ -32,8 +34,11 @@ const TRUST_POINTS = [
   { icon: Shield, text: 'No hidden fees' },
   { icon: Star,   text: `${THUMBTACK.rating} from ${THUMBTACK.reviewCount} verified Thumbtack reviews` },
   { icon: Phone,  text: 'Direct communication — speak with the person handling your move' },
-  { icon: Clock,  text: 'Fast scheduling · Call or text: 786-305-1844' },
+  { icon: Clock,  text: `Fast scheduling · Call or text: 786-305-1844 · ${hoursLine('en', 'short')}` },
 ];
+
+// A real Google review, word for word. An invented one stood here until 2026-10-11.
+const REVIEW = GOOGLE_REVIEWS.find((r) => r.name === 'Owen Parker') ?? GOOGLE_REVIEWS[0];
 
 export default function QuotePage() {
   return (
@@ -62,6 +67,10 @@ export default function QuotePage() {
               </div>
             ))}
           </div>
+          <figure className="mt-8 max-w-xl mx-auto text-center text-navy">
+            <blockquote className="text-base leading-relaxed">&ldquo;{REVIEW.text}&rdquo;</blockquote>
+            <figcaption className="mt-2 text-sm text-gray-600">{REVIEW.name} · Google review</figcaption>
+          </figure>
         </div>
 
         <ExitIntent />

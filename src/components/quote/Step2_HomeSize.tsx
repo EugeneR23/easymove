@@ -38,7 +38,7 @@ function Tile({ label, sub, selected, onClick }: { label: string; sub?: string; 
       type="button"
       aria-pressed={selected}
       onClick={onClick}
-      className={choiceClass(selected, 'flex-1 px-4 py-3')}
+      className={choiceClass(selected, 'flex-1 basis-32 min-w-0 px-4 py-3')}
     >
       <span className="block text-sm font-semibold leading-tight text-navy">{label}</span>
       {sub && <span className="block text-sm mt-1 text-gray-600">{sub}</span>}
@@ -260,7 +260,7 @@ export default function Step2HomeSize({ data, update, onNext, onBack }: Props) {
               mover per floor (policies.ts STAIRS). The tiles name it. */}
           <div role="group" aria-labelledby={`${id}-property`} className="mb-5">
             <p id={`${id}-property`} className="text-sm font-semibold text-navy mb-3">What type of property?</p>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               <Tile label="House"             selected={propertyType === 'house'}     onClick={() => setAccess({ propertyType: 'house' })} />
               <Tile label="Apartment / Condo" selected={propertyType === 'apartment'} onClick={() => setAccess({ propertyType: 'apartment' })} />
             </div>

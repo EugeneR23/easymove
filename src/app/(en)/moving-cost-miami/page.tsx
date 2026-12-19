@@ -196,14 +196,14 @@ export default function MovingCostMiamiPage() {
               regular minimum ${MIN_INVOICE}. A 1-bedroom apartment typically lands at {bandRange('1br')} all-in and a
               2-bedroom at {bandRange('2br')}.
             </p>
-            <WhileHoliday>
+            {holidayActive() && <WhileHoliday>
               <div className="border border-gold/40 px-4 py-3 mb-4">
                 <p className="text-white font-semibold">{HOLIDAY.title} {HOLIDAY.crew} {HOLIDAY.bookBy}</p>
                 <p className="text-gray-400 text-sm leading-relaxed mt-1">
                   {HOLIDAY.after} {HOLIDAY.extras} {HOLIDAY.crewOnly} {HOLIDAY.bigger}
                 </p>
               </div>
-            </WhileHoliday>
+            </WhileHoliday>}
             <p className="text-gray-400 leading-relaxed mb-8">
               Those are our published rates, verified July 30, 2026. Below: what drives the hour count in Miami buildings,
               which fees other movers add that we do not, and how to get a number you can rely on.

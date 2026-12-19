@@ -257,7 +257,7 @@ export default function PricingRuPage() {
                 Это публичные ставки на любой локальный переезд в Южной Флориде. Дальние и специальные переезды оцениваются отдельно — смотрите ниже.
               </p>
               <p className="text-charcoal font-semibold leading-relaxed mt-4">
-                Сколько берут грузчики за час: ${HOURLY_RATE[2]} за двоих, ${HOURLY_RATE[3]} за троих, ${HOURLY_RATE[4]} за четверых. Минимум {MIN_HOURS} часа, с траком от ${minInvoice(2)} по обычным ставкам<WhileHoliday>, по праздничной акции ${HOLIDAY_SPECIAL.price} за первые {HOLIDAY_SPECIAL.hours} часа с двумя грузчиками (бронь до {holidayDeadline('ru')})</WhileHoliday>.
+                Сколько берут грузчики за час: ${HOURLY_RATE[2]} за двоих, ${HOURLY_RATE[3]} за троих, ${HOURLY_RATE[4]} за четверых. Минимум {MIN_HOURS} часа, с траком от ${minInvoice(2)} по обычным ставкам{holidayActive() && <WhileHoliday>, по праздничной акции ${HOLIDAY_SPECIAL.price} за первые {HOLIDAY_SPECIAL.hours} часа с двумя грузчиками (бронь до {holidayDeadline('ru')})</WhileHoliday>}.
               </p>
             </div>
 

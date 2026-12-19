@@ -166,7 +166,7 @@ export default function HeroSection() {
                     </div>
                     {est.holiday && (
                       <p className="text-sm text-gray-600 mt-1.5">
-                        {holidayUntil()}. Regular price {formatCurrency(est.regularStarting)}.
+                        {holidayUntil()}. Regularly {formatCurrency(est.regularStarting)}.
                       </p>
                     )}
                     {note && (
@@ -180,8 +180,8 @@ export default function HeroSection() {
                     )}
                   </div>
 
-                  <details className="mt-2 text-sm">
-                    <summary className="cursor-pointer min-h-[36px] flex items-center font-semibold text-pine underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-pine">
+                  <details className="mt-1 text-sm">
+                    <summary className="cursor-pointer min-h-[44px] flex items-center font-semibold text-pine underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-pine">
                       What could change my price?
                     </summary>
                     <ul className="list-disc pl-5 pb-2 space-y-1.5 text-gray-700 leading-relaxed">

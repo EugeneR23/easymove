@@ -13,7 +13,7 @@ interface Props {
   update: (p: Partial<WizardData>) => void;
   onNext: () => void;
   onBack: () => void;
-  onSubmit: () => Promise<void>;
+  onSubmit: (contact: Pick<WizardData, 'firstName' | 'phone' | 'email'>) => Promise<void>;
 }
 
 // One answer to "when do I hear back": the first reply and the written estimate apart.
@@ -67,7 +67,7 @@ export default function Step6Contact({ data, update, onBack, onSubmit }: Props) 
     setLoading(true);
     setError('');
     try {
-      await onSubmit();
+      await onSubmit({ firstName, phone, email });
       // On success QuoteWizard replaces this step with QuoteSummary.
     } catch (err: unknown) {
       setError(
@@ -131,7 +131,7 @@ export default function Step6Contact({ data, update, onBack, onSubmit }: Props) 
         <div role="alert" className="mb-4 flex items-start gap-3 bg-red-50 border border-red-300 rounded-lg p-4">
           <AlertCircle size={18} className="text-red-700 shrink-0 mt-0.5" aria-hidden />
           <div className="min-w-0 text-sm text-red-800">
-            <p className="font-semibold mb-1">Your request was not sent</p>
+            <p className="font-semibold mb-1">We could not confirm your request</p>
             <p className="leading-relaxed">{error} Everything you entered is still here.</p>
             <a href="tel:+17863051844" className="inline-flex items-center min-h-[44px] font-semibold underline">
               Call 786-305-1844

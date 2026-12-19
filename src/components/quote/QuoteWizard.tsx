@@ -223,6 +223,7 @@ function Summary({ current, data, steps }: { current: number; data: WizardData; 
 
 // ─── Wizard ───────────────────────────────────────────────────────────────────
 export default function QuoteWizard() {
+  const holidayOn = useHoliday();
   const [step, setStep] = useState(1);
   const [data, setData] = useState<WizardData>(DEFAULT_DATA);
   const [submittedQuote, setSubmittedQuote] = useState<{
@@ -323,7 +324,8 @@ export default function QuoteWizard() {
   const next   = () => go(step + 1);
   const back   = () => go(step - 1);
 
-  async function handleSubmit() {
+  /** `contact` is what the form read from its own fields: autofill may not have reached `data` yet. */
+  async function handleSubmit(contact: Pick<WizardData, 'firstName' | 'phone' | 'email'>) {
     // 55s timeout — Vercel Hobby functions cut off at 60s.
     // Mobile LTE can add 10–20s on top of server processing.
     const TIMEOUT_MS = 55_000;
@@ -339,7 +341,7 @@ export default function QuoteWizard() {
       const res = await fetch('/api/quotes', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ ...payload, locale: 'en', attribution: readAttribution() }),
+        body:    JSON.stringify({ ...payload, ...contact, locale: 'en', attribution: readAttribution() }),
         signal:  controller.signal,
       });
       const reply = await res.json().catch(() => ({}));
@@ -347,8 +349,12 @@ export default function QuoteWizard() {
         console.error('[QuoteWizard] /api/quotes answered', res.status);
         throw new Error(reply?.error ?? `Server error ${res.status}.`);
       }
+      if (typeof reply?.id !== 'string') throw new Error('The server sent an incomplete answer.');
       moved.current = true;
-      setSubmittedQuote(reply);
+      // A submission dropped by the honeypot comes back without a price.
+      const pricing = reply.pricing ?? getLiveEstimate(data, holidayOn);
+      if (!pricing) throw new Error('The server sent an incomplete answer.');
+      setSubmittedQuote({ id: reply.id, pricing });
       try {
         reportLead({
           response: reply, form: 'quote', locale: 'en', honeypot: data[HONEYPOT_FIELD],
