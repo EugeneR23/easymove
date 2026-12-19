@@ -50,7 +50,7 @@ const SERVICES = {
     { href: '/services/office-commercial',   label: 'Office & Commercial',     desc: 'Minimal downtime, maximum precision.' },
     { href: '/services/specialty-items',     label: 'Fine Art & Specialty',    desc: 'Custom crating, padding and rigging for high-value items.' },
     { href: '/services/storage-solutions',   label: 'Storage',                 desc: 'Short-term and monthly storage, booked for you.' },
-    { href: '/packing-services',             label: 'Packing & Unpacking',    desc: 'Full or partial packing, materials supplied.' },
+    { href: '/packing-services',             label: 'Packing',                desc: 'Full or partial packing, materials supplied.' },
   ],
   ru: [
     { href: '/services/residential-moving',  label: 'Квартиры и высотки',      desc: 'Кондо, апартаменты и дома любого размера.' },
@@ -183,47 +183,47 @@ function nearbyCities(current: CityData, limit = 8) {
  * with no entry here fails the build rather than shipping a made-up alt.
  */
 const PHOTO_ALT: Record<string, { en: string; ru: string; ua: string }> = {
-  '/images/Real/Miami.jpg': {
+  '/images/Real/Miami-hd.jpg': {
     en: 'Aerial view of beachfront high-rises along the Atlantic coast in South Florida',
     ru: 'Вид сверху на высотки вдоль атлантического побережья Южной Флориды',
     ua: 'Вид згори на висотки вздовж атлантичного узбережжя Південної Флориди',
   },
-  '/images/Real/Fort-Lauderdale.jpg': {
+  '/images/Real/Fort-Lauderdale-hd.jpg': {
     en: 'Aerial view of the beach, oceanfront towers and the Intracoastal Waterway in South Florida',
     ru: 'Вид сверху на пляж, башни у океана и Внутрибережный канал в Южной Флориде',
     ua: 'Вид згори на пляж, вежі біля океану та Внутрішньоприбережний канал у Південній Флориді',
   },
-  '/images/Real/Boca-Raton.jpg': {
+  '/images/Real/Boca-Raton-hd.jpg': {
     en: 'Aerial view of a palm-lined boulevard, waterfront towers and the ocean in South Florida',
     ru: 'Вид сверху на бульвар с пальмами, башни у воды и океан в Южной Флориде',
     ua: 'Вид згори на бульвар із пальмами, вежі біля води та океан у Південній Флориді',
   },
-  '/images/Real/2.png': {
+  '/images/Real/2-hd.jpg': {
     en: 'Moving truck packed floor to ceiling with labelled boxes and shrink-wrapped furniture',
     ru: 'Кузов грузовика, загруженный до потолка подписанными коробками и мебелью в стрейч-плёнке',
     ua: 'Кузов вантажівки, завантажений до стелі підписаними коробками та меблями в стрейч-плівці',
   },
-  '/images/Real/4.png': {
+  '/images/Real/4-hd.jpg': {
     en: 'Room with stacked moving boxes and furniture wrapped in plastic and moving pads',
     ru: 'Комната со сложенными коробками и мебелью в плёнке и защитных одеялах',
     ua: 'Кімната зі складеними коробками та меблями в плівці й захисних ковдрах',
   },
-  '/images/Real/5.png': {
+  '/images/Real/5-hd.jpg': {
     en: 'Stack of packed boxes on a moving dolly in a building hallway',
     ru: 'Стопка упакованных коробок на тележке в коридоре здания',
     ua: 'Стос запакованих коробок на візку в коридорі будинку',
   },
-  '/images/Real/6.png': {
+  '/images/Real/6-hd.jpg': {
     en: 'Cardboard moving boxes stacked against a wall beside a stool with a potted plant',
     ru: 'Картонные коробки у стены рядом с табуретом и цветком в горшке',
     ua: 'Картонні коробки біля стіни поруч із табуретом і вазоном',
   },
-  '/images/Real/9.jpg': {
+  '/images/Real/9-hd.jpg': {
     en: 'Shrink-wrapped furniture and luggage in a high-rise elevator lobby with city views',
     ru: 'Мебель в стрейч-плёнке и чемоданы в лифтовом холле высотки с видом на город',
     ua: 'Меблі в стрейч-плівці та валізи в ліфтовому холі висотки з видом на місто',
   },
-  '/images/Real/10.png': {
+  '/images/Real/10-hd.jpg': {
     en: 'Two movers in gloves wrapping an armchair in stretch film',
     ru: 'Двое грузчиков в перчатках оборачивают кресло стрейч-плёнкой',
     ua: 'Двоє вантажників у рукавичках обгортають крісло стрейч-плівкою',

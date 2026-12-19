@@ -51,7 +51,7 @@ export default function HeroSection() {
   return (
     <section className="relative overflow-hidden bg-navy">
       <Image
-        src="/images/Hero.png"
+        src="/images/Hero-hd.jpg"
         alt="Easy Move Florida crew during a local residential move in South Florida"
         fill
         priority

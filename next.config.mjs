@@ -20,6 +20,24 @@ const nextConfig = {
         permanent: true,
       },
 
+      // Photos enlarged on 2026-12-18. /images is cached as immutable for a year, so
+      // a better file needs a new name; the old addresses are in image search.
+      { source: '/images/Real/1.png', destination: '/images/Real/1-hd.jpg', permanent: true },
+      { source: '/images/Real/10.png', destination: '/images/Real/10-hd.jpg', permanent: true },
+      { source: '/images/Real/2.png', destination: '/images/Real/2-hd.jpg', permanent: true },
+      { source: '/images/Real/3.png', destination: '/images/Real/3-hd.jpg', permanent: true },
+      { source: '/images/Real/4.png', destination: '/images/Real/4-hd.jpg', permanent: true },
+      { source: '/images/Real/5.png', destination: '/images/Real/5-hd.jpg', permanent: true },
+      { source: '/images/Real/6.png', destination: '/images/Real/6-hd.jpg', permanent: true },
+      { source: '/images/Real/8.jpg', destination: '/images/Real/8-hd.jpg', permanent: true },
+      { source: '/images/Real/9.jpg', destination: '/images/Real/9-hd.jpg', permanent: true },
+      { source: '/images/Real/Boca-Raton.jpg', destination: '/images/Real/Boca-Raton-hd.jpg', permanent: true },
+      { source: '/images/Real/Fort-Lauderdale.jpg', destination: '/images/Real/Fort-Lauderdale-hd.jpg', permanent: true },
+      { source: '/images/Real/Miami.jpg', destination: '/images/Real/Miami-hd.jpg', permanent: true },
+      { source: '/images/Hero.png', destination: '/images/Hero-hd.jpg', permanent: true },
+      { source: '/images/projects/condo-move-miami-beach-to-davie/miami-beach-condo-moving-1.webp', destination: '/images/projects/condo-move-miami-beach-to-davie/miami-beach-condo-moving-1-hd.webp', permanent: true },
+      { source: '/images/projects/studio-move-coral-springs-to-parkland/coral-springs-studio-moving-1.webp', destination: '/images/projects/studio-move-coral-springs-to-parkland/coral-springs-studio-moving-1-hd.webp', permanent: true },
+
       // Legacy Wix URLs from the previous site. Bing & Google indexed these
       // before migration; 301 → closest current equivalent so we keep any
       // link equity and stop serving 404s in SERPs.

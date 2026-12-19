@@ -58,7 +58,6 @@ const DEFAULT_DATA: WizardData = {
   },
   addons: {
     packingService: false,
-    unpackingService: false,
     furnitureAssembly: false,
     storageMonths: 0,
     autoTransport: false,

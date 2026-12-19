@@ -29,7 +29,6 @@ export interface QuoteInventory {
 
 export interface QuoteAddons {
   packingService: boolean;
-  unpackingService: boolean;
   furnitureAssembly: boolean;
   storageMonths: number;
   autoTransport: boolean;

@@ -431,7 +431,7 @@ export function calculatePricing(input: PricingInput): QuotePricing {
 }
 
 const NO_ADDONS: QuoteAddons = {
-  packingService: false, unpackingService: false, furnitureAssembly: false,
+  packingService: false, furnitureAssembly: false,
   storageMonths: 0, autoTransport: false, artHandling: false, climateControlled: false,
 };
 

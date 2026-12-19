@@ -130,7 +130,7 @@ export interface RouteExampleFigures {
 }
 
 const NO_ADDONS = {
-  packingService: false, unpackingService: false, furnitureAssembly: false,
+  packingService: false, furnitureAssembly: false,
   storageMonths: 0, autoTransport: false, artHandling: false, climateControlled: false,
 };
 

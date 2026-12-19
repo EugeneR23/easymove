@@ -40,7 +40,7 @@ const inventory: QuoteInventory = {
   stairsFlights: 1, isHighRise: false, needsCOI: false, hasGarage: false, hasStorage: false,
 };
 const addons: QuoteAddons = {
-  packingService: false, unpackingService: false, furnitureAssembly: false,
+  packingService: false, furnitureAssembly: false,
   storageMonths: 0, autoTransport: false, artHandling: false, climateControlled: false,
 };
 

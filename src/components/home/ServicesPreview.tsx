@@ -7,7 +7,7 @@ const COLUMNS = [
   {
     icon: Truck,
     title: 'Moving',
-    photo: { src: '/images/Real/2.png', alt: 'Moving truck loaded to the ceiling with boxes, bins and padded furniture' },
+    photo: { src: '/images/Real/2-hd.jpg', alt: 'Moving truck loaded to the ceiling with boxes, bins and padded furniture' },
     items: [
       'Apartment moves (studio – 4BR)',
       'House moves',
@@ -20,18 +20,17 @@ const COLUMNS = [
   {
     icon: Package,
     title: 'Packing',
-    photo: { src: '/images/Real/10.png', alt: 'Two movers in gloves wrapping furniture in stretch film' },
+    photo: { src: '/images/Real/10-hd.jpg', alt: 'Two movers in gloves wrapping furniture in stretch film' },
     items: [
       'Full-pack service',
       'Partial pack (kitchen, fragiles, art)',
       'Boxes + materials supplied',
-      'Unpack service at destination',
     ],
   },
   {
     icon: Wrench,
     title: 'Furniture handling',
-    photo: { src: '/images/Real/9.jpg', alt: 'Furniture wrapped in film waiting by the window of a high-rise apartment' },
+    photo: { src: '/images/Real/9-hd.jpg', alt: 'Furniture wrapped in film waiting by the window of a high-rise apartment' },
     items: [
       'Disassembly (beds, IKEA, sectionals)',
       'Reassembly at destination',

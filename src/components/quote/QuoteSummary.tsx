@@ -52,7 +52,6 @@ export default function QuoteSummary({ quote, data, embedded = false }: Props) {
   // ── Addon line items (one per service) ────────────────────────────────────
   const addonLines: { label: string; value: number }[] = [];
   if (data.addons.packingService)    addonLines.push({ label: 'Packing service',           value: PACKING_COST[size] ?? 375 });
-  if (data.addons.unpackingService)  addonLines.push({ label: 'Unpacking service',          value: PACKING_COST[size] ?? 375 });
   if (data.addons.storageMonths > 0) addonLines.push({ label: `Storage — ${data.addons.storageMonths} month${data.addons.storageMonths > 1 ? 's' : ''}`, value: data.addons.storageMonths * 200 });
   if (data.addons.autoTransport)     addonLines.push({ label: 'Auto transport',             value: 1200 });
   if (data.addons.artHandling)       addonLines.push({ label: 'Art & antique handling',     value: data.inventory.specialItems.length > 0 ? data.inventory.specialItems.length * 150 : 300 });

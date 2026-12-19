@@ -40,7 +40,7 @@ export default function ServiceAreasSection() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
           <div className="relative min-h-[220px] sm:min-h-[320px]">
             <Image
-              src="/images/Real/Fort-Lauderdale.jpg"
+              src="/images/Real/Fort-Lauderdale-hd.jpg"
               alt="Aerial view of the Fort Lauderdale beach and the Intracoastal Waterway"
               fill
               sizes="(max-width: 1024px) 100vw, 420px"

@@ -52,7 +52,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '9 min',
     category: 'High-Rise',
-    heroImage: '/images/Real/Miami.jpg',
+    heroImage: '/images/Real/Miami-hd.jpg',
     body: [
       { type: 'p', text: 'Moving into a Brickell condo is unlike any other move in South Florida. The buildings are dense, the loading docks are scheduled to the minute, and every building has its own paperwork — COI requirements, elevator reservations, parking permits, and approved move-in windows. Miss one requirement and your crew gets turned away at the dock with the truck loaded and the meter running. Easy Move Florida, an owner-operated mover in Hollywood, FL, sends the certificate of insurance to your building\'s management within 24 hours of booking, free of charge.' },
       { type: 'p', text: 'This is the checklist for a Brickell condo move. If you\'re moving in or out of a Brickell building yourself, work through this 2 weeks before your move date.' },
@@ -112,7 +112,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '7 min',
     category: 'Pricing',
-    heroImage: '/images/Real/Fort-Lauderdale.jpg',
+    heroImage: '/images/Real/Fort-Lauderdale-hd.jpg',
     body: [
       { type: 'p', text: 'If you\'ve searched "moving cost Miami" you\'ve probably found a dozen calculators that ask for your zip code and email and then hit you with a price 30-50% lower than what the move actually costs. There\'s a reason for that: lead-gen calculators are designed to get you on the phone with a sales team, not give you accurate pricing. Easy Move Florida, an owner-operated mover in Hollywood, FL, charges $129 an hour for two movers and $179 for three, with a three-hour minimum and the truck as its own line; the ranges below show where that sits in the Miami market.' },
       { type: 'p', text: 'Here\'s what moves in Miami actually cost in 2026, based on what we charge and what other reputable Miami movers charge.' },
@@ -187,7 +187,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '5 min',
     category: 'High-Rise',
-    heroImage: '/images/Real/4.png',
+    heroImage: '/images/Real/4-hd.jpg',
     body: [
       { type: 'p', text: 'If you\'re moving into a Miami condo building, you\'ve probably heard the term "COI" from your building\'s move-in coordinator. They want it from your moving company before they\'ll let any move happen. Without it, your crew gets turned away at the loading dock with the truck loaded and the meter running. Here\'s what a COI actually is and how to make sure you have one in time. Easy Move Florida, an owner-operated mover in Hollywood, FL, sends it to your building\'s management within 24 hours of booking, free of charge.' },
 
@@ -242,7 +242,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '8 min',
     category: 'Moving Guide',
-    heroImage: '/images/Real/2.png',
+    heroImage: '/images/Real/2-hd.jpg',
     body: [
       { type: 'p', text: 'Miami has hundreds of moving companies. A handful are excellent. Most are average. A meaningful number are scams or one-truck operations that disappear within a year. The difference between a good move and a nightmare is which one you booked — and you can usually tell which is which in 15 minutes of due diligence before signing anything. Easy Move Florida, an owner-operated mover in Hollywood, FL, wrote this checklist, and every question on it applies to us as well.' },
       { type: 'p', text: 'Here\'s exactly how to vet a Miami mover before you book.' },
@@ -337,7 +337,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '11 min',
     category: 'Long-Distance',
-    heroImage: '/images/Real/Miami.jpg',
+    heroImage: '/images/Real/Miami-hd.jpg',
     body: [
       { type: 'p', text: 'New York to Miami is one of the most common long-distance moves in the country. We do not run it ourselves: Easy Move Florida moves within Florida only, interstate work requires federal operating authority we do not hold, and we refer interstate moves to a licensed carrier. This guide covers what costs more than people expect, what arrives broken, what to leave behind, and which Miami neighborhoods actually fit which kind of New York life.' },
       { type: 'p', text: 'What follows is what to ask a carrier, what tends to go wrong, and what we can do at the Florida end.' },
@@ -427,7 +427,7 @@ export const BLOG_POSTS: BlogPost[] = [
         'Update address with bank, employer, IRS, voter registration',
       ]},
 
-      { type: 'callout', title: 'Moving from New York to Miami?', text: 'Easy Move Florida does not run the interstate leg - that needs federal operating authority we do not hold. What we do handle is the Miami end: receiving your carrier delivery, unpacking, and any Florida-to-Florida leg afterwards. Call 786-305-1844 and we will also point you to a licensed long-haul carrier.' },
+      { type: 'callout', title: 'Moving from New York to Miami?', text: 'Easy Move Florida does not run the interstate leg - that needs federal operating authority we do not hold. What we do handle is the Miami end: receiving your carrier delivery, placing boxes and furniture room by room, and any Florida-to-Florida leg afterwards. Call 786-305-1844 and we will also point you to a licensed long-haul carrier.' },
     ],
     related: ['miami-moving-cost-2026', 'how-to-choose-moving-company-miami'],
   },
@@ -444,7 +444,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Евгений Романов',
     readTime: '9 мин',
     category: 'Russian-Speaking',
-    heroImage: '/images/Real/4.png',
+    heroImage: '/images/Real/4-hd.jpg',
     body: [
       { type: 'p', text: 'Авентура и Санни-Айлс-Бич — два из крупнейших русскоязычных районов в США. Williams Island, Porto Vita, Acqualina, Trump Tower I/II/III, Mansions at Acqualina, Jade Beach, Jade Ocean: ниже разбираем, что обычно требуют такие здания. Переезды в эти высотки — это отдельная дисциплина: жёсткие правила управления, обязательные сертификаты страхования, бронирование лифтов за неделю вперёд, и контроль каждой минуты на погрузочном доке. Easy Move Florida, мувер из Холливуда, работает в этих зданиях: владелец и бригадир говорят по-русски, а сертификат страхования для управляющей компании мы оформляем бесплатно в течение 24 часов после брони.' },
       { type: 'p', text: 'Это руководство для тех, кто переезжает в один из этих премиум-домов или из него. Всё что нужно знать заранее, чтобы день переезда прошёл без неожиданностей.' },
@@ -540,7 +540,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '7 min',
     category: 'Moving Guide',
-    heroImage: '/images/Real/3.png',
+    heroImage: '/images/Real/3-hd.jpg',
     body: [
       { type: 'p', text: 'A South Florida move that goes smoothly on the day looks effortless. The reason it looks effortless: 4 weeks of structured preparation. Move-day chaos is almost always the result of last-week scrambling — and that scrambling is preventable with a clear timeline. Easy Move Florida, an owner-operated mover in Hollywood, FL, put this four-week timeline together for South Florida moves.' },
       { type: 'p', text: 'Here\'s the exact week-by-week checklist we send to clients after they book.' },
@@ -648,7 +648,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '8 min',
     category: 'Specialty',
-    heroImage: '/images/Real/5.png',
+    heroImage: '/images/Real/5-hd.jpg',
     body: [
       { type: 'p', text: 'Most furniture survives a move with basic packing — moving blankets, padded transport, careful loading. Fine art and antiques are different. Oil paintings, antique wood, marble, bronze, mirrors, and high-value collectibles require specific protection — and the consequences of getting it wrong are usually permanent. A torn canvas, cracked veneer, or chipped marble corner can\'t be undone. Easy Move Florida, an owner-operated mover in Hollywood, FL, wrote this guide for South Florida moves that include art and antiques.' },
       { type: 'p', text: 'This guide covers how art and antiques are packed and prepared for a move in and around Miami, where heat, humidity, and dense building access add complications most general movers don\'t plan for.' },
@@ -776,7 +776,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '8 min',
     category: 'Long-Distance',
-    heroImage: '/images/Real/Miami.jpg',
+    heroImage: '/images/Real/Miami-hd.jpg',
     body: [
       { type: 'p', text: 'Miami to Orlando is a common in-state long-distance move. About 235 miles depending on route, one tank of gas, an easy day of driving, but the move itself is rarely as simple as the drive. People make it for schools, cost of living or remote work, and retirees make it to step away from the coast. Here\'s what drives the cost in 2026 and what you need to know before booking. Easy Move Florida, an owner-operated mover in Hollywood, FL, quotes a Miami to Orlando move individually, in writing, within 24 hours.' },
       { type: 'p', text: 'We publish no price range for this route. Long distance inside Florida is quoted per job, in writing, within 24 hours.' },
@@ -878,7 +878,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '7 min',
     category: 'Moving Guide',
-    heroImage: '/images/Real/3.png',
+    heroImage: '/images/Real/3-hd.jpg',
     body: [
       { type: 'p', text: 'Atlantic hurricane season runs June 1 through November 30. That\'s six months of the year when any Florida move carries some level of weather risk. Most moves in that window go fine. Some don\'t, and the ones that don\'t usually go wrong because somebody didn\'t plan for the obvious: this is Florida, in summer, and storms happen. Easy Move Florida, an owner-operated mover in Hollywood, FL, reschedules a move for a storm watch without a fee.' },
       { type: 'p', text: 'Here\'s what actually happens to a move when a hurricane enters the picture, what we do about it, and what you should know before booking inside the June-November window.' },
@@ -995,7 +995,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Евгений Романов',
     readTime: '8 мин',
     category: 'Russian-Speaking',
-    heroImage: '/images/Real/4.png',
+    heroImage: '/images/Real/4-hd.jpg',
     body: [
       { type: 'p', text: 'Snowbird-сезон в Южной Флориде — это период с октября по март, когда десятки тысяч людей переезжают на зиму из Нью-Йорка, Нью-Джерси, Бостона, Чикаго, Торонто, Москвы и Тель-Авива. Пик — ноябрь, декабрь и январь. В Авентуре, Санни-Айлс и Холливуде в это время переезжают чаще, чем в любой другой период года. И всё это давит на одну инфраструктуру: грузовые лифты, ограниченные окна для переездов, и одни и те же дни недели, на которые все хотят попасть. Easy Move Florida, мувер из Холливуда, перевозит в этот сезон по той же ставке, что и летом: $129 в час за двух грузчиков, без сезонных доплат.' },
       { type: 'p', text: 'Этот гид — для тех, кто живёт сезонами: октябрь приехал, март-апрель уехал, и так из года в год. Что важно знать про логистику, цены и тайминг, чтобы не платить лишнего и не застрять без лифтового окна.' },
@@ -1129,7 +1129,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '5 min',
     category: 'High-Rise',
-    heroImage: '/images/Real/Miami.jpg',
+    heroImage: '/images/Real/Miami-hd.jpg',
     body: [
       { type: 'p', text: "On Tuesday, December 1, 2026, Easy Move Florida moved a two-bedroom home from Oceanside Plaza at 5555 Collins Ave, Miami Beach, to a house in Davie, about 35 miles away. Two movers and one truck worked from 12:45 PM to 8:45 PM, 8 hours at $129 an hour, and the total paid was $1,299 with the truck and packing supplies included." },
       { type: 'p', text: "This is one of our own jobs, written up from the estimate, the invoice (INV-2026-166) and the receipt. No customer name or unit number is printed here." },
@@ -1191,7 +1191,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '5 min',
     category: 'High-Rise',
-    heroImage: '/images/Real/4.png',
+    heroImage: '/images/Real/4-hd.jpg',
     body: [
       { type: 'p', text: "Easy Move Florida planned this one-bedroom move from Melody Tower, 245 NE 14th St in Miami, to Five Park, 500 Alton Rd in Miami Beach, with 3 movers and one truck for 3 to 4 hours. At current rates that is $716 to $895 for labor and the truck, plus a small line for packing two TVs, the mattress and a mirror. The crew size was chosen to fit Melody Tower's 9 AM to noon service elevator window." },
       { type: 'p', text: "This is a written estimate from December 2026, not a finished job. We publish the plan because it answers the questions people ask about moving between these two buildings." },
@@ -1260,7 +1260,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '5 min',
     category: 'High-Rise',
-    heroImage: '/images/Real/Miami.jpg',
+    heroImage: '/images/Real/Miami-hd.jpg',
     body: [
       { type: 'p', text: "Easy Move Florida planned a move on Brickell Key from a two-bedroom home at 888 Brickell Key Dr to a one-bedroom at 520 Brickell Key Dr. The estimate offered 2 movers for about 4 to 6 hours or 3 movers for about 3.5 to 5 hours; at current rates that is $645 to $903 with two movers or $805.50 to $1,074 with three, truck included." },
       { type: 'p', text: "This post describes a written estimate from December 2026, not a completed job. The two buildings sit on the same island, which makes the drive short and the paperwork double." },
@@ -1323,7 +1323,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '5 min',
     category: 'High-Rise',
-    heroImage: '/images/Real/5.png',
+    heroImage: '/images/Real/5-hd.jpg',
     body: [
       { type: 'p', text: "Easy Move Florida planned a large-furniture move from a two-bedroom, two-bath condo on the 52nd floor of a Sunny Isles Beach tower to a storage unit about 15 minutes away. The plan was 3 movers and a truck for one day of 7 to 8 hours, which at current rates is $1,432 to $1,611, with boxes for the TV and bed hardware as their own line." },
       { type: 'p', text: "This is a written estimate from 2026, not a completed job. The building is a Collins Avenue condo tower; we do not name it here." },
@@ -1391,7 +1391,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '5 min',
     category: 'High-Rise',
-    heroImage: '/images/Real/3.png',
+    heroImage: '/images/Real/3-hd.jpg',
     body: [
       { type: 'p', text: "Easy Move Florida planned a two-bedroom move between two homes in Palm Beach, about 5 miles apart, starting from a high-rise with an elevator. The recommendation was 3 movers for 4 to 6 hours, which is $895 to $1,253 at current rates with the truck; a 4-mover crew was priced alongside because the customer had asked for four." },
       { type: 'p', text: "This is a written estimate for a move planned for Wednesday, December 16, 2026. It is not a completed job." },
@@ -1452,7 +1452,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '4 min',
     category: 'Local',
-    heroImage: '/images/Real/2.png',
+    heroImage: '/images/Real/2-hd.jpg',
     body: [
       { type: 'p', text: "Easy Move Florida quoted a studio move from Coral Springs to Parkland with 2 movers and a truck, expected to fit inside the 3-hour minimum. At current rates that minimum is $516: 3 hours at $129 an hour plus the $129 truck, with fuel, tolls and mileage inside the truck line." },
       { type: 'p', text: "This is a written quote from December 2026, not a completed job. We publish it because a studio between two neighboring Broward cities is one of the most common small moves we price." },
@@ -1514,7 +1514,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '5 min',
     category: 'Local',
-    heroImage: '/images/Real/Fort-Lauderdale.jpg',
+    heroImage: '/images/Real/Fort-Lauderdale-hd.jpg',
     body: [
       { type: 'p', text: "Easy Move Florida planned a two-bedroom move from a second-floor apartment in Boca Raton, reached by stairs, to a two-story townhouse in Boynton Beach with the bedrooms upstairs. The plan was 3 movers for 6 to 9 hours, including about 3 to 4 hours of packing, which comes to $1,253 to $1,790 at current rates with the truck, plus a line for packing materials." },
       { type: 'p', text: "This is a written estimate for a move planned for Saturday, December 19, 2026. It is not a completed job." },
@@ -1573,7 +1573,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '5 min',
     category: 'Local',
-    heroImage: '/images/Real/Fort-Lauderdale.jpg',
+    heroImage: '/images/Real/Fort-Lauderdale-hd.jpg',
     body: [
       { type: 'p', text: "Easy Move Florida quoted a light two-bedroom move from Boca Raton to the 10X apartment community at 1919 SE 10th Ave, Fort Lauderdale, about 29 miles. The recommendation was 3 movers for 3.5 to 5 hours, $805.50 to $1,074 at current rates with the truck, with the crew arriving at 10:00 to 10:30 AM, after the customer's 9:00 AM key pickup." },
       { type: 'p', text: "This is a written quote for a move planned for Tuesday, October 20, 2026. It is not a completed job." },
@@ -1642,7 +1642,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '5 min',
     category: 'Long-Distance',
-    heroImage: '/images/Real/2.png',
+    heroImage: '/images/Real/2-hd.jpg',
     body: [
       { type: 'p', text: "Easy Move Florida planned a move from a house in Cutler Bay to Fort Pierce, about 145 miles up the Turnpike, as a single same-day trip with 2 movers and a 20 ft truck. The estimate put 6.75 to 8.75 hours on the move itself at $129 an hour for the two-mover crew. Long distance inside Florida is quoted per job, so the truck for the full run is part of a written figure rather than a published rate." },
       { type: 'p', text: "This is a written estimate from October 2026, not a completed job." },
@@ -1708,7 +1708,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '5 min',
     category: 'Local',
-    heroImage: '/images/Real/5.png',
+    heroImage: '/images/Real/5-hd.jpg',
     body: [
       { type: 'p', text: "For a move between two homes in Parkland, Easy Move Florida recommended two days: a packing crew on the first day for 4 to 6 hours, and a moving crew on the second for 5 to 7 hours. At current rates the moving day with 3 movers comes to $1,074 to $1,432 with the truck, and the packing day with 4 packers to $676 to $1,014 in labor, with materials as their own line." },
       { type: 'p', text: "This is a written proposal for a move planned for Thursday and Friday, October 29 and 30, 2026. It is not a completed job." },
@@ -1776,7 +1776,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '5 min',
     category: 'Specialty',
-    heroImage: '/images/Real/3.png',
+    heroImage: '/images/Real/3-hd.jpg',
     body: [
       { type: 'p', text: "For a house with a full kitchen, a primary bedroom, an office, a second bedroom with a walk-in closet, living and dining rooms and a front room, Easy Move Florida planned 3 packers for 5 to 7 hours. At our packing rate of $139 an hour for three packers, that is $695 to $973 in labor, with materials and the delivery of the packed boxes as separate lines." },
       { type: 'p', text: "This is a written packing estimate for Friday, December 11, 2026, built from two video walkthroughs. It is not a completed job." },
@@ -1851,7 +1851,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '6 min',
     category: 'Pricing',
-    heroImage: '/images/Real/Fort-Lauderdale.jpg',
+    heroImage: '/images/Real/Fort-Lauderdale-hd.jpg',
     body: [
       { type: 'p', text: "A lowball moving quote is a price set low enough to win the booking, with the real cost recovered on move day through things the quote left out: a truck or fuel fee, a stairs or long-carry charge, extra hours, a higher minimum, or packing materials priced per item. The quote looks cheapest because it is incomplete, not because the move will cost less. Easy Move Florida, an owner-operated mover in Hollywood, FL, publishes its rates and writes every line into the estimate before you book, so the comparison below is the one we ask customers to make with any mover, us included." },
       { type: 'h2', text: "The bait price: why the first number is the smallest" },
@@ -1903,7 +1903,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '6 min',
     category: 'Moving Guide',
-    heroImage: '/images/Real/2.png',
+    heroImage: '/images/Real/2-hd.jpg',
     body: [
       { type: 'p', text: "The price difference between a cheap and an expensive mover in South Florida should buy five things: enough people for the job, a certificate of insurance your building will accept, proper equipment and a truck that fits the load, a crew that works for the company you booked, and someone accountable when something goes wrong. A higher rate does not guarantee any of them and a lower one does not rule them out, so the useful question is what each quote actually includes. Easy Move Florida, an owner-operated mover in Hollywood, FL, publishes its rates on /pricing so that question can be answered before anyone books." },
       { type: 'h2', text: "Why a lower hourly rate can cost more" },
@@ -1949,7 +1949,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '6 min',
     category: 'Pricing',
-    heroImage: '/images/Real/3.png',
+    heroImage: '/images/Real/3-hd.jpg',
     body: [
       { type: 'p', text: "A written moving estimate should state who is moving you, the date and both addresses, the crew size and hourly rate, the minimum and how time is rounded, the expected range of hours, the truck and any travel charge, stairs, elevator and long-carry terms, heavy items, packing and materials, and what could change the total. If a line is missing, assume it will be decided on move day, by the crew, with your things already on the truck. Easy Move Florida, an owner-operated mover in Hollywood, FL, writes each of these into its estimates; the checklist below is what we would ask any mover to put in writing." },
       { type: 'h2', text: "1. Who, when and where" },
@@ -1996,7 +1996,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '6 min',
     category: 'Moving Guide',
-    heroImage: '/images/Real/5.png',
+    heroImage: '/images/Real/5-hd.jpg',
     body: [
       { type: 'p', text: "Before booking a mover, ask what the total is built from, how many movers will come and whether they work for the company, when the clock starts, what the minimum is and how time is rounded, whether the truck and fuel are separate, what stairs and elevators cost, whether they will send a COI to your building, how damage is handled, what could raise the bill and when the crew will arrive. A careful company answers each one plainly and in writing; vague, rushed or verbal-only answers are the red flags. Easy Move Florida, an owner-operated mover in Hollywood, FL, gives its own answers below each question so you can see what a straight one looks like." },
       { type: 'h2', text: "1. What is the total for my move, and what is it built from?" },
@@ -2052,7 +2052,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '6 min',
     category: 'High-Rise',
-    heroImage: '/images/Real/Miami.jpg',
+    heroImage: '/images/Real/Miami-hd.jpg',
     body: [
       { type: 'p', text: "Moving into or out of a South Florida condo depends on the building as much as the movers: many associations require a certificate of insurance (COI) from the moving company naming the building as additional insured, a reserved service elevator or loading dock window, a move inside set hours, and a registered or approved move date, and they can turn a crew away if any one is missing. Do this at both buildings, as early as you can. Easy Move Florida, an owner-operated mover in Hollywood, FL, sends the COI to your building's management within 24 hours of booking, free of charge; the rest of this guide is what to arrange on your side." },
       { type: 'h2', text: "The certificate of insurance (COI)" },
@@ -2109,7 +2109,7 @@ export const BLOG_POSTS: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '6 min',
     category: 'Pricing',
-    heroImage: '/images/Real/4.png',
+    heroImage: '/images/Real/4-hd.jpg',
     body: [
       { type: 'p', text: "An hourly moving bill is the crew's hourly rate multiplied by the billable hours, plus any fixed lines such as the truck. What decides the total is how the hours are counted: when the clock starts, whether driving is billed, the minimum, and how partial hours are rounded. At Easy Move Florida, an owner-operated mover in Hollywood, FL, billable hours start when the crew arrives at the first address, include the drive between your addresses, carry a 3-hour minimum and are counted in 15-minute steps after it; the truck is one line per day at the crew's rate." },
       { type: 'h2', text: "The basic formula" },

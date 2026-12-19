@@ -28,7 +28,7 @@ const STATUSES = ['draft', 'published', 'archived'];
 const today = new Date().toISOString().slice(0, 10);
 const ymd = /^\d{4}-\d{2}-\d{2}$/;
 /** The homepage hero; CLAUDE.md forbids it anywhere else. */
-const HERO_PHOTO = '/images/Real/8.jpg';
+const HERO_PHOTO = '/images/Real/8-hd.jpg';
 
 /** A street number and street word, a unit number, a phone or an email: things that find a home. */
 const PRIVATE: [string, RegExp][] = [

@@ -162,7 +162,7 @@ export default function RusskieGruzchikiPage() {
         {/* Реальное фото — единственная страница-победитель шла без единого изображения (SXO-аудит 2026-09-11) */}
         <section className="bg-white pt-12">
           <div className="container-max max-w-3xl">
-            <Image src="/images/Real/1.png" alt="Упакованные и подписанные коробки у лестницы перед переездом в Южной Флориде — Easy Move Florida" width={409} height={543} className="w-full h-auto" />
+            <Image src="/images/Real/1-hd.jpg" alt="Упакованные и подписанные коробки у лестницы перед переездом в Южной Флориде — Easy Move Florida" width={409} height={543} className="w-full h-auto" />
             <p className="text-gray-400 text-xs mt-3">Упаковано за день до переезда: окно грузового лифта тратится на переезд, а не на коробки.</p>
           </div>
         </section>

@@ -92,7 +92,7 @@ export default function WhyChooseUs() {
           </div>
           <div className="relative aspect-[4/3] lg:aspect-[3/2] overflow-hidden">
             <Image
-              src="/images/Real/8.jpg"
+              src="/images/Real/8-hd.jpg"
               alt="Household boxes and wrapped furniture lined up beside the truck on a South Florida townhouse street"
               fill
               sizes="(max-width: 1024px) 100vw, 620px"

@@ -186,7 +186,7 @@ export const SERVICE_CONTENT: Record<string, ServiceContent> = {
       },
       {
         title: 'Photo documentation before and after',
-        body: "Every specialty item is photographed before packing and after unpacking. This protects both you and us in the event of a claim, and gives you a complete record.",
+        body: "Every specialty item is photographed before packing and again when it is unwrapped at delivery. This protects both you and us in the event of a claim, and gives you a complete record.",
       },
       {
         title: "Honest about what we don't do",

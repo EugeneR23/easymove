@@ -28,7 +28,7 @@ export default function BuildingHOASection() {
   return (
     <section className="relative overflow-hidden section-padding bg-navy">
       <Image
-        src="/images/Real/Miami.jpg"
+        src="/images/Real/Miami-hd.jpg"
         alt="Oceanfront condo towers along the Miami coastline"
         fill
         sizes="100vw"

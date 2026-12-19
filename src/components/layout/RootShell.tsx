@@ -147,7 +147,7 @@ const localBusinessSchema = (holidayOn: boolean) => ({
   '@id': `${siteUrl}/#organization`,
   name: 'Easy Move Florida',
   url: siteUrl,
-  image: `${siteUrl}/images/Hero.png`,
+  image: `${siteUrl}/images/Hero-hd.jpg`,
   description:
     'Local moving and small handyman service across South Florida — Hollywood, Aventura, Sunny Isles, Hallandale, Fort Lauderdale, Boca Raton, Miami. Owner-led, transparent hourly pricing, certificate of insurance for condo buildings.',
   telephone: PHONE.e164,
@@ -235,7 +235,7 @@ const localBusinessSchema = (holidayOn: boolean) => ({
         itemOffered: {
           '@type': 'Service',
           name: 'Packing Services',
-          description: 'Full or partial packing, materials supplied, unpack at destination.',
+          description: 'Full or partial packing, materials supplied, boxes labeled by room.',
           areaServed: 'South Florida',
         },
       },

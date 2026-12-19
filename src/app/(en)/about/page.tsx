@@ -69,7 +69,7 @@ export default function AboutPage() {
         {/* Hero */}
         <section className="relative h-72 md:h-[420px] flex items-center justify-center overflow-hidden bg-charcoal">
           <Image
-            src="/images/Real/8.jpg"
+            src="/images/Real/8-hd.jpg"
             alt="Easy Move Florida crew during a South Florida move"
             fill
             priority

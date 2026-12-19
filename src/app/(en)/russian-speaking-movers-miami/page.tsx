@@ -156,7 +156,7 @@ export default function RussianSpeakingMoversPage() {
         {/* Реальное фото — единственная страница-победитель шла без единого изображения (SXO-аудит 2026-09-11) */}
         <section className="bg-white pt-12">
           <div className="container-max max-w-3xl">
-            <Image src="/images/Real/1.png" alt="Moving boxes packed, labeled and staged by the stairs before a South Florida move — Easy Move Florida" width={409} height={543} className="w-full h-auto" />
+            <Image src="/images/Real/1-hd.jpg" alt="Moving boxes packed, labeled and staged by the stairs before a South Florida move — Easy Move Florida" width={409} height={543} className="w-full h-auto" />
             <p className="text-gray-400 text-xs mt-3">Packed the day before the move, so the elevator window is spent moving — not boxing.</p>
           </div>
         </section>

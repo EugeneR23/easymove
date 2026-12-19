@@ -33,7 +33,7 @@ export const BLOG_POSTS_COI: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '5 min',
     category: 'High-Rise',
-    heroImage: '/images/Real/Miami.jpg',
+    heroImage: '/images/Real/Miami-hd.jpg',
     body: [
       { type: 'p', text: 'The Bentley Bay, the two towers at 520 and 540 West Avenue in Miami Beach, will not let a mover start without a certificate of insurance written exactly to its sheet. In October 2026 Easy Move Florida issued one for a move into the building. This post goes through the management’s requirements as they were written to us, so a resident can check a mover’s certificate before the day rather than at the elevator.' },
       { type: 'h2', text: 'What the management sheet asks for' },
@@ -76,7 +76,7 @@ export const BLOG_POSTS_COI: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '4 min',
     category: 'High-Rise',
-    heroImage: '/images/Real/3.png',
+    heroImage: '/images/Real/3-hd.jpg',
     body: [
       { type: 'p', text: 'When a move starts in one condo building and ends in another, both associations want to be protected while the crew is on their property. In October 2026 Easy Move Florida issued a certificate of insurance for a move between Venetian Isle Condominium, at 801 North Venetian Drive on the Venetian Causeway, and The Bentley Bay at 520 and 540 West Avenue in Miami Beach. One certificate covered both.' },
       { type: 'h2', text: 'What was on the certificate' },
@@ -114,7 +114,7 @@ export const BLOG_POSTS_COI: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '4 min',
     category: 'High-Rise',
-    heroImage: '/images/Real/5.png',
+    heroImage: '/images/Real/5-hd.jpg',
     body: [
       { type: 'p', text: 'In August 2026 Easy Move Florida issued a certificate of insurance for a move at 18555 Collins Avenue in Sunny Isles Beach, the address of Porsche Design Tower. The certificate named two parties as holders: the 18555 Collins Avenue Condominium Association, Inc., and 18555 Developers, LLC, the developer, at its own address on Collins Avenue.' },
       { type: 'h2', text: 'Why a developer is still on the paperwork' },
@@ -149,7 +149,7 @@ export const BLOG_POSTS_COI: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '4 min',
     category: 'High-Rise',
-    heroImage: '/images/Real/Fort-Lauderdale.jpg',
+    heroImage: '/images/Real/Fort-Lauderdale-hd.jpg',
     body: [
       { type: 'p', text: 'In September 2026 Easy Move Florida issued a certificate of insurance for a move at Nu River Landing, the condominium at 511 SE 5th Avenue in Fort Lauderdale, on the New River downtown. The wording asked for more than the association’s name, which is common in buildings run by a professional management company.' },
       { type: 'h2', text: 'What the certificate said' },
@@ -184,7 +184,7 @@ export const BLOG_POSTS_COI: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '4 min',
     category: 'High-Rise',
-    heroImage: '/images/Real/4.png',
+    heroImage: '/images/Real/4-hd.jpg',
     body: [
       { type: 'p', text: 'Most residents assume a certificate of insurance names their building, full stop. Two certificates Easy Move Florida issued in 2026 show why that is not always enough. In both, the building wanted more than one name on the paper.' },
       { type: 'h2', text: 'Postview at the Waterways, Aventura' },
@@ -220,7 +220,7 @@ export const BLOG_POSTS_COI: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '4 min',
     category: 'High-Rise',
-    heroImage: '/images/Real/6.png',
+    heroImage: '/images/Real/6-hd.jpg',
     body: [
       { type: 'p', text: `A building does not lower its paperwork because the move is small. In December 2026 Easy Move Florida wrote two small estimates out of condo buildings, and both needed a certificate of insurance before the crew could start. At current rates each one starts at the ${MIN_HOURS}-hour minimum with two movers: $${MIN2} with the truck.` },
       { type: 'p', text: 'These are written estimates for moves planned for December 2026. It is not a completed job in either case.' },

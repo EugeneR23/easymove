@@ -17,14 +17,14 @@ export const metadata: Metadata = {
     description: city.metaDescription,
     url: 'https://www.easy-move-florida.com/boca-raton-movers',
     images: [
-      ogImage('https://www.easy-move-florida.com/images/Real/Boca-Raton.jpg', 'Easy Move Florida — movers in Boca Raton, FL'),
+      ogImage('https://www.easy-move-florida.com/images/Real/Boca-Raton-hd.jpg', 'Easy Move Florida — movers in Boca Raton, FL'),
     ],
   },
   twitter: {
     card: 'summary_large_image',
     title: city.metaTitle,
     description: city.metaDescription,
-    images: ['https://www.easy-move-florida.com/images/Real/Boca-Raton.jpg'],
+    images: ['https://www.easy-move-florida.com/images/Real/Boca-Raton-hd.jpg'],
   },
 };
 

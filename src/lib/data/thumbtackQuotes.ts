@@ -20,7 +20,7 @@ export const THUMBTACK_QUOTES: ThumbtackQuote[] = [
   {
     author: 'Timothy E.',
     date: 'March 2026',
-    service: 'Packing and Unpacking',
+    service: 'Packing',
     text: 'Eugene and his team provided an exceptional moving experience. They were punctual, equipped with all necessary supplies, and handled my belongings with care. … He even expertly problem-solved getting large furniture pieces into my new building’s elevator.',
   },
   {
@@ -38,7 +38,7 @@ export const THUMBTACK_QUOTES: ThumbtackQuote[] = [
   {
     author: 'Ebony T.',
     date: 'February 2026',
-    service: 'Packing and Unpacking',
+    service: 'Packing',
     text: 'The guys were GREAT! They arrived on time and went to work. Literally the easiest time I’ve had “packing” for a move… ever. I will certainly use them again and recommend to everyone I know.',
   },
   {

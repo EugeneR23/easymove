@@ -186,7 +186,6 @@ export async function POST(req: NextRequest) {
     // (Airtable write and notification sends happen together in step 6 below)
     const addonsList: string[] = [];
     if (quote.addons.packingService)    addonsList.push('Packing');
-    if (quote.addons.unpackingService)  addonsList.push('Unpacking');
     if (quote.addons.furnitureAssembly) addonsList.push('Furniture assembly/disassembly');
     if (quote.addons.storageMonths > 0) addonsList.push(`Storage (${quote.addons.storageMonths} mo)`);
     if (quote.addons.autoTransport)     addonsList.push('Auto transport');

@@ -17,14 +17,14 @@ export const metadata: Metadata = {
     description: city.metaDescription,
     url: 'https://www.easy-move-florida.com/fort-lauderdale-movers',
     images: [
-      ogImage('https://www.easy-move-florida.com/images/Real/Fort-Lauderdale.jpg', 'Easy Move Florida — Professional Movers in Fort Lauderdale, FL'),
+      ogImage('https://www.easy-move-florida.com/images/Real/Fort-Lauderdale-hd.jpg', 'Easy Move Florida — Professional Movers in Fort Lauderdale, FL'),
     ],
   },
   twitter: {
     card: 'summary_large_image',
     title: city.metaTitle,
     description: city.metaDescription,
-    images: ['https://www.easy-move-florida.com/images/Real/Fort-Lauderdale.jpg'],
+    images: ['https://www.easy-move-florida.com/images/Real/Fort-Lauderdale-hd.jpg'],
   },
 };
 

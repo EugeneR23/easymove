@@ -47,7 +47,7 @@ export const BLOG_POSTS_ESTIMATES: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '4 min',
     category: 'Local',
-    heroImage: '/images/Real/5.png',
+    heroImage: '/images/Real/5-hd.jpg',
     body: [
       { type: 'p', text: `Not every move is a whole home. In December 2026 Easy Move Florida wrote an estimate for a resident of a Miami Beach condo who was putting part of an apartment into storage: the contents of a master closet, a dresser and two flat-screen TVs, going to a 5x10 unit at the Public Storage on Dade Boulevard. At current rates a job this size starts at the ${MIN_HOURS}-hour minimum with two movers and a truck: $${MIN2}.` },
       { type: 'p', text: 'This is a written estimate for a move planned for December 2026. It is not a completed job.' },
@@ -99,7 +99,7 @@ export const BLOG_POSTS_ESTIMATES: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '4 min',
     category: 'Specialty',
-    heroImage: '/images/Real/3.png',
+    heroImage: '/images/Real/3-hd.jpg',
     body: [
       { type: 'p', text: `Some jobs never reach the truck. In December 2026 Easy Move Florida wrote an estimate for a one-story house in Miami where nothing was leaving the address: two wall-mounted TVs had to change rooms and a heavy dresser had to be moved, so a wall would be clear before a delivery two days later. With no truck involved there is no truck fee. At current rates two movers for the ${MIN_HOURS}-hour minimum is $${INHOME2}.` },
       { type: 'p', text: 'This is a written estimate for work planned for December 2026. It is not a completed job.' },
@@ -151,7 +151,7 @@ export const BLOG_POSTS_ESTIMATES: BlogPost[] = [
     author: 'Eugene Romanov',
     readTime: '6 min',
     category: 'Moving Guide',
-    heroImage: '/images/Real/2.png',
+    heroImage: '/images/Real/2-hd.jpg',
     body: [
       { type: 'p', text: 'A move into storage is not a move between two homes. Furniture that goes into a home is unwrapped the same day. Furniture that goes into a unit sits there for months, and in Florida that means warm, humid air and dust. In September 2026 Easy Move Florida wrote a quote for a two-bedroom home going into a storage facility, with two levels of protection side by side. This post is the reasoning from that quote.' },
       { type: 'p', text: 'It comes from a written quote. It is not a completed job, and the figures below are computed from our current rate card, not copied from that quote.' },

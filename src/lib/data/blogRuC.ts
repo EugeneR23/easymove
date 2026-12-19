@@ -26,7 +26,7 @@ export const BLOG_POSTS_RU_C: BlogPostRu[] = [
     author: 'Eugene Romanov',
     readTime: '5 мин',
     category: 'Кондо',
-    heroImage: '/images/Real/Miami.jpg',
+    heroImage: '/images/Real/Miami-hd.jpg',
     body: [
       { type: 'p', text: 'The Bentley Bay, две башни по адресу 520 и 540 West Avenue в Майами-Бич, не пускает грузчиков без сертификата страхования (COI), оформленного строго по своему листу требований. В октябре 2026 года Easy Move Florida оформляла такой сертификат для переезда в это здание. Ниже требования управляющих в том виде, в каком их прислали нам, чтобы жилец мог проверить сертификат заранее, а не у лифта.' },
       { type: 'h2', text: 'Что требуют управляющие' },
@@ -70,7 +70,7 @@ export const BLOG_POSTS_RU_C: BlogPostRu[] = [
     author: 'Eugene Romanov',
     readTime: '4 мин',
     category: 'Кондо',
-    heroImage: '/images/Real/3.png',
+    heroImage: '/images/Real/3-hd.jpg',
     body: [
       { type: 'p', text: 'Когда переезд начинается в одном кондо и заканчивается в другом, обе ассоциации хотят быть защищены, пока бригада на их территории. В октябре 2026 года Easy Move Florida оформляла сертификат страхования для переезда между Venetian Isle Condominium, 801 North Venetian Drive на Venetian Causeway, и The Bentley Bay, 520 и 540 West Avenue в Майами-Бич. Один сертификат закрыл оба здания.' },
       { type: 'h2', text: 'Что было в сертификате' },
@@ -109,7 +109,7 @@ export const BLOG_POSTS_RU_C: BlogPostRu[] = [
     author: 'Eugene Romanov',
     readTime: '4 мин',
     category: 'Кондо',
-    heroImage: '/images/Real/5.png',
+    heroImage: '/images/Real/5-hd.jpg',
     body: [
       { type: 'p', text: 'В августе 2026 года Easy Move Florida оформляла сертификат страхования для переезда по адресу 18555 Collins Avenue в Санни-Айлс-Бич, это адрес Porsche Design Tower. Держателями в сертификате были две стороны: 18555 Collins Avenue Condominium Association, Inc. и застройщик, 18555 Developers, LLC, со своим адресом на Collins Avenue.' },
       { type: 'h2', text: 'Почему застройщик всё ещё в документах' },
@@ -145,7 +145,7 @@ export const BLOG_POSTS_RU_C: BlogPostRu[] = [
     author: 'Eugene Romanov',
     readTime: '4 мин',
     category: 'Кондо',
-    heroImage: '/images/Real/Fort-Lauderdale.jpg',
+    heroImage: '/images/Real/Fort-Lauderdale-hd.jpg',
     body: [
       { type: 'p', text: 'В сентябре 2026 года Easy Move Florida оформляла сертификат страхования для переезда в Nu River Landing, кондоминиуме по адресу 511 SE 5th Avenue в Форт-Лодердейле, на реке New River в даунтауне. Формулировки требовали больше, чем название ассоциации, что обычно для зданий с профессиональной управляющей компанией.' },
       { type: 'h2', text: 'Что было в сертификате' },
@@ -181,7 +181,7 @@ export const BLOG_POSTS_RU_C: BlogPostRu[] = [
     author: 'Eugene Romanov',
     readTime: '4 мин',
     category: 'Кондо',
-    heroImage: '/images/Real/4.png',
+    heroImage: '/images/Real/4-hd.jpg',
     body: [
       { type: 'p', text: 'Большинство жильцов думают, что в сертификате страхования указано их здание, и всё. Два сертификата, которые Easy Move Florida оформляла в 2026 году, показывают, почему этого не всегда достаточно. В обоих здание хотело больше одного названия.' },
       { type: 'h2', text: 'Postview at the Waterways, Авентура' },
@@ -218,7 +218,7 @@ export const BLOG_POSTS_RU_C: BlogPostRu[] = [
     author: 'Eugene Romanov',
     readTime: '4 мин',
     category: 'Кондо',
-    heroImage: '/images/Real/6.png',
+    heroImage: '/images/Real/6-hd.jpg',
     body: [
       { type: 'p', text: `Здание не упрощает документы оттого, что переезд маленький. В декабре 2026 года Easy Move Florida составила две небольшие сметы из кондо, и в обоих случаях до начала работы нужен был сертификат страхования. По текущему прайсу каждая начинается с минимума ${MIN_HOURS} часа с двумя грузчиками: $${MIN2} вместе с машиной.` },
       { type: 'p', text: 'Это письменные сметы на переезды, запланированные на декабрь 2026 года. Ни в одном из случаев это не выполненная работа (not a completed job).' },

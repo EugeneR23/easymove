@@ -101,7 +101,7 @@ export default function RuHomePage() {
         {/* ══════════════════════ HERO + CALCULATOR ══════════════════════ */}
         <section className="relative min-h-screen flex items-center overflow-hidden bg-charcoal">
           <div className="absolute inset-0 animate-kenburns">
-            <Image src="/images/Hero.png" alt="Профессиональные муверы Easy Move Florida в Южной Флориде" fill priority sizes="100vw" className="object-cover object-[center_40%]" />
+            <Image src="/images/Hero-hd.jpg" alt="Профессиональные муверы Easy Move Florida в Южной Флориде" fill priority sizes="100vw" className="object-cover object-[center_40%]" />
           </div>
           <div className="absolute inset-0 bg-charcoal/50" />
           <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/10 to-charcoal/35" />

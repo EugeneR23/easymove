@@ -53,7 +53,7 @@ const INV: QuoteInventory = {
   stairsFlights: 1, isHighRise: false, needsCOI: false, hasGarage: false, hasStorage: false,
 };
 const ADD: QuoteAddons = {
-  packingService: false, unpackingService: false, furnitureAssembly: false,
+  packingService: false, furnitureAssembly: false,
   storageMonths: 0, autoTransport: false, artHandling: false, climateControlled: false,
 };
 const local = (fromCity?: string, toCity?: string, d = 0, inv: QuoteInventory = INV) =>

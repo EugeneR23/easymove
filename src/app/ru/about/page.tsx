@@ -66,7 +66,7 @@ export default function RuAboutPage() {
         {/* Hero */}
         <section className="relative h-72 md:h-[420px] flex items-center justify-center overflow-hidden bg-charcoal">
           <Image
-            src="/images/Real/8.jpg"
+            src="/images/Real/8-hd.jpg"
             alt="Бригада Easy Move Florida во время переезда в Южной Флориде"
             fill
             priority

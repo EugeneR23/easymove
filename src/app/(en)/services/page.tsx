@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     description: 'Full-service movers in Miami-Dade, Broward & Palm Beach. Local moves from $516 all-in (3-hour minimum plus the truck), long-distance within Florida.',
     url: 'https://www.easy-move-florida.com/services',
     images: [
-      ogImage('https://www.easy-move-florida.com/images/Real/9.jpg', 'Professional moving services in Miami, Fort Lauderdale & Boca Raton'),
+      ogImage('https://www.easy-move-florida.com/images/Real/9-hd.jpg', 'Professional moving services in Miami, Fort Lauderdale & Boca Raton'),
     ],
   },
 };
@@ -35,7 +35,7 @@ const SERVICES = [
     description:
       'Flat hourly rate, 3-hour minimum, plus a truck fee per day charged at the crew rate as its own line — no fuel surcharge. We protect floors, wrap every piece of furniture, and have you settled by end of day.',
     highlights: ['$129/hr · 2-mover crew', '$179/hr · 3-mover crew', 'Truck at the crew rate per day · pads & wrap included', 'Floor runners & furniture pads', 'Same-week availability'],
-    image: '/images/Real/8.jpg',
+    image: '/images/Real/8-hd.jpg',
     href: '/quote?type=local',
     cta: 'Get a FREE Local Move Quote',
   },
@@ -46,7 +46,7 @@ const SERVICES = [
     description:
       "South Florida towers will not let a crew past the lobby without paperwork. We handle the elevator reservation, the COI to the association, the loading dock window and the building's own compliance forms, so the move-in is approved before your date rather than argued on the morning of it.",
     highlights: ['COI issued within 24 hours', 'Elevator & dock coordination', 'Building-approved materials', 'Floor & wall protection', 'High-rise moves across Sunny Isles, Aventura, Miami Beach and Hollywood towers'],
-    image: '/images/Real/9.jpg',
+    image: '/images/Real/9-hd.jpg',
     href: '/quote?type=local',
     cta: 'Get a FREE High-Rise Quote',
   },
@@ -63,12 +63,12 @@ const SERVICES = [
   },
   {
     icon: Package,
-    name: 'Packing & Unpacking',
+    name: 'Packing',
     sub: 'We pack — you relax',
     description:
-      'Professional packers wrap and box everything using premium materials. We label by room, protect fragile items individually, and can unpack and organize at your new home.',
-    highlights: ['$99/hr · 2-packer crew', '$139/hr · 3-packer crew', 'Premium boxes & materials', 'Fragile item wrapping', 'Unpack & organize available'],
-    image: '/images/Real/6.png',
+      'Professional packers wrap and box everything using premium materials. We label by room, protect fragile items individually, and set each box in the room it is labeled for.',
+    highlights: ['$99/hr · 2-packer crew', '$139/hr · 3-packer crew', 'Premium boxes & materials', 'Fragile item wrapping', 'Boxes placed room by room'],
+    image: '/images/Real/6-hd.jpg',
     href: '/quote?type=packing-only',
     cta: 'Get a FREE Packing Quote',
   },
@@ -79,7 +79,7 @@ const SERVICES = [
     description:
       'Grand pianos, original art, wine cellars and oversized safes need a different plan than a sofa. We build custom wooden crates, pad and rig the piece, and place it where you want it at the other end. Climate-controlled transport, when something needs it, we arrange with a specialist carrier.',
     highlights: ['Custom wooden crating', 'Padding and rigging', 'Placed where you want it', 'Coordinated with building', 'Quoted individually'],
-    image: '/images/Real/10.png',
+    image: '/images/Real/10-hd.jpg',
     href: '/quote?type=specialty',
     cta: 'Request a Specialty Quote',
   },
@@ -90,7 +90,7 @@ const SERVICES = [
     description:
       'Office relocations planned around your schedule — evenings, weekends, or phased moves. We handle IT equipment, workstations, filing systems, and furniture with full inventory documentation.',
     highlights: ['After-hours & weekend moves', 'IT equipment handling', 'Full inventory documentation', 'COI & building compliance', 'Quoted after site review'],
-    image: '/images/Real/4.png',
+    image: '/images/Real/4-hd.jpg',
     href: '/quote?type=specialty',
     cta: 'Get a FREE Office Quote',
   },
@@ -101,7 +101,7 @@ const SERVICES = [
     description:
       'When the new place is not ready, we pick up, deliver into a storage facility we book on your behalf, and bring everything back on your date. You deal with us, not with a separate storage company.',
     highlights: ['We book and name the facility', 'Pickup and redelivery by the same crew', 'Month-to-month, no minimum', 'Photo inventory before it goes in', 'Climate-controlled space where offered'],
-    image: '/images/Real/5.png',
+    image: '/images/Real/5-hd.jpg',
     href: '/services/storage-solutions',
     cta: 'See How Storage Works',
   },
@@ -117,7 +117,7 @@ export default function ServicesPage() {
         <section className="relative pt-32 pb-20 bg-charcoal overflow-hidden">
           <div className="absolute inset-0">
             <Image
-              src="/images/Real/8.jpg"
+              src="/images/Real/8-hd.jpg"
               alt="South Florida movers"
               fill
               priority
