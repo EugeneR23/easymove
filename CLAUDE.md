@@ -20,7 +20,7 @@
 ### Images
 - **Always use `next/image` (`<Image>`)** — never plain `<img>` or CSS `backgroundImage` for content images
 - **Real photos > AI-generated** — the target audience (luxury Miami clients) can tell the difference. AI images hurt trust
-- **Hero photo**: currently `Hero-hd.jpg` — do not use this image again anywhere else on the page (duplicates look cheap)
+- **Hero photo**: currently `Hero-hd2.jpg` — do not use this image again anywhere else on the page (duplicates look cheap)
 - **Available real photos**: `/public/images/Real/*-hd.jpg` (upscaled 2026-12-18; /images is cached for a year, so a changed file needs a new name)
 - **ALT tags must be descriptive** — SEO-optimized, not just "photo"
 - **`priority={true}`** on first 2-3 images in any gallery/grid

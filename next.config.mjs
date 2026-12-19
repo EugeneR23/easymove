@@ -34,7 +34,8 @@ const nextConfig = {
       { source: '/images/Real/Boca-Raton.jpg', destination: '/images/Real/Boca-Raton-hd.jpg', permanent: true },
       { source: '/images/Real/Fort-Lauderdale.jpg', destination: '/images/Real/Fort-Lauderdale-hd.jpg', permanent: true },
       { source: '/images/Real/Miami.jpg', destination: '/images/Real/Miami-hd.jpg', permanent: true },
-      { source: '/images/Hero.png', destination: '/images/Hero-hd.jpg', permanent: true },
+      { source: '/images/Hero.png', destination: '/images/Hero-hd2.jpg', permanent: true },
+      { source: '/images/Hero-hd.jpg', destination: '/images/Hero-hd2.jpg', permanent: true },
       { source: '/images/projects/condo-move-miami-beach-to-davie/miami-beach-condo-moving-1.webp', destination: '/images/projects/condo-move-miami-beach-to-davie/miami-beach-condo-moving-1-hd.webp', permanent: true },
       { source: '/images/projects/studio-move-coral-springs-to-parkland/coral-springs-studio-moving-1.webp', destination: '/images/projects/studio-move-coral-springs-to-parkland/coral-springs-studio-moving-1-hd.webp', permanent: true },
 

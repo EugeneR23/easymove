@@ -147,7 +147,7 @@ const localBusinessSchema = (holidayOn: boolean) => ({
   '@id': `${siteUrl}/#organization`,
   name: 'Easy Move Florida',
   url: siteUrl,
-  image: `${siteUrl}/images/Hero-hd.jpg`,
+  image: `${siteUrl}/images/Hero-hd2.jpg`,
   description:
     'Local moving and small handyman service across South Florida — Hollywood, Aventura, Sunny Isles, Hallandale, Fort Lauderdale, Boca Raton, Miami. Owner-led, transparent hourly pricing, certificate of insurance for condo buildings.',
   telephone: PHONE.e164,

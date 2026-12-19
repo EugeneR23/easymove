@@ -139,7 +139,7 @@ export default function PackingServicesPage() {
           {/* next/image, not a CSS background: the background shipped the raw
               2.5 MB PNG to every phone and had no alt text. */}
           <Image
-            src="/images/Hero-hd.jpg"
+            src="/images/Hero-hd2.jpg"
             alt="Easy Move Florida crew during a local residential move in South Florida"
             fill
             priority
