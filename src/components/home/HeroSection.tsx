@@ -4,7 +4,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { ArrowRight, CheckCircle, MessageCircle, PhoneIncoming, Star } from 'lucide-react';
-import { THUMBTACK } from '@/lib/data/credentials';
+import { GOOGLE_BUSINESS, THUMBTACK } from '@/lib/data/credentials';
 import { parkingPolicy, stairsCopy } from '@/lib/data/policies';
 import { crewOptions, effectiveCrew, sizeEstimate, HOLIDAY_SPECIAL, HOURLY_RATE, MIN_HOURS, PACKING_HOURLY_RATE, TRUCK_FEE } from '@/lib/pricing';
 import { estimateNote, holidayUntil } from '@/lib/pricingCopy';
@@ -59,7 +59,7 @@ export default function HeroSection() {
         className="object-cover object-[center_40%]"
       />
       {/* Solid behind the words, clear over the crew. */}
-      <div className="absolute inset-0 bg-navy/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy lg:via-navy/80 lg:to-navy/30" />
+      <div className="absolute inset-0 bg-navy/80 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy/95 lg:via-navy/65 lg:to-navy/45" />
 
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-8 lg:pt-28 lg:pb-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-14 items-center">
@@ -74,6 +74,10 @@ export default function HeroSection() {
             </h1>
             <p className="text-base lg:text-lg leading-snug lg:leading-relaxed text-white/90 max-w-lg mb-2 lg:mb-5">
               See your starting price with the truck included. No phone number needed.
+            </p>
+            <p className="flex items-center gap-2 text-sm font-semibold text-white mb-1">
+              <Star size={16} className="fill-sun text-sun" aria-hidden />
+              {GOOGLE_BUSINESS.rating} · {GOOGLE_BUSINESS.reviewCount} reviews on Google
             </p>
             <a
               href={THUMBTACK.url}

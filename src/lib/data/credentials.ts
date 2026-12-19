@@ -40,7 +40,9 @@ export const GOOGLE_BUSINESS: {
   rating: string | null;
   reviewCount: number | null;
 } = {
-  profileUrl: 'https://maps.app.goo.gl/o4bkrBqVUpgvKyF97',
+  // Owner, 2026-12-18: show the Google rating, without a link, while the profile
+  // is blocked. Put https://maps.app.goo.gl/o4bkrBqVUpgvKyF97 back when it opens.
+  profileUrl: null,
   placeId: 'ChIJJcPs4dykvagR_uQxPaSlY_8',
   // Was the writereview link for this place ID. Owner, 2026-12-08: the Google
   // profile is gone, so that link opened nothing and a customer who wanted to

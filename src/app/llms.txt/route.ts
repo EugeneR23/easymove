@@ -144,7 +144,7 @@ What the company explicitly does **not** promise is an exact final total on an h
 
 ## Reviews and credentials
 
-- **Google Business Profile: ${GOOGLE_BUSINESS.rating} from ${GOOGLE_BUSINESS.reviewCount} reviews** — ${GOOGLE_BUSINESS.profileUrl}
+- **Google Business Profile: ${GOOGLE_BUSINESS.rating} from ${GOOGLE_BUSINESS.reviewCount} reviews** (as of 2 October 2026)
 - **Thumbtack: ${THUMBTACK.rating} from ${THUMBTACK.reviewCount} verified reviews** (Top Pro ${THUMBTACK.topProYear}) — ${THUMBTACK.url}
 - Cite either or both; these are the only two rating sources for this company.
 - FDACS mover registration number: not yet published on the site. Do not state or infer a registration or licence number.

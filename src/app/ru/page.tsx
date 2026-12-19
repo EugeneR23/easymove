@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { THUMBTACK } from '@/lib/data/credentials';
+import { GOOGLE_BUSINESS, THUMBTACK } from '@/lib/data/credentials';
 import Link from 'next/link';
 import { RU_NAMES } from '@/lib/data/cityNames';
 import { localesOf, pathFor } from '@/lib/seo/routes';
@@ -129,7 +129,7 @@ export default function RuHomePage() {
                 </h1>
 
                 <p className="text-gray-300 text-base lg:text-lg max-w-lg mb-8 leading-relaxed">
-                  Рейтинг {THUMBTACK.rating} по {THUMBTACK.reviewCount} проверенным отзывам на Thumbtack. Без скрытых платежей —
+                  Рейтинг {GOOGLE_BUSINESS.rating} в Google ({GOOGLE_BUSINESS.reviewCount} отзывов) и {THUMBTACK.rating} на Thumbtack ({THUMBTACK.reviewCount} отзыва). Без скрытых платежей —
                   надёжная команда, которая приезжает вовремя и бережно обращается с вашими вещами.
                 </p>
 
@@ -284,7 +284,7 @@ export default function RuHomePage() {
               </div>
               <div className="flex items-center gap-1 text-white/60">
                 {[1, 2, 3, 4, 5].map(i => <Star key={i} size={10} className="fill-gold text-gold" />)}
-                <span className="text-[11px] tracking-wider uppercase ml-1">Рейтинг {THUMBTACK.rating} на Thumbtack</span>
+                <span className="text-[11px] tracking-wider uppercase ml-1">Google {GOOGLE_BUSINESS.rating} · Thumbtack {THUMBTACK.rating}</span>
               </div>
               <div className="flex items-center gap-2 text-white/60">
                 <span className="text-[11px] tracking-wider uppercase">Говорим по-русски</span>
@@ -301,8 +301,8 @@ export default function RuHomePage() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-10 relative">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-0">
               {[
-                { val: `${THUMBTACK.reviewCount}`, label: 'Отзыва', sub: 'Проверенные на Thumbtack' },
-                { val: `${THUMBTACK.rating} ★`, label: 'Рейтинг', sub: `Thumbtack, ${THUMBTACK.reviewCount} отзыва` },
+                { val: `${GOOGLE_BUSINESS.rating} ★`, label: 'Google', sub: `${GOOGLE_BUSINESS.reviewCount} отзывов` },
+                { val: `${THUMBTACK.rating} ★`, label: 'Thumbtack', sub: `${THUMBTACK.reviewCount} отзыва` },
                 { val: `${RESPONSE.replyWithinBusinessHours} ч`, label: 'Ответ', sub: 'В рабочее время' },
                 { val: '$0', label: 'Скрытых платежей', sub: 'Цена подтверждена письменно' },
               ].map((s, i) => (

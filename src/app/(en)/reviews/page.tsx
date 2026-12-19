@@ -240,10 +240,10 @@ export default function ReviewsPage() {
           <div className="container-max max-w-3xl">
             <p className="text-gold text-xs font-semibold tracking-[0.3em] uppercase mb-3">Where to read them</p>
             <h2 className="font-display text-3xl md:text-4xl font-bold text-charcoal leading-tight mb-4">
-              Every review is public
+              All of them, not a selection
             </h2>
             <p className="text-gray-600 leading-relaxed mb-5">
-              The Google reviews above are copied word for word from our Google profile as it stood on 2 October 2026, all of them, not a selection. Thumbtack only accepts a review from a customer it can confirm hired us, and it shows every review — so the {THUMBTACK_RATING} average across {THUMBTACK_REVIEW_COUNT} jobs there is the whole record too.
+              The Google reviews above are copied word for word from our Google profile as it stood on 2 October 2026. Thumbtack only accepts a review from a customer it can confirm hired us, and it shows every review — so the {THUMBTACK_RATING} average across {THUMBTACK_REVIEW_COUNT} jobs there is the whole record too.
             </p>
             {GOOGLE_PROFILE_URL && (
               <a

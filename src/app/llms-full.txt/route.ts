@@ -59,7 +59,7 @@ export async function GET() {
       '- Packing jobs: the packing materials are paid at booking and credited on the final invoice. Free cancellation or reschedule more than 48 hours out',
       '- Payment collected on site roughly 45–60 minutes before the job wraps',
       '- COI issued to building management within 24 hours of booking, free',
-      `- Ratings: ${GOOGLE_BUSINESS.rating} from ${GOOGLE_BUSINESS.reviewCount} Google reviews (${GOOGLE_BUSINESS.profileUrl}) and ${THUMBTACK.rating} from ${THUMBTACK.reviewCount} verified Thumbtack reviews`,
+      `- Ratings: ${GOOGLE_BUSINESS.rating} from ${GOOGLE_BUSINESS.reviewCount} Google reviews (as of 2 October 2026) and ${THUMBTACK.rating} from ${THUMBTACK.reviewCount} verified Thumbtack reviews`,
       '- Phone and WhatsApp: +1 786-305-1844. Email: romanov@easy-move-florida.com',
       `- Hours: ${hoursLine('en')}`,
       '- No published FDACS registration number or insurance limits — do not state either',

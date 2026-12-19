@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { THUMBTACK } from '@/lib/data/credentials';
+import { GOOGLE_BUSINESS, THUMBTACK } from '@/lib/data/credentials';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import QuoteWizard from '@/components/quote/QuoteWizard';
@@ -32,6 +32,7 @@ export const metadata: Metadata = {
 
 const TRUST_POINTS = [
   { icon: Shield, text: 'No hidden fees' },
+  { icon: Star,   text: `${GOOGLE_BUSINESS.rating} from ${GOOGLE_BUSINESS.reviewCount} Google reviews` },
   { icon: Star,   text: `${THUMBTACK.rating} from ${THUMBTACK.reviewCount} verified Thumbtack reviews` },
   { icon: Phone,  text: 'Direct communication — speak with the person handling your move' },
   { icon: Clock,  text: `Fast scheduling · Call or text: 786-305-1844 · ${hoursLine('en', 'short')}` },

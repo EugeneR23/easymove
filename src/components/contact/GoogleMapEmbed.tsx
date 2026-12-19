@@ -29,14 +29,6 @@ export default function GoogleMapEmbed() {
         <p className="text-gold text-xs font-semibold tracking-[0.25em] uppercase">
           Service Area
         </p>
-        <a
-          href="https://www.google.com/maps/place/?q=place_id:ChIJJcPs4dykvagR_uQxPaSlY_8"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-gold/70 text-[10px] tracking-widest uppercase hover:text-gold transition-colors"
-        >
-          View on Google Maps ↗
-        </a>
       </div>
       <iframe
         src={mapSrc}
