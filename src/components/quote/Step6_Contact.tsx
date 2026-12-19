@@ -118,7 +118,7 @@ export default function Step6Contact({ data, update, onBack, onSubmit }: Props) 
           autoComplete="email"
           inputMode="email"
           className="rounded-lg"
-          hint="No email? Leave it blank and we call or text the number above."
+          hint="No email? Leave it blank and we will reply to the number above."
           error={fields.email}
           value={data.email}
           onChange={(e) => change('email', e.target.value)}
