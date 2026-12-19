@@ -1,6 +1,7 @@
 import { cn } from '@/lib/utils';
 import Button from '@/components/ui/Button';
 import type { WizardData } from './QuoteWizard';
+import { choiceClass } from './choice';
 
 interface Props { data: WizardData; update: (p: Partial<WizardData>) => void; onNext: () => void; onBack: () => void }
 
@@ -13,10 +14,10 @@ export default function StepPackingMaterials({ data, update, onNext, onBack }: P
 
   return (
     <div>
-      <h2 className="font-display text-2xl font-semibold text-charcoal mb-2">
+      <h2 tabIndex={-1} className="font-display text-2xl font-semibold text-navy mb-2 focus:outline-none">
         Who provides the packing materials?
       </h2>
-      <p className="text-gray-500 text-sm mb-8">
+      <p className="text-gray-600 text-sm mb-6">
         Boxes, tape, bubble wrap, and protective supplies.
       </p>
 
@@ -39,20 +40,16 @@ export default function StepPackingMaterials({ data, update, onNext, onBack }: P
               key={String(opt.value)}
               type="button"
               onClick={() => select(opt.value)}
-              className={cn(
-                'w-full flex items-center gap-5 p-5 border text-left transition-all duration-150',
-                selected
-                  ? 'border-gold bg-gold/5'
-                  : 'border-gray-200 hover:border-gold/40 hover:bg-gray-50/50',
-              )}
+              aria-pressed={selected}
+              className={choiceClass(selected, 'w-full flex items-center gap-5 p-4')}
             >
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-charcoal mb-0.5">{opt.label}</p>
-                <p className="text-gray-400 text-sm">{opt.sub}</p>
+                <p className="text-gray-600 text-sm">{opt.sub}</p>
               </div>
               <div className={cn(
                 'w-5 h-5 border rounded-full flex items-center justify-center shrink-0 transition-all',
-                selected ? 'border-gold bg-gold' : 'border-gray-300',
+                selected ? 'border-pine bg-pine' : 'border-gray-400',
               )}>
                 {selected && <span className="w-2 h-2 rounded-full bg-white block" />}
               </div>
@@ -62,14 +59,14 @@ export default function StepPackingMaterials({ data, update, onNext, onBack }: P
       </div>
 
       {ourMaterials && (
-        <div className="bg-cream border border-gold/20 px-4 py-3 mb-6 text-xs text-gray-500 leading-relaxed">
+        <div className="bg-cream rounded-lg px-4 py-3 mb-6 text-sm text-gray-600 leading-relaxed">
           Materials cost is quoted separately based on what&rsquo;s needed — we&rsquo;ll confirm the exact amount before your appointment.
         </div>
       )}
 
-      <div className="flex justify-between items-center">
-        <Button variant="ghost" onClick={onBack}>Back</Button>
-        <Button onClick={onNext}>Continue</Button>
+      <div className="flex justify-between items-center gap-3">
+        <Button variant="ghost" onClick={onBack} className="rounded-lg">Back</Button>
+        <Button variant="cta" size="lg" onClick={onNext}>Continue</Button>
       </div>
     </div>
   );

@@ -3,7 +3,7 @@ import { cn } from '@/lib/utils';
 import { ButtonHTMLAttributes, forwardRef } from 'react';
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline';
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'outline' | 'cta';
   size?: 'sm' | 'md' | 'lg';
   loading?: boolean;
 }
@@ -25,6 +25,9 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
         'bg-transparent text-charcoal border border-charcoal/20 hover:bg-charcoal/5 focus:ring-charcoal/30',
       outline:
         'bg-transparent text-gold border border-gold hover:bg-gold hover:text-white focus:ring-gold',
+      // The one main action on the first screen and in the quote form.
+      cta:
+        'bg-sun text-navy hover:bg-sun-dark focus:ring-pine rounded-lg normal-case tracking-normal font-bold text-base',
       danger:
         'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
     };
@@ -39,7 +42,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       <button
         ref={ref}
         disabled={disabled || loading}
-        className={cn(base, variants[variant], sizes[size], className)}
+        className={cn(base, sizes[size], variants[variant], className)}
         {...props}
       >
         {loading && (

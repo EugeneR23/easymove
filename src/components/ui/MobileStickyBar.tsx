@@ -4,14 +4,9 @@ import { usePathname } from 'next/navigation';
 import Link from 'next/link';
 import { Phone, MessageCircle, Calculator, PhoneIncoming } from 'lucide-react';
 import { OPEN_CALLBACK_EVENT } from '@/components/forms/CallbackLauncher';
-import { PHONE, telHref, whatsappUrl } from '@/lib/data/contact';
+import { telHref, whatsappUrl } from '@/lib/data/contact';
 import { localeOfPath } from '@/lib/seo/routes';
 import { requestFormHref, goToRequestForm } from '@/lib/requestForm';
-
-interface Props {
-  /** Pass true on the /quote page to replace the calculator button with a call-only bar */
-  onQuotePage?: boolean;
-}
 
 /**
  * The bar reads its own locale from the path rather than taking a prop. It is
@@ -28,7 +23,7 @@ const BAR_COPY = {
   ua: { call: 'Подзвонити', back: 'Передзвоніть', calc: 'Розрахувати', wa: 'Вітаю, хочу розрахувати переїзд' },
 } as const;
 
-export default function MobileStickyBar({ onQuotePage = false }: Props) {
+export default function MobileStickyBar() {
   const [visible, setVisible] = useState(false);
   const pathname = usePathname();
   const locale = localeOfPath(pathname);
@@ -36,7 +31,7 @@ export default function MobileStickyBar({ onQuotePage = false }: Props) {
 
   useEffect(() => {
     setVisible(true);
-  }, [onQuotePage]);
+  }, []);
 
   if (!visible) return null;
 
@@ -67,24 +62,14 @@ export default function MobileStickyBar({ onQuotePage = false }: Props) {
         <PhoneIncoming size={14} />
         {t.back}
       </button>
-      {onQuotePage ? (
-        <a
-          href={telHref()}
-          className="flex flex-col items-center justify-center gap-1 py-2.5 leading-tight text-center bg-gold text-white text-xs font-bold flex-1"
-        >
-          <Phone size={14} />
-          {PHONE.display}
-        </a>
-      ) : (
-        <Link
-          href={requestFormHref(locale)}
-          onClick={(e) => goToRequestForm(e, locale)}
-          className="flex flex-col items-center justify-center gap-1 py-2.5 leading-tight text-center bg-gold text-white text-xs font-bold flex-1"
-        >
-          <Calculator size={14} />
-          {t.calc}
-        </Link>
-      )}
+      <Link
+        href={requestFormHref(locale)}
+        onClick={(e) => goToRequestForm(e, locale)}
+        className="flex flex-col items-center justify-center gap-1 py-2.5 leading-tight text-center bg-gold text-white text-xs font-bold flex-1"
+      >
+        <Calculator size={14} />
+        {t.calc}
+      </Link>
     </div>
   );
 }

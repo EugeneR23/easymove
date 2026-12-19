@@ -1,9 +1,9 @@
 'use client';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Input from '@/components/ui/Input';
 import Button from '@/components/ui/Button';
 import type { WizardData } from './QuoteWizard';
-import { Shield, Clock, CheckCircle, AlertCircle } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 import { replyPromise, RESPONSE } from '@/lib/data/policies';
 import HoneypotField from '@/components/ui/HoneypotField';
 import { HONEYPOT_FIELD } from '@/lib/leadGuard';
@@ -16,159 +16,142 @@ interface Props {
   onSubmit: () => Promise<void>;
 }
 
-const WHAT_YOU_GET = [
-  'A real coordinator reviews your details — not an algorithm',
-  `Your price confirmed in writing within ${RESPONSE.writtenEstimateWithinHours} hours`,
-  'No commitment to book until you are fully satisfied',
+// One answer to "when do I hear back": the first reply and the written estimate apart.
+const NEXT = [
+  replyPromise('en'),
+  `Your price comes in writing within ${RESPONSE.writtenEstimateWithinHours} hours, checked by a coordinator.`,
+  'You decide after that. There is no obligation to book.',
 ];
+
+type Field = 'firstName' | 'phone' | 'email';
+const FIELDS: Field[] = ['firstName', 'phone', 'email'];
 
 export default function Step6Contact({ data, update, onBack, onSubmit }: Props) {
   const [loading, setLoading] = useState(false);
   const [error, setError]     = useState('');
+  const [fields, setFields]   = useState<Partial<Record<Field, string>>>({});
+  // State updates a render late: two fast taps both saw loading === false.
+  const sending = useRef(false);
 
-  // ── Derived validity. Email is optional since 2026-10-11: every required
-  //    field costs leads on a phone, and the coordinator calls anyway. ───────
-  const valid = !!(data.firstName.trim() && data.phone.trim());
+  const change = (field: Field, value: string) => {
+    update({ [field]: value });
+    if (fields[field]) setFields((f) => ({ ...f, [field]: undefined }));
+  };
 
-  async function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
+    if (sending.current) return;
+    const form = e.currentTarget;
 
-    // Re-derive at submit time using current trimmed values (guards against
-    // autofill populating DOM without triggering React onChange).
-    const firstName = (e.currentTarget.querySelector<HTMLInputElement>('[name="firstName"]')?.value ?? data.firstName).trim();
-    const email     = (e.currentTarget.querySelector<HTMLInputElement>('[name="email"]')?.value     ?? data.email).trim();
-    const phone     = (e.currentTarget.querySelector<HTMLInputElement>('[name="phone"]')?.value     ?? data.phone).trim();
+    // Read the DOM, not only state: autofill can fill a field without firing
+    // React's onChange.
+    const read = (name: Field) => (form.querySelector<HTMLInputElement>(`[name="${name}"]`)?.value ?? data[name]).trim();
+    const firstName = read('firstName');
+    const phone     = read('phone');
+    const email     = read('email');
 
-    if (!firstName || !phone) {
-      setError('Please enter your name and a phone number we can call.');
+    const bad: Partial<Record<Field, string>> = {};
+    if (!firstName) bad.firstName = 'Enter your name.';
+    // Seven digits, the same floor /api/quotes uses (leadGuard hasContact).
+    if (phone.replace(/\D/g, '').length < 7) bad.phone = 'Enter a phone number we can call, for example 786-000-0000.';
+    if (email && !/^\S+@\S+\.\S+$/.test(email)) bad.email = 'Check this address, for example name@example.com, or leave it blank.';
+    setFields(bad);
+    const first = FIELDS.find((f) => bad[f]);
+    if (first) {
+      form.querySelector<HTMLInputElement>(`[name="${first}"]`)?.focus();
       return;
     }
+    if (firstName !== data.firstName || phone !== data.phone || email !== data.email) update({ firstName, phone, email });
 
-    // Sync DOM values into React state if autofill bypassed onChange
-    if (firstName !== data.firstName) update({ firstName });
-    if (email     !== data.email)     update({ email });
-    if (phone     !== data.phone)     update({ phone });
-
+    sending.current = true;
     setLoading(true);
     setError('');
-    console.log('[Step6] Submit clicked — payload preview:', { firstName, email, phone, moveType: data.moveType, homeSize: data.inventory.homeSize });
-
     try {
       await onSubmit();
-      // If we reach here without throwing, QuoteWizard will unmount this step
-      // and show QuoteSummary. setLoading(false) is intentionally omitted.
+      // On success QuoteWizard replaces this step with QuoteSummary.
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.name === 'AbortError'
-        ? 'The request timed out. Please check your connection and try again, or call us directly at 786-305-1844.'
-        : err.message
-        : 'Something went wrong. Please try again or call us at 786-305-1844.';
-      console.error('[Step6] Submit error:', err);
-      setError(msg);
+      setError(
+        err instanceof Error && err.name === 'AbortError' ? 'The request timed out. Check your connection and try again.'
+          : err instanceof TypeError || !(err instanceof Error) ? 'We could not reach the server. Check your connection and try again.'
+            : err.message,
+      );
       setLoading(false);
+      sending.current = false;
     }
   }
 
   return (
-    // noValidate: disables browser-native validation popups so React always
-    // controls validation. The required attributes remain for accessibility.
+    // noValidate: the browser's own bubbles are replaced by the messages below.
     <form onSubmit={handleSubmit} noValidate>
-      {/* Header */}
-      <h2 className="font-display text-2xl font-semibold text-charcoal mb-1">
-        Get Your Personalized Estimate
+      <h2 tabIndex={-1} className="font-display text-2xl font-semibold text-navy mb-5 focus:outline-none">
+        Where should we send your estimate?
       </h2>
-      <p className="text-gray-500 text-sm mb-6 leading-relaxed">
-        A real coordinator reviews your details and confirms your price — no automated quotes, no obligation to book.
-      </p>
 
-      {/* What you get */}
-      <div className="bg-cream border border-gray-100 p-4 mb-7 space-y-2">
-        {WHAT_YOU_GET.map((line) => (
-          <div key={line} className="flex items-start gap-2.5">
-            <CheckCircle size={13} className="text-gold shrink-0 mt-0.5" />
-            <p className="text-xs text-gray-600 leading-relaxed">{line}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Fields — name attribute required so DOM query in handleSubmit works */}
       <div className="space-y-4 mb-6">
         <Input
           name="firstName"
-          label="Your Name *"
+          label="Your name"
           autoComplete="given-name"
-          inputMode="text"
           required
+          className="rounded-lg"
+          error={fields.firstName}
           value={data.firstName}
-          onChange={(e) => update({ firstName: e.target.value })}
-        />
-        <Input
-          name="email"
-          label="Email (optional — we send your estimate here)"
-          type="email"
-          autoComplete="email"
-          inputMode="email"
-          value={data.email}
-          onChange={(e) => update({ email: e.target.value })}
+          onChange={(e) => change('firstName', e.target.value)}
         />
         <Input
           name="phone"
-          label="Phone Number *"
+          label="Phone number"
           type="tel"
           autoComplete="tel"
           inputMode="tel"
           required
           placeholder="786-000-0000"
+          className="rounded-lg"
+          error={fields.phone}
           value={data.phone}
-          onChange={(e) => update({ phone: e.target.value })}
+          onChange={(e) => change('phone', e.target.value)}
+        />
+        <Input
+          name="email"
+          label="Email (optional)"
+          type="email"
+          autoComplete="email"
+          inputMode="email"
+          className="rounded-lg"
+          hint="No email? Leave it blank and we call or text the number above."
+          error={fields.email}
+          value={data.email}
+          onChange={(e) => change('email', e.target.value)}
         />
       </div>
 
       <HoneypotField value={data[HONEYPOT_FIELD]} onChange={(v) => update({ [HONEYPOT_FIELD]: v })} />
 
-      {/* Submit row */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-3">
-        <Button type="button" variant="ghost" onClick={onBack}>Back</Button>
-        <Button type="submit" size="lg" loading={loading} disabled={!valid || loading}>
-          Get My Exact Quote
-        </Button>
-      </div>
-
-      {/* ── Error banner — BELOW the button so it stays in viewport on mobile ── */}
       {error && (
-        <div className="mt-3 flex items-start gap-3 bg-red-50 border border-red-200 p-4">
-          <AlertCircle size={16} className="text-red-500 shrink-0 mt-0.5" />
-          <div className="min-w-0">
-            <p className="text-red-700 text-sm font-semibold mb-1">Submission failed</p>
-            <p className="text-red-600 text-xs leading-relaxed">{error}</p>
-            <a
-              href="tel:+17863051844"
-              className="inline-block mt-2 text-xs font-semibold text-red-700 underline"
-            >
-              Call 786-305-1844 to book directly
+        <div role="alert" className="mb-4 flex items-start gap-3 bg-red-50 border border-red-300 rounded-lg p-4">
+          <AlertCircle size={18} className="text-red-700 shrink-0 mt-0.5" aria-hidden />
+          <div className="min-w-0 text-sm text-red-800">
+            <p className="font-semibold mb-1">Your request was not sent</p>
+            <p className="leading-relaxed">{error} Everything you entered is still here.</p>
+            <a href="tel:+17863051844" className="inline-flex items-center min-h-[44px] font-semibold underline">
+              Call 786-305-1844
             </a>
           </div>
         </div>
       )}
 
-      <p className="text-xs text-gray-400 text-center mt-4 mb-5">
-        No obligation. No hidden fees. We confirm everything before your move.
-      </p>
+      <Button type="submit" variant="cta" size="lg" loading={loading} className="w-full">
+        {loading ? 'Sending…' : 'Get my written estimate'}
+      </Button>
 
-      {/* Trust strip */}
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 pt-4 border-t border-gray-100">
-        <div className="flex items-center gap-1.5">
-          <Shield size={11} className="text-gold" />
-          <span className="text-xs text-gray-400">No spam, ever</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <Clock size={11} className="text-gold" />
-          <span className="text-xs text-gray-400">{replyPromise('en', 'short')}</span>
-        </div>
-        <div className="flex items-center gap-1.5">
-          <CheckCircle size={11} className="text-gold" />
-          <span className="text-xs text-gray-400">No obligation to book</span>
-        </div>
+      <div className="mt-6 bg-cream rounded-lg p-4">
+        <p className="text-sm font-semibold text-navy mb-2">What happens next</p>
+        <ol className="list-decimal pl-5 space-y-1 text-sm text-gray-700 leading-relaxed">
+          {NEXT.map((line) => <li key={line}>{line}</li>)}
+        </ol>
       </div>
+
+      <Button type="button" variant="ghost" onClick={onBack} disabled={loading} className="mt-5 rounded-lg">Back</Button>
     </form>
   );
 }

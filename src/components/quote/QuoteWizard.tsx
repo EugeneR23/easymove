@@ -1,12 +1,10 @@
 'use client';
 import { useState, useRef, useEffect } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { cn } from '@/lib/utils';
 import { formatCurrency } from '@/lib/utils';
 import type { HomeSize, MoveType, QuoteInventory, QuoteAddons, QuotePricing } from '@/types';
-import { calculatePricing, normalizeMoveType, normalizeCrewSize, HOURLY_RATE } from '@/lib/pricing';
-import { GOOGLE_REVIEWS } from '@/lib/data/googleReviews';
-import { hoursLine } from '@/lib/data/hours';
+import { calculatePricing, effectiveCrew, normalizeMoveType, normalizeCrewSize, HOLIDAY_SPECIAL, MIN_HOURS } from '@/lib/pricing';
+import { estimateNote, holidayUntil } from '@/lib/pricingCopy';
+import { useHoliday } from '@/components/home/HolidayGate';
 import { HONEYPOT_FIELD } from '@/lib/leadGuard';
 import { reportLead } from '@/lib/leadEvent';
 import { readAttribution } from '@/lib/attribution';
@@ -17,13 +15,15 @@ import Step5Schedule from './Step5_Schedule';
 import Step6Contact from './Step6_Contact';
 import StepPackingMaterials from './Step_PackingMaterials';
 import QuoteSummary from './QuoteSummary';
-import { Check, TrendingUp } from 'lucide-react';
 
 export interface WizardData {
   moveType: MoveType;
   fromAddress: string; fromCity: string; fromState: string; fromZip: string;
   toAddress: string; toCity: string; toState: string; toZip: string;
-  inventory: QuoteInventory;
+  /** homeSize is absent until the visitor picks one: nothing is priced on a guess. */
+  inventory: Omit<QuoteInventory, 'homeSize'> & { homeSize?: HomeSize };
+  /** The building answers as given, so they survive "Back". inventory holds what is priced. */
+  access?: { propertyType?: 'house' | 'apartment'; elevator?: boolean; floor?: number };
   addons: QuoteAddons;
   preferredDate: string;
   flexibleDates: boolean;
@@ -43,7 +43,6 @@ const DEFAULT_DATA: WizardData = {
   // themselves; long distance now requires a deliberate choice.
   toAddress:   '', toCity:   '', toState:   '', toZip:   '',
   inventory: {
-    homeSize: 'studio',
     crewSize: 2,
     bedrooms: 0,
     bathrooms: 1,
@@ -51,7 +50,7 @@ const DEFAULT_DATA: WizardData = {
     specialItems: [],
     hasElevator: false,
     hasStairs: false,
-    stairsFlights: 1,
+    stairsFlights: 0,
     isHighRise: false,
     needsCOI: false,
     hasGarage: false,
@@ -75,61 +74,45 @@ const DEFAULT_DATA: WizardData = {
 // Three steps. A fourth, "Details", was listed here and counted in "Step 1 of
 // 4", but the contact step submits and never advances, so nobody ever reached
 // it. The progress bar promised a step that did not exist (fixed 2026-10-11).
-const DEFAULT_STEPS = [
-  { label: 'Move Type', sub: 'Local, packing, specialty' },
-  { label: 'Home Size', sub: 'Crew size & starting price' },
-  { label: 'Contact',   sub: 'Name and phone'             },
-];
+const DEFAULT_STEPS = ['Move type', 'Home size', 'Contact'];
+const PACKING_STEPS = ['Service', 'Home size', 'Materials', 'Date', 'Contact'];
 
-const PACKING_STEPS = [
-  { label: 'Service',   sub: 'Packing only'          },
-  { label: 'Home Size', sub: 'Number of rooms'        },
-  { label: 'Materials', sub: 'Boxes & supplies'       },
-  { label: 'Date',      sub: 'Preferred packing date' },
-  { label: 'Contact',   sub: 'Name and phone'         },
-];
-
-// Step-specific microcopy — shown in mobile strip and sidebar
-const STEP_MICRO: Record<number, string> = {
-  1: 'Takes less than 2 minutes',
-  2: 'Your estimate is being calculated',
-  3: 'Last step — where should we send your estimate?',
+// The names quote_step_viewed has always sent; reports are built on them.
+const STEP_NAMES = {
+  default: ['Move Type', 'Home Size', 'Contact'],
+  packing: ['Service', 'Home Size', 'Materials', 'Date', 'Contact'],
 };
 
 // ─── Live estimate from current data ──────────────────────────────────────────
-function getLiveEstimate(data: WizardData) {
-  if (!data.inventory.homeSize) return null;
-  if (data.moveType === 'specialty') return null;
+function getLiveEstimate(data: WizardData, holidayOn: boolean): QuotePricing | null {
+  const { homeSize } = data.inventory;
+  if (data.moveType === 'specialty' || !homeSize) return null;
 
-  const fromState = data.fromState || 'FL';
-  // Blank stays blank: a visitor who has not answered yet has not asked us to
-  // leave Florida. calculatePricing resolves the mode and zeroes the money for
-  // anything it will not price, so nothing downstream has to remember to.
-  const toState   = data.toState || (data.moveType === 'local' ? 'FL' : '');
-  // No travel surcharge until cities are entered in step 3 — keeps sidebar estimate consistent with homepage calculator
+  // No drive time until both cities are entered on the size step, which keeps
+  // this figure equal to the homepage calculator's for the same choices.
   return calculatePricing({
     moveType: data.moveType,
     estimatedDistance: 0,
     fromCity: data.fromCity || undefined,
     toCity:   data.toCity   || undefined,
-    fromState,
-    toState,
-    inventory: data.inventory,
+    fromState: data.fromState || 'FL',
+    // Blank stays blank: a visitor who has not answered yet has not asked us to
+    // leave Florida. calculatePricing resolves the mode and zeroes the money for
+    // anything it will not price, so nothing downstream has to remember to.
+    toState: data.toState || (data.moveType === 'local' ? 'FL' : ''),
+    inventory: { ...data.inventory, homeSize },
     addons: data.addons,
-    bookedOn: new Date(),
+    bookedOn: holidayOn ? new Date() : undefined,
   });
 }
-
-// A real Google review, word for word. An invented one ("Maria S., Brickell ·
-// Feb 2025") stood here until 2026-10-11.
-const SIDEBAR_REVIEW = GOOGLE_REVIEWS.find((r) => r.name === 'Owen Parker') ?? GOOGLE_REVIEWS[0];
 
 /**
  * The homepage calculator links to /quote?type=&size=&crew=. Nothing read those
  * parameters until 2026-10-11, so a visitor who had already picked "2 BR, 3
  * movers" started the wizard from zero. Returns null when there is nothing to use.
+ * The choices go on top of `base`, so a name or a phone already typed stays.
  */
-function readCalculatorParams(): Partial<WizardData> | null {
+function readCalculatorParams(base: WizardData): WizardData | null {
   if (typeof window === 'undefined') return null;
   const q = new URLSearchParams(window.location.search);
   const type = q.get('type');
@@ -144,218 +127,97 @@ function readCalculatorParams(): Partial<WizardData> | null {
   const city = (v: string | null) => (v ?? '').replace(/[^A-Za-z0-9 .,'-]/g, '').trim().slice(0, 60);
   const fromCity = city(q.get('from'));
   const toCity = city(q.get('to'));
+  const size_ = homeSize ?? base.inventory.homeSize;
+  const crew_ = crew ? normalizeCrewSize(crew) : base.inventory.crewSize;
   return {
-    ...(fromCity ? { fromCity } : {}),
-    ...(toCity ? { toCity } : {}),
+    ...base,
+    ...(fromCity ? { fromCity, fromState: 'FL' } : {}),
+    ...(toCity ? { toCity, toState: 'FL' } : {}),
     moveType: moveType ?? 'local',
-    inventory: {
-      ...DEFAULT_DATA.inventory,
-      ...(homeSize ? { homeSize } : {}),
-      ...(crew ? { crewSize: normalizeCrewSize(crew) } : {}),
-    },
+    inventory: { ...base.inventory, homeSize: size_, crewSize: size_ ? effectiveCrew(size_, crew_) : crew_ },
   };
 }
 
-// ─── Sidebar step list ────────────────────────────────────────────────────────
-function SidebarSteps({ current, data, steps }: { current: number; data: WizardData; steps: { label: string; sub: string }[] }) {
-  const priced    = getLiveEstimate(data);
-  // Only a 'priced' quote carries a number. 'custom' (Florida long-distance) and
-  // 'referral' (out of state) render words, because we have no figure to show.
-  const estimate  = priced && priced.quoteMode === 'priced' ? priced : null;
-  const mode      = priced?.quoteMode ?? null;
-  const rangeHigh = estimate ? Math.round(estimate.total * 1.4) : null;
+/**
+ * Marks this history entry as "URL choices already used", so a reload keeps what
+ * the visitor changed since. The address itself stays: rewriting it would send
+ * GA4 a second page view.
+ */
+const APPLIED = 'quoteParamsApplied';
+
+// ─── Summary: the step and the price, once on the page ────────────────────────
+function Summary({ current, data, steps }: { current: number; data: WizardData; steps: string[] }) {
+  const holidayOn = useHoliday();
+  const pricing   = getLiveEstimate(data, holidayOn);
+  const mode      = data.moveType === 'specialty' ? 'custom' : pricing?.quoteMode ?? null;
+  const size      = data.inventory.homeSize;
+  const starting  = pricing?.quoteMode === 'priced' ? pricing.starting : undefined;
+  const packing   = data.moveType === 'packing-only';
+  const note      = pricing && starting && size
+    ? estimateNote(size, packing ? 'packing-only' : 'local', starting.hours, pricing.estimatedHours, 'en', pricing.travelHours ?? 0)
+    : '';
 
   return (
-    <div className="bg-charcoal p-6 md:p-8 lg:p-10 flex flex-col h-full">
-      {/* Brand mark */}
-      <div className="mb-10 hidden lg:block">
-        <div className="h-px bg-gradient-gold mb-6" />
-        <p className="text-gold text-xs font-semibold tracking-[0.3em] uppercase mb-1">Easy Move Florida</p>
-        <p className="text-white/40 text-xs">Preliminary Estimate</p>
+    <aside aria-label="Your estimate" className="bg-navy text-white px-5 py-4 lg:p-8 lg:w-80 lg:shrink-0">
+      <p className="text-sm text-white/80">
+        Step {current} of {steps.length} · <span className="font-semibold text-white">{steps[current - 1]}</span>
+      </p>
+      <div className="flex gap-1.5 mt-2 mb-4" aria-hidden>
+        {steps.map((s, i) => <span key={s} className={`h-1 flex-1 rounded-full ${i < current ? 'bg-sun' : 'bg-white/25'}`} />)}
       </div>
 
-      {/* Steps */}
-      <ol className="space-y-0 flex-1">
-        {steps.map((s, i) => {
-          const num    = i + 1;
-          const done   = num < current;
-          const active = num === current;
-          return (
-            <li key={s.label} className="flex gap-4">
-              <div className="flex flex-col items-center">
-                <div className={cn(
-                  'w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold shrink-0 transition-all duration-300',
-                  done   ? 'bg-gold text-white' :
-                  active ? 'bg-white text-charcoal ring-2 ring-gold ring-offset-2 ring-offset-charcoal' :
-                           'bg-white/10 text-white/30',
-                )}>
-                  {done ? <Check size={13} strokeWidth={2.5} /> : num}
-                </div>
-                {i < steps.length - 1 && (
-                  <div className={cn(
-                    'w-px flex-1 my-2 min-h-[24px] transition-colors duration-300',
-                    done ? 'bg-gold/40' : 'bg-white/10',
-                  )} />
-                )}
-              </div>
-              <div className="pb-6">
-                <p className={cn(
-                  'font-semibold text-sm leading-tight transition-colors duration-300',
-                  active ? 'text-white' : done ? 'text-gold' : 'text-white/25',
-                )}>
-                  {s.label}
-                </p>
-                <p className={cn(
-                  'text-xs mt-0.5 transition-colors duration-300 hidden sm:block',
-                  active ? 'text-white/50' : 'text-white/20',
-                )}>
-                  {s.sub}
+      <div aria-live="polite">
+        {pricing && starting ? (
+          <>
+            <div className="flex lg:block items-end justify-between gap-3">
+              <div>
+                <p className="text-sm font-semibold">{pricing.holiday ? 'Holiday special price' : 'Starting price'}</p>
+                <p className="text-sm text-white/80">
+                  {starting.hours} hours · {pricing.crewSize} {packing ? 'packers' : 'movers'}{!packing && ' · 1 truck'}
                 </p>
               </div>
-            </li>
-          );
-        })}
-      </ol>
-
-      {/* Social proof snippet */}
-      <div className="hidden lg:block mb-6 border border-white/8 bg-white/[0.03] p-4">
-        <div className="flex gap-0.5 mb-2">
-          {[1,2,3,4,5].map(i => (
-            <svg key={i} className="w-3 h-3 fill-gold text-gold" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-          ))}
-        </div>
-        <p className="text-white/60 text-[11px] leading-relaxed italic">
-          &ldquo;{SIDEBAR_REVIEW.text}&rdquo;
-        </p>
-        <p className="text-white/30 text-[10px] mt-1.5">{SIDEBAR_REVIEW.name} · Google review</p>
-      </div>
-
-      {/* Live estimate panel */}
-      <div className="hidden lg:block mb-6">
-        {estimate ? (
-          <div className="border border-gold/20 bg-gold/5 p-4">
-            <div className="flex items-center gap-2 mb-2">
-              <TrendingUp size={12} className="text-gold" />
-              <p className="text-gold text-[10px] font-semibold uppercase tracking-wider">Live Estimate</p>
+              <p data-price="starting" className="font-display text-3xl lg:text-4xl font-bold leading-none lg:mt-3">{formatCurrency(starting.total)}</p>
             </div>
-            <p className="font-display text-2xl font-bold text-white mb-0.5">
-              {formatCurrency(estimate.total)}+
-            </p>
-            {rangeHigh && (
-              <p className="text-white/40 text-xs">
-                Most similar moves: {formatCurrency(estimate.total)}–{formatCurrency(rangeHigh)}
-              </p>
+            {note && (
+              <div className="mt-3 pt-3 border-t border-white/20 text-sm">
+                <p className="flex justify-between gap-3 font-semibold">
+                  <span>Typical estimate · {pricing.estimatedHours} hours</span>
+                  <span data-price="typical">{formatCurrency(pricing.total)}</span>
+                </p>
+                <p className="text-white/80 mt-1">{note}</p>
+              </div>
             )}
-            {estimate.estimatedHours > 0 && (
-              <p className="text-white/30 text-[10px] mt-2">
-                {estimate.crewSize} movers · est. {estimate.estimatedHours} hrs
-              </p>
+            {(pricing.travelHours ?? 0) > 0 && !note && (
+              <p className="text-sm text-white/80 mt-2">Includes {pricing.travelHours} h of driving between your addresses.</p>
             )}
-            {estimate.holiday && (
-              <p className="text-gold/80 text-[10px] mt-1">
-                Holiday special: ${estimate.holiday.price} for the first {estimate.holiday.hours} hrs, then ${HOURLY_RATE[2]}/hr in 15-min steps
-              </p>
+            {pricing.accessFee > 0 && (
+              <p className="text-sm text-white/80 mt-2">Includes {formatCurrency(pricing.accessFee)} for stairs.</p>
             )}
-            <p className="text-white/20 text-[10px] mt-1">Preliminary — updates as you go</p>
-          </div>
+            {pricing.holiday && (
+              <p className="text-sm text-white/80 mt-2">{holidayUntil()}. First {HOLIDAY_SPECIAL.hours} hours ${HOLIDAY_SPECIAL.price}, then the regular hourly rate.</p>
+            )}
+            <p className="hidden lg:block text-sm text-white/80 mt-2">{MIN_HOURS}-hour minimum. A coordinator confirms your price.</p>
+          </>
         ) : mode === 'referral' ? (
-          <div className="border border-gold/20 bg-gold/5 p-4">
-            <p className="text-gold text-[10px] font-semibold uppercase tracking-wider mb-2">Outside Florida</p>
-            <p className="text-white/60 text-xs leading-relaxed">
-              We do not move household goods across a state line — that needs federal operating authority we do
-              not hold. Send your details anyway and we will point you to a licensed carrier. We can still pack
-              your home and handle the Florida-side leg.
-            </p>
-          </div>
+          <p className="text-sm leading-relaxed">
+            <span className="block font-semibold mb-1">Outside Florida</span>
+            We do not move household goods across a state line. Send your details anyway and we will point you to a
+            licensed carrier. We can still pack your home and handle the Florida-side leg.
+          </p>
         ) : mode === 'custom' ? (
-          <div className="border border-gold/20 bg-gold/5 p-4">
-            <p className="text-gold text-[10px] font-semibold uppercase tracking-wider mb-2">Florida long-distance</p>
-            <p className="text-white/60 text-xs leading-relaxed">
-              Orlando, Tampa, Naples, Jacksonville — quoted per job on distance, volume and access at both ends,
-              in writing within 24 hours. No online figure, because there is no formula we would stand behind.
-            </p>
-          </div>
+          <p className="text-sm leading-relaxed">
+            <span className="block font-semibold mb-1">Quoted in writing</span>
+            This job is priced individually, so there is no automatic figure here.
+          </p>
         ) : (
-          <div className="border border-white/10 p-4">
-            <p className="text-white/25 text-xs">Your estimate will appear as you go</p>
-          </div>
+          <p className="text-sm">Pick your home size to see your price.</p>
         )}
       </div>
 
-      {/* Bottom CTA */}
-      <div className="hidden lg:block pt-6 border-t border-white/10">
-        <a href="tel:+17863051844" className="inline-block text-gold text-xs font-semibold hover:text-gold-light transition-colors">
-          Call or text: 786-305-1844
-        </a>
-        <p className="text-white/30 text-[10px] mt-1">{hoursLine('en', 'short')}</p>
-      </div>
-    </div>
-  );
-}
-
-// ─── Mobile sticky estimate bar — fixed above the call bar ───────────────────
-function MobileEstimateBar({ data }: { data: WizardData }) {
-  const estimate = getLiveEstimate(data);
-  // A hand-quoted or referred job has total 0. The desktop sidebar already
-  // showed words for it; this bar printed "$0+".
-  if (!estimate || estimate.quoteMode !== 'priced') return null;
-
-  return (
-    <div
-      className="lg:hidden fixed bottom-14 left-0 right-0 z-30 flex items-center justify-between px-5 overflow-hidden"
-      style={{
-        height: '44px',
-        backgroundColor: '#0b0b0b',
-        borderTop: '1px solid rgba(212,160,23,0.35)',
-        boxShadow: '0 -4px 20px rgba(0,0,0,0.6)',
-      }}
-    >
-      <div className="flex items-baseline gap-1.5">
-        <p style={{ color: '#d4a017', fontWeight: 700, fontSize: '18px', lineHeight: 1, fontFamily: 'var(--font-display, serif)' }}>
-          {formatCurrency(estimate.total)}<span style={{ fontSize: '11px', fontWeight: 400, opacity: 0.6 }}>+</span>
-        </p>
-        <p style={{ color: 'rgba(255,255,255,0.3)', fontSize: '9px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>est.</p>
-      </div>
-      <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: '11px' }}>
-        {estimate.crewSize} movers · {estimate.estimatedHours} hrs
-      </p>
-    </div>
-  );
-}
-
-// ─── Mobile progress bar ──────────────────────────────────────────────────────
-function MobileProgress({ current, total, data, steps }: { current: number; total: number; data: WizardData; steps: { label: string; sub: string }[] }) {
-  const pct     = Math.round(((current - 1) / (total - 1)) * 100);
-  const micro   = STEP_MICRO[current] ?? '';
-  const live     = getLiveEstimate(data);
-  const estimate = live && live.quoteMode === 'priced' ? live : null;
-
-  return (
-    <div className="lg:hidden bg-charcoal border-b border-white/10">
-      <div className="px-5 py-3 flex items-center justify-between">
-        <div>
-          <p className="text-white/60 text-xs">
-            Step <span className="text-gold font-semibold">{current}</span> of {total}
-            {' — '}
-            <span className="text-white">{steps[current - 1]?.label}</span>
-          </p>
-          <p className="text-white/30 text-[10px] mt-0.5">{micro}</p>
-        </div>
-        <div className="text-right">
-          {estimate ? (
-            <p className="text-gold text-sm font-bold">{formatCurrency(estimate.total)}+</p>
-          ) : (
-            <p className="text-white/30 text-xs">{pct}%</p>
-          )}
-        </div>
-      </div>
-      <div className="relative h-0.5 bg-white/10 overflow-hidden">
-        <div
-          className="absolute inset-y-0 left-0 bg-gold transition-all duration-500"
-          style={{ width: `${pct}%` }}
-        />
-      </div>
-    </div>
+      <a href="tel:+17863051844" className="hidden lg:inline-flex items-center min-h-[44px] mt-4 text-sm font-semibold text-sun hover:underline">
+        Call or text 786-305-1844
+      </a>
+    </aside>
   );
 }
 
@@ -370,17 +232,18 @@ export default function QuoteWizard() {
 
   const containerRef = useRef<HTMLDivElement>(null);
 
-  // ── Restore on mount: calculator choices first, then saved progress ──────
+  // False until the saved form or the URL has been read: before that, step 1 is
+  // only a placeholder and must be neither saved nor counted as viewed.
+  const [ready, setReady] = useState(false);
+  // The visitor has done something here; ExitIntent reads it from the markup.
+  const [started, setStarted] = useState(false);
+  const moved = useRef(false);
+
+  // ── Restore on mount: saved progress, then the calculator's choices on top ─
   useEffect(() => {
+    let base = DEFAULT_DATA;
+    let at = 1;
     try {
-      // Fresh choices from the homepage calculator beat an older saved session:
-      // the visitor just told us their size, so start them on the size step.
-      const fromCalculator = readCalculatorParams();
-      if (fromCalculator) {
-        setData((d) => ({ ...d, ...fromCalculator }));
-        setStep(2);
-        return;
-      }
       const saved = sessionStorage.getItem('quoteWizardData');
       if (saved) {
         const { data: savedData, step: savedStep } = JSON.parse(saved);
@@ -389,16 +252,32 @@ export default function QuoteWizard() {
           // unchecked, 'international' fell through the pricing switch and quoted
           // $800 for a service the site no longer sells. A blob saved when the
           // wizard had four steps can name step 4, which no longer exists.
-          const isPackingSaved = normalizeMoveType(savedData.moveType) === 'packing-only';
-          setData({ ...DEFAULT_DATA, ...savedData, moveType: normalizeMoveType(savedData.moveType) });
-          setStep(Math.min(savedStep, isPackingSaved ? 5 : 3));
+          const moveType = normalizeMoveType(savedData.moveType);
+          base = { ...DEFAULT_DATA, ...savedData, moveType };
+          at = Math.min(savedStep, moveType === 'packing-only' ? 5 : 3);
+          if (!base.inventory.homeSize) at = Math.min(at, 2);
+          setStarted(true);
         }
       }
     } catch { /* ignore parse errors */ }
+    if (!window.history.state?.[APPLIED]) {
+      // Fresh choices from the homepage calculator beat the older saved ones:
+      // the visitor just told us their size, so start them on the size step.
+      const chosen = readCalculatorParams(base);
+      if (chosen) {
+        base = chosen;
+        at = 2;
+        window.history.replaceState({ ...window.history.state, [APPLIED]: true }, '');
+      }
+    }
+    setData(base);
+    setStep(at);
+    setReady(true);
   }, []);
 
   // ── Persist to sessionStorage on every change ─────────────────────────────
   useEffect(() => {
+    if (!ready) return;
     if (submittedQuote) {
       sessionStorage.removeItem('quoteWizardData');
       return;
@@ -406,22 +285,17 @@ export default function QuoteWizard() {
     try {
       sessionStorage.setItem('quoteWizardData', JSON.stringify({ data, step }));
     } catch { /* ignore quota errors */ }
-  }, [data, step, submittedQuote]);
+  }, [ready, data, step, submittedQuote]);
 
-  function scrollToWizard() {
-    setTimeout(() => {
-      if (!containerRef.current) return;
-      const top = containerRef.current.getBoundingClientRect().top + window.scrollY - 90;
-      window.scrollTo({ top, behavior: 'smooth' });
-    }, 30);
-  }
-
+  // ── A new step: bring it into view and read its heading out ───────────────
   useEffect(() => {
-    if (submittedQuote) {
-      // Jump to top instantly — no animation, prevents jarring mid-page scroll
-      window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
-    }
-  }, [submittedQuote]);
+    if (!moved.current) return;
+    moved.current = false;
+    const box = containerRef.current;
+    if (!box) return;
+    window.scrollTo({ top: box.getBoundingClientRect().top + window.scrollY - 90, behavior: 'smooth' });
+    box.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+  }, [step, submittedQuote]);
 
   const isPacking  = data.moveType === 'packing-only';
   const totalSteps = isPacking ? 5 : 3;
@@ -429,6 +303,7 @@ export default function QuoteWizard() {
 
   // ── Track funnel step views ────────────────────────────────────────────────
   useEffect(() => {
+    if (!ready) return;
     try {
       /* eslint-disable */
       const w = window as unknown as Record<string, unknown>;
@@ -436,16 +311,17 @@ export default function QuoteWizard() {
       (w['dataLayer'] as unknown[]).push({
         event: 'quote_step_viewed',
         step_number: step,
-        step_name: activeSteps[step - 1]?.label ?? '',
+        step_name: STEP_NAMES[isPacking ? 'packing' : 'default'][step - 1] ?? '',
         move_type: data.moveType,
       });
       /* eslint-enable */
     } catch {}
-  }, [step, data.moveType]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [ready, step, data.moveType]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const update = (patch: Partial<WizardData>) => setData((d) => ({ ...d, ...patch }));
-  const next   = () => { setStep((s) => Math.min(s + 1, totalSteps)); scrollToWizard(); };
-  const back   = () => { setStep((s) => Math.max(s - 1, 1)); scrollToWizard(); };
+  const update = (patch: Partial<WizardData>) => { setStarted(true); setData((d) => ({ ...d, ...patch })); };
+  const go     = (to: number) => { setStarted(true); moved.current = true; setStep(Math.min(Math.max(to, 1), totalSteps)); };
+  const next   = () => go(step + 1);
+  const back   = () => go(step - 1);
 
   async function handleSubmit() {
     // 55s timeout — Vercel Hobby functions cut off at 60s.
@@ -457,105 +333,60 @@ export default function QuoteWizard() {
       controller.abort();
     }, TIMEOUT_MS);
 
-    const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
-    const tag = isMobile ? '[QuoteWizard][mobile]' : '[QuoteWizard][desktop]';
-
-    console.log(tag, 'handleSubmit fired — payload:', {
-      moveType:  data.moveType,
-      homeSize:  data.inventory.homeSize,
-      fromCity:  data.fromCity  || data.fromState,
-      toCity:    data.toCity    || data.toState,
-      firstName: data.firstName || '(empty)',
-      lastName:  data.lastName  || '(empty)',
-      email:     data.email     || '(empty)',
-      phone:     data.phone     || '(empty)',
-    });
-
     try {
-      const bodyStr = JSON.stringify({ ...data, locale: 'en', attribution: readAttribution() });
-      console.log(tag, 'fetch → POST /api/quotes, body size:', bodyStr.length, 'bytes');
-
+      // `access` only redraws the building questions; what they cost is in inventory.
+      const { access: _access, ...payload } = data;
       const res = await fetch('/api/quotes', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body:    bodyStr,
+        body:    JSON.stringify({ ...payload, locale: 'en', attribution: readAttribution() }),
         signal:  controller.signal,
       });
-
-      clearTimeout(timeoutId);
-      console.log(tag, 'fetch resolved — status:', res.status, res.statusText);
-
-      const payload = await res.json().catch((parseErr) => {
-        console.warn(tag, 'Could not parse response JSON:', parseErr);
-        return {};
-      });
-
-      console.log(tag, 'response payload:', JSON.stringify(payload).slice(0, 200));
-
-      if (res.ok) {
-        console.log(tag, 'SUCCESS — triggering QuoteSummary');
-        setSubmittedQuote(payload);
-        try {
-          reportLead({
-            response: payload, form: 'quote', locale: 'en', honeypot: data[HONEYPOT_FIELD],
-            vercelEvent: 'quote_submitted',
-            vercelProps: { move_type: data.moveType, home_size: data.inventory.homeSize ?? '' },
-          });
-          const viewedCase = lastCase();
-          if (viewedCase) trackCase('case_study_form_submit', { slug: viewedCase, form: 'quote' });
-        } catch {}
-      } else {
-        const msg = payload?.error ?? `Server error ${res.status}`;
-        console.error(tag, 'Non-OK response:', res.status, msg);
-        throw new Error(msg);
+      const reply = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        console.error('[QuoteWizard] /api/quotes answered', res.status);
+        throw new Error(reply?.error ?? `Server error ${res.status}.`);
       }
-    } catch (err) {
+      moved.current = true;
+      setSubmittedQuote(reply);
+      try {
+        reportLead({
+          response: reply, form: 'quote', locale: 'en', honeypot: data[HONEYPOT_FIELD],
+          vercelEvent: 'quote_submitted',
+          vercelProps: { move_type: data.moveType, home_size: data.inventory.homeSize ?? '' },
+        });
+        const viewedCase = lastCase();
+        if (viewedCase) trackCase('case_study_form_submit', { slug: viewedCase, form: 'quote' });
+      } catch {}
+    } finally {
       clearTimeout(timeoutId);
-      console.error(tag, 'Submit failed:', err instanceof Error ? err.message : err);
-      throw err;
     }
   }
 
   const stepProps = { data, update, onNext: next, onBack: back };
 
   return (
-    <>
-      <div ref={containerRef} className="overflow-hidden border border-gray-100 shadow-luxury">
-        {submittedQuote ? (
-          <QuoteSummary quote={submittedQuote} data={data} embedded />
-        ) : (
-          <>
-            <MobileProgress current={step} total={totalSteps} data={data} steps={activeSteps} />
-            <div className="flex flex-col lg:flex-row">
-              <div className="lg:w-64 xl:w-72 shrink-0 hidden lg:block">
-                <SidebarSteps current={step} data={data} steps={activeSteps} />
-              </div>
-              <div className="flex-1 bg-white p-6 md:p-10 min-h-[400px] sm:min-h-[520px] relative overflow-hidden">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
-                    key={step}
-                    initial={{ opacity: 0, x: 24 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    exit={{ opacity: 0, x: -24 }}
-                    transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                    className="h-full"
-                  >
-                    {step === 1 && <Step1MoveType {...stepProps} />}
-                    {step === 2 && <Step2HomeSize {...stepProps} />}
-                    {/* Packing-only flow: Materials → Schedule → Contact */}
-                    {step === 3 && isPacking  && <StepPackingMaterials {...stepProps} />}
-                    {step === 4 && isPacking  && <Step5Schedule {...stepProps} />}
-                    {step === 5 && isPacking  && <Step6Contact {...stepProps} onSubmit={handleSubmit} />}
-                    {/* Standard 3-step flow: Move type → Home size → Contact */}
-                    {step === 3 && !isPacking && <Step6Contact {...stepProps} onSubmit={handleSubmit} />}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-            </div>
-          </>
-        )}
-      </div>
-      {!submittedQuote && <MobileEstimateBar data={data} />}
-    </>
+    <div
+      ref={containerRef}
+      data-quote-started={started || !!submittedQuote}
+      className="overflow-hidden rounded-2xl bg-white shadow-[0_10px_40px_rgba(16,44,55,0.12)]"
+    >
+      {submittedQuote ? (
+        <QuoteSummary quote={submittedQuote} data={data} embedded />
+      ) : (
+        <div className="flex flex-col lg:flex-row-reverse">
+          <Summary current={step} data={data} steps={activeSteps} />
+          <div className="flex-1 min-w-0 p-5 md:p-8 relative">
+            {step === 1 && <Step1MoveType {...stepProps} />}
+            {step === 2 && <Step2HomeSize {...stepProps} />}
+            {/* Packing-only flow: Materials → Schedule → Contact */}
+            {step === 3 && isPacking  && <StepPackingMaterials {...stepProps} />}
+            {step === 4 && isPacking  && <Step5Schedule {...stepProps} />}
+            {/* Standard 3-step flow: Move type → Home size → Contact */}
+            {step === totalSteps && <Step6Contact {...stepProps} onSubmit={handleSubmit} />}
+          </div>
+        </div>
+      )}
+    </div>
   );
 }

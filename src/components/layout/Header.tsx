@@ -1,11 +1,12 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { Menu, X, Phone, MessageCircle } from 'lucide-react';
+import { Menu, X, Phone, MessageCircle, PhoneIncoming } from 'lucide-react';
 import Button from '@/components/ui/Button';
 import { whatsappUrl } from '@/lib/data/contact';
+import { OPEN_CALLBACK_EVENT } from '@/components/forms/CallbackLauncher';
 import { localeOfPath, switchPath } from '@/lib/seo/routes';
 import { requestFormHref, goToRequestForm } from '@/lib/requestForm';
 
@@ -50,13 +51,29 @@ export default function Header() {
   const isRu = locale === 'ru';
   const isUa = locale === 'uk';
   const isHome = pathname === '/' || pathname === '/ru' || pathname === '/ua';
+  // The two pages with the estimate card: a shorter navy bar, the call in words,
+  // and no second "Calculate" button while the card's own button is on screen.
+  const compact = pathname === '/' || pathname === '/quote';
+  const [pastCard, setPastCard] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
   const NAV_LINKS = isRu ? NAV_LINKS_RU : isUa ? NAV_LINKS_UA : NAV_LINKS_EN;
 
   useEffect(() => {
-    const handler = () => setScrolled(window.scrollY > 60);
+    const handler = () => { setScrolled(window.scrollY > 60); setPastCard(window.scrollY > 800); };
     window.addEventListener('scroll', handler, { passive: true });
     return () => window.removeEventListener('scroll', handler);
   }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      setMenuOpen(false);
+      menuButton.current?.focus();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   // Which counterparts exist is read from lib/seo/routes, the same table the
   // pages and the sitemap use, so the switch cannot drift from them — scripts/links.test.ts
@@ -76,11 +93,11 @@ export default function Header() {
     <header
       className={cn(
         'fixed top-0 left-0 right-0 z-50 transition-all duration-300',
-        scrolled || !isHome ? 'header-glass' : 'bg-transparent',
+        compact ? 'bg-navy' : scrolled || !isHome ? 'header-glass' : 'bg-transparent',
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
+        <div className={cn('flex items-center justify-between', compact ? 'h-16 lg:h-20' : 'h-20')}>
           {/* Logo */}
           <Link href={isRu ? '/ru' : isUa ? '/ua' : '/'} className="flex items-center gap-2">
             <span className={cn('font-display text-2xl font-bold tracking-tight transition-colors', textColor)}>
@@ -142,8 +159,8 @@ export default function Header() {
               786-305-1844
             </a>
 
-            <Link href={requestFormHref(locale)} onClick={(e) => goToRequestForm(e, locale)}>
-              <Button size="sm" variant="primary">
+            <Link href={requestFormHref(locale)} onClick={(e) => goToRequestForm(e, locale)} className={cn(compact && (pathname === '/quote' ? 'hidden' : !pastCard && 'invisible'))}>
+              <Button size="sm" variant={compact ? 'cta' : 'primary'}>
                 {isRu ? 'Рассчитать' : isUa ? 'Розрахувати' : 'Calculate My Move'}
               </Button>
             </Link>
@@ -151,7 +168,7 @@ export default function Header() {
 
           {/* Mobile: lang + phone + hamburger */}
           <div className="md:hidden flex items-center gap-1">
-            {langLinks.map((l) => (
+            {!compact && langLinks.map((l) => (
               <Link
                 key={l.label}
                 href={l.href}
@@ -163,16 +180,24 @@ export default function Header() {
             ))}
             <a
               href="tel:+17863051844"
-              aria-label="Call us"
-              className="flex items-center gap-1.5 px-3 py-2 text-xs font-bold tracking-wide text-white/90 hover:text-gold transition-colors"
+              aria-label="Call 786-305-1844"
+              className={cn(
+                'flex items-center gap-1.5 px-3 py-2 text-xs font-bold tracking-wide text-white/90 hover:text-gold transition-colors',
+                compact && 'min-h-[44px] text-sm text-white',
+              )}
             >
-              <Phone size={15} className="text-gold" />
+              <Phone size={15} className={compact ? 'text-sun' : 'text-gold'} />
+              {compact && <span className="max-[359px]:hidden sm:hidden">Call</span>}
               <span className="hidden sm:inline">786-305-1844</span>
             </a>
             <button
+              ref={menuButton}
+              type="button"
               className="p-2.5 -mr-1 text-white"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label="Toggle menu"
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
             >
               {menuOpen ? <X size={24} /> : <Menu size={24} />}
             </button>
@@ -184,7 +209,7 @@ export default function Header() {
           renders on every page, so importing an animation library here put it
           in every bundle on the site for one 0.18s fade. */}
       {menuOpen && (
-        <div className="mobile-menu-in md:hidden bg-charcoal border-t border-white/10 shadow-lg">
+        <div id="mobile-menu" className="mobile-menu-in md:hidden bg-charcoal border-t border-white/10 shadow-lg max-h-[calc(100dvh-4rem)] overflow-y-auto">
             <div className="px-4 py-6 space-y-4">
               {NAV_LINKS.map((link) => (
                 <Link
@@ -206,6 +231,22 @@ export default function Header() {
               <a href="tel:+17863051844" className="flex items-center gap-2 text-white/80 py-2" onClick={() => setMenuOpen(false)}>
                 <Phone size={14} className="text-gold" /> 786-305-1844
               </a>
+              <button
+                type="button"
+                className="flex items-center gap-2 text-white/80 py-2"
+                onClick={() => { setMenuOpen(false); window.dispatchEvent(new Event(OPEN_CALLBACK_EVENT)); }}
+              >
+                <PhoneIncoming size={14} className="text-gold" /> {isRu ? 'Перезвоните мне' : isUa ? 'Передзвоніть мені' : 'Call me back'}
+              </button>
+              {compact && (
+                <div className="flex gap-6">
+                  {langLinks.map((l) => (
+                    <Link key={l.label} href={l.href} hrefLang={l.hl} className="text-white/80 py-2" onClick={() => setMenuOpen(false)}>
+                      {l.hl === 'ru' ? 'Русский' : l.hl === 'uk' ? 'Українська' : 'English'}
+                    </Link>
+                  ))}
+                </div>
+              )}
               <Link href={requestFormHref(locale)} onClick={(e) => { setMenuOpen(false); goToRequestForm(e, locale); }}>
                 <Button size="md" variant="primary" className="w-full mt-2">
                   {isRu ? 'Рассчитать переезд' : isUa ? 'Розрахувати переїзд' : 'Calculate My Move'}

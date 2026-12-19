@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import Button from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 import type { WizardData } from './QuoteWizard';
+import { fieldClass } from './choice';
 
 interface Props { data: WizardData; update: (p: Partial<WizardData>) => void; onNext: () => void; onBack: () => void }
 
@@ -21,38 +22,31 @@ export default function Step5Schedule({ data, update, onNext, onBack }: Props) {
 
   return (
     <div>
-      <h2 className="font-display text-2xl font-semibold text-charcoal mb-2">When do you need to move?</h2>
-      <p className="text-gray-500 text-sm mb-8">Select your preferred date. We book at least 3 days out to ensure crew availability.</p>
+      <h2 tabIndex={-1} className="font-display text-2xl font-semibold text-navy mb-2 focus:outline-none">When do you need to move?</h2>
+      <p className="text-gray-600 text-sm mb-6">Select your preferred date. We book at least 3 days out to ensure crew availability.</p>
 
       <div className="mb-6">
-        <label className="block text-sm font-medium text-charcoal mb-2">Preferred Move Date</label>
+        <label htmlFor="packing-date" className="block text-sm font-semibold text-navy mb-2">Preferred date</label>
         <input
+          id="packing-date"
           type="date"
           min={minDateStr}
           value={data.preferredDate || minDateStr}
           onChange={(e) => update({ preferredDate: e.target.value })}
-          className="block w-full px-4 py-4 bg-white border-2 border-gold/40 text-charcoal text-base font-medium cursor-pointer focus:outline-none focus:border-gold focus:ring-2 focus:ring-gold/20 hover:border-gold/60 transition-colors"
+          className={cn(fieldClass, 'cursor-pointer')}
           style={{ colorScheme: 'light' }}
         />
-        <p className="text-gray-400 text-xs mt-2">Tap to change your preferred move date</p>
       </div>
 
-      <button
-        type="button"
-        onClick={() => update({ flexibleDates: !data.flexibleDates })}
-        className={cn(
-          'flex items-center gap-3 p-4 border w-full md:w-auto transition-all mb-8',
-          data.flexibleDates ? 'border-gold bg-gold/5' : 'border-gray-200 hover:border-gold/40',
-        )}
-      >
-        <div className={cn('w-5 h-5 border flex items-center justify-center', data.flexibleDates ? 'border-gold bg-gold' : 'border-gray-300')}>
-          {data.flexibleDates && <span className="text-white text-xs leading-none">✓</span>}
-        </div>
-        <div className="text-left">
-          <p className={cn('font-medium text-sm', data.flexibleDates ? 'text-charcoal' : 'text-charcoal')}>My dates are flexible</p>
-          <p className="text-gray-400 text-xs mt-0.5">Flexible scheduling may allow for better availability and pricing</p>
-        </div>
-      </button>
+      <label className="mb-6 flex items-center gap-3 min-h-[44px] text-navy cursor-pointer w-fit">
+        <input
+          type="checkbox"
+          checked={data.flexibleDates}
+          onChange={(e) => update({ flexibleDates: e.target.checked })}
+          className="w-5 h-5 accent-pine"
+        />
+        My dates are flexible
+      </label>
 
       {/* Soft urgency */}
       <div className="mb-8 flex items-start gap-3 bg-gold/5 border border-gold/15 px-4 py-3">
@@ -63,12 +57,9 @@ export default function Step5Schedule({ data, update, onNext, onBack }: Props) {
         </p>
       </div>
 
-      <div className="flex justify-between items-center">
-        <Button variant="ghost" onClick={onBack}>Back</Button>
-        <div className="flex items-center gap-4">
-          <p className="text-gray-400 text-xs hidden sm:block">Almost done — just one more step</p>
-          <Button onClick={onNext} disabled={!data.preferredDate && !data.flexibleDates}>Continue</Button>
-        </div>
+      <div className="flex justify-between items-center gap-3">
+        <Button variant="ghost" onClick={onBack} className="rounded-lg">Back</Button>
+        <Button variant="cta" size="lg" onClick={onNext}>Continue</Button>
       </div>
     </div>
   );

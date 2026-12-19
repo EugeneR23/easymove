@@ -18,7 +18,6 @@ import RecentProjects from '@/components/projects/RecentProjects';
 import { getPublishedProjects } from '@/lib/data/projects';
 import FounderBlock from '@/components/home/FounderBlock';
 import CTABanner from '@/components/home/CTABanner';
-import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import { alternatesFor } from '@/lib/seo/routes';
 import { TWITTER_CARD_URL, ogCard } from '@/lib/seo/og';
 
@@ -53,7 +52,7 @@ export default function HomePage() {
   return (
     <>
       <Header />
-      <main className="pb-16 lg:pb-0">
+      <main>
         <HeroSection />
         <PricingTransparency costLinks={COST_LINKS} />
         <ServicesPreview />
@@ -67,7 +66,6 @@ export default function HomePage() {
         <CTABanner />
       </main>
       <Footer />
-      <MobileStickyBar />
     </>
   );
 }

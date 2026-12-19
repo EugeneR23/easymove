@@ -19,6 +19,8 @@ export default function ExitIntent() {
 
     // Desktop: mouse moves toward the top of the viewport (toward browser chrome / back button)
     const onMouseLeave = (e: MouseEvent) => {
+      // Not over a form the visitor has started or already sent.
+      if (document.querySelector('[data-quote-started="true"]')) return;
       if (!triggered.current && e.clientY <= 8) {
         triggered.current = true;
         setVisible(true);
@@ -82,6 +84,8 @@ export default function ExitIntent() {
             <div className="flex gap-2 flex-wrap sm:flex-nowrap">
               <input
                 type="tel"
+                autoComplete="tel"
+                aria-label="Your phone number"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="Your phone number"

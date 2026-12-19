@@ -16,8 +16,9 @@ import QuickLeadForm, { type FormLocale } from './QuickLeadForm';
  *   each other);
  * - on a desktop, a small button sits in the bottom-right corner.
  *
- * Not shown in /admin, and the desktop button is hidden on /quote, where the
- * wizard and the exit-intent popup already ask for a phone.
+ * Not shown in /admin. The desktop button is hidden on /quote, where the wizard
+ * already asks for a phone, and on the English homepage, where "Call me back"
+ * sits under the estimate card instead of competing with its button.
  */
 export const OPEN_CALLBACK_EVENT = 'easymove:open-callback';
 
@@ -53,11 +54,11 @@ export default function CallbackLauncher() {
   }, [open, locale, pathname]);
 
   if (pathname.startsWith('/admin')) return null;
-  const onQuote = pathname === '/quote';
+  const hasOwnButton = pathname === '/quote' || pathname === '/';
 
   return (
     <>
-      {!onQuote && !open && (
+      {!hasOwnButton && !open && (
         <button
           type="button"
           onClick={() => setOpen(true)}

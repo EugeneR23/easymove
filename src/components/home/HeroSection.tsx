@@ -1,392 +1,242 @@
 'use client';
 
 import { useState } from 'react';
-import { THUMBTACK } from '@/lib/data/credentials';
 import Link from 'next/link';
 import Image from 'next/image';
-import Button from '@/components/ui/Button';
-import HolidaySpecial from '@/components/home/HolidaySpecial';
-import { Phone, ArrowRight, CheckCircle, MessageCircle, Star } from 'lucide-react';
-import { localStartingPrice, holidayStartingPrice, packingStartingPrice, startingHours, crewOptions, effectiveCrew, TRUCK_FEE, HOURLY_RATE, PACKING_HOURLY_RATE } from '@/lib/pricing';
-import { formatCurrency } from '@/lib/utils';
+import { ArrowRight, CheckCircle, MessageCircle, PhoneIncoming, Star } from 'lucide-react';
+import { THUMBTACK } from '@/lib/data/credentials';
+import { parkingPolicy, stairsCopy } from '@/lib/data/policies';
+import { crewOptions, effectiveCrew, sizeEstimate, HOLIDAY_SPECIAL, HOURLY_RATE, MIN_HOURS, PACKING_HOURLY_RATE, TRUCK_FEE } from '@/lib/pricing';
+import { estimateNote, holidayUntil } from '@/lib/pricingCopy';
 import { whatsappUrl } from '@/lib/data/contact';
+import { cn, formatCurrency } from '@/lib/utils';
+import { useHoliday } from '@/components/home/HolidayGate';
+import { OPEN_CALLBACK_EVENT } from '@/components/forms/CallbackLauncher';
 import type { HomeSize, CrewSize, MoveType } from '@/types';
 
+const TYPES: { value: MoveType; label: string }[] = [
+  { value: 'local', label: 'Local' },
+  { value: 'long-distance', label: 'Long distance' },
+  { value: 'packing-only', label: 'Packing' },
+  { value: 'specialty', label: 'Specialty' },
+];
+
 // Hours and prices come from lib/pricing — this list only names the sizes.
-// It used to carry its own hours and its own packing rate, and the 2-bedroom
-// "from" here drifted to $710 while /pricing said $645.
 const SIZES: { value: HomeSize; label: string }[] = [
   { value: 'studio', label: 'Studio' },
-  { value: '1br', label: '1 BR' },
-  { value: '2br', label: '2 BR' },
-  { value: '3br', label: '3 BR' },
-  { value: '4br+', label: '4+ BR' },
+  { value: '1br', label: '1 Bedroom' },
+  { value: '2br', label: '2 Bedrooms' },
+  { value: '3br', label: '3 Bedrooms' },
+  { value: '4br+', label: '4+ Bedrooms' },
   { value: 'office', label: 'Office' },
 ];
-const packingPrice = packingStartingPrice;
 
-const PARTICLES = [
-  { top: '18%', left: '8%',  size: 3, cls: 'animate-float-a' },
-  { top: '62%', left: '5%',  size: 2, cls: 'animate-float-b' },
-  { top: '35%', left: '48%', size: 2, cls: 'animate-float-c' },
-  { top: '75%', left: '72%', size: 3, cls: 'animate-float-a' },
-  { top: '22%', left: '90%', size: 2, cls: 'animate-float-b' },
-  { top: '55%', left: '85%', size: 3, cls: 'animate-float-c' },
-];
+const choice = (on: boolean) => cn(
+  'min-h-[44px] rounded-lg border text-sm font-semibold leading-tight transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2',
+  on ? 'border-pine bg-mint text-navy' : 'border-gray-300 bg-white text-gray-700 hover:border-pine',
+);
 
 export default function HeroSection() {
   const [moveType, setMoveType] = useState<MoveType>('local');
-  const [homeSize, setHomeSize] = useState<HomeSize | null>(null);
+  const [homeSize, setHomeSize] = useState<HomeSize>('1br');
   const [crew, setCrew] = useState<CrewSize>(2);
+  const holidayOn = useHoliday();
 
-  const showSizeGrid = moveType === 'local' || moveType === 'packing-only';
-  const sizeHours = homeSize ? startingHours(homeSize, moveType === 'packing-only') : null;
-  // Holiday special (owner, 2026-12-15): a local move with 2 movers, booked by
-  // January 15, is $499 for the first 3 hours, then $129/hr in 15-minute steps.
-  const fromLocal = (size: HomeSize, c: CrewSize) => holidayStartingPrice(size, c) ?? localStartingPrice(size, c);
-  const holidayPrice = homeSize && moveType === 'local' ? holidayStartingPrice(homeSize, crew) : null;
-  const price =
-    homeSize && moveType === 'local'
-      ? fromLocal(homeSize, crew)
-      : homeSize && moveType === 'packing-only'
-        ? packingPrice(homeSize, crew)
-        : null;
+  const kind = moveType === 'local' || moveType === 'packing-only' ? moveType : null;
+  const est = kind ? sizeEstimate(homeSize, crew, kind, holidayOn) : null;
+  const note = kind && est ? estimateNote(homeSize, kind, est.starting.hours, est.typical.hours) : '';
+  const people = kind === 'packing-only' ? 'packers' : 'movers';
+  const quoteHref = kind ? `/quote?type=${moveType}&size=${encodeURIComponent(homeSize)}&crew=${crew}` : `/quote?type=${moveType}`;
 
-  const quoteHref = `/quote${moveType ? `?type=${moveType}` : ''}${homeSize ? `&size=${homeSize}` : ''}${crew ? `&crew=${crew}` : ''}`;
-
-  // min-h-[100dvh] (not min-h-screen) prevents iOS Safari layout jump
-  // when the URL bar shows/hides. Critical for mobile hero sections.
   return (
-    <section className="relative min-h-[100dvh] flex items-center overflow-hidden bg-charcoal">
-      {/* Background */}
-      <div className="absolute inset-0 animate-kenburns">
-        <Image
-          src="/images/Hero.png"
-          alt="Easy Move Florida crew during a local residential move in South Florida"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[center_40%]"
-        />
-      </div>
-      <div className="absolute inset-0 bg-charcoal/50" />
-      <div className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/10 to-charcoal/35" />
-      <div
-        className="absolute inset-0"
-        style={{ background: 'radial-gradient(ellipse 80% 70% at 50% 45%, transparent 40%, rgba(28,28,30,0.35) 100%)' }}
+    <section className="relative overflow-hidden bg-navy">
+      <Image
+        src="/images/Hero.png"
+        alt="Easy Move Florida crew during a local residential move in South Florida"
+        fill
+        priority
+        sizes="100vw"
+        className="object-cover object-[center_40%]"
       />
-      <div className="absolute inset-0 grain-overlay z-[2]" />
-      <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-gold z-[3]" />
-      <div className="absolute bottom-0 left-0 right-0 h-px gold-separator z-[3]" />
+      {/* Solid behind the words, clear over the crew. */}
+      <div className="absolute inset-0 bg-navy/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy lg:via-navy/80 lg:to-navy/30" />
 
-      {/* Ambient glow orb */}
-      <div
-        className="absolute -left-32 top-1/3 w-[560px] h-[560px] rounded-full pointer-events-none z-[2] hero-orb"
-        style={{ background: 'radial-gradient(circle, rgba(201,168,76,0.07) 0%, transparent 70%)' }}
-      />
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-8 lg:pt-28 lg:pb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-14 items-center">
 
-      {/* Floating particles */}
-      {PARTICLES.map((p, i) => (
-        <span
-          key={i}
-          aria-hidden
-          className={`absolute rounded-full bg-gold/30 pointer-events-none z-[2] ${p.cls}`}
-          style={{ top: p.top, left: p.left, width: p.size, height: p.size }}
-        />
-      ))}
-
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pt-28 pb-12 lg:pt-32 lg:pb-16">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-center">
-
-          {/* ── Left: Headline ─────────────────────────────────────── */}
-          <div className="lg:col-span-6">
-            <HolidaySpecial className="mb-6" />
-            {/* Eyebrow badge */}
-            <div
-              className="hero-slide-l inline-flex items-center gap-2 border border-gold/40 bg-black/20 backdrop-blur-[2px] px-4 py-1.5 mb-3"
-              style={{ animationDelay: '0.05s' }}
-            >
-              <span className="w-1.5 h-1.5 rounded-full bg-gold inline-block shrink-0" />
-              <span className="text-gold text-xs font-semibold tracking-[0.08em] sm:tracking-[0.2em] uppercase">
-                Hollywood · Aventura · Sunny Isles · Fort Lauderdale · Miami
-              </span>
-            </div>
-
-            {/* Real Thumbtack rating ribbon */}
+          {/* ── Left: what, where, why ──────────────────────────────── */}
+          <div className="lg:col-span-6 text-white">
+            <p className="hidden sm:block text-sun text-sm font-semibold tracking-wide mb-3">
+              Hollywood · Aventura · Sunny Isles · Fort Lauderdale · Miami
+            </p>
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.05] mb-2 lg:mb-5">
+              South Florida movers
+            </h1>
+            <p className="text-base lg:text-lg leading-snug lg:leading-relaxed text-white/90 max-w-lg mb-2 lg:mb-5">
+              See your starting price with the truck included. No phone number needed.
+            </p>
             <a
               href={THUMBTACK.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="hero-slide-l inline-flex items-center gap-2 mb-6 hover:opacity-80 transition-opacity"
-              style={{ animationDelay: '0.12s' }}
+              className="inline-flex items-center gap-2 text-sm font-semibold text-white underline-offset-4 hover:underline lg:mb-7"
             >
-              <span className="flex items-center gap-0.5">
-                {[1, 2, 3, 4, 5].map(i => <Star key={i} size={12} className="fill-gold text-gold" />)}
-              </span>
-              <span className="text-white/80 text-xs font-semibold">
-                {THUMBTACK.rating} · {THUMBTACK.reviewCount} reviews on Thumbtack
-              </span>
+              <Star size={16} className="fill-sun text-sun" aria-hidden />
+              {THUMBTACK.rating} · {THUMBTACK.reviewCount} reviews on Thumbtack
             </a>
-
-            {/* Word-by-word headline reveal — CSS, not motion/react. This H1 is
-                the LCP element; animating it through hydration measured 8.7s LCP
-                on mobile. The stagger is the same, it just starts at first paint.
-                See .hero-word in globals.css. */}
-            <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold text-white leading-[1.08] mb-5 drop-shadow-[0_2px_24px_rgba(0,0,0,0.5)]">
-              {'South Florida movers'.split(' ').flatMap((word, i, arr) => [
-                <span key={i} className="hero-word" style={{ animationDelay: `${0.04 + i * 0.045}s` }}>
-                  {word}
-                </span>,
-                i < arr.length - 1 ? ' ' : null,
-              ])}
-              <br />
-              <span className="gold-text">
-                {'you can trust.'.split(' ').flatMap((word, i, arr) => [
-                  <span key={i} className="hero-word" style={{ animationDelay: `${0.175 + i * 0.045}s` }}>
-                    {word}
-                  </span>,
-                  i < arr.length - 1 ? ' ' : null,
-                ])}
-              </span>
-            </h1>
-
-            {/* Subhead */}
-            <p
-              className="hero-rise text-gray-300 text-base lg:text-lg max-w-lg mb-8 leading-relaxed"
-              style={{ animationDelay: '0.22s' }}
-            >
-              From $129/hour with 3-hour minimum. Russian + English. WhatsApp.
-              Owner-led crew, transparent pricing, careful handling.
-            </p>
-
-            {/* Key selling points */}
-            <div className="space-y-2.5 mb-8 hidden lg:block">
+            <ul className="hidden lg:block space-y-3 text-base text-white/90">
               {[
-                'Hourly rate locked — same rate if the job runs longer',
-                'Building / HOA / COI paperwork handled',
-                'Owner-led by Evgenii, direct WhatsApp',
-              ].map((item, i) => (
-                <div
-                  key={item}
-                  className="hero-slide-l flex items-center gap-2.5"
-                  style={{ animationDelay: `${0.3 + i * 0.08}s` }}
-                >
-                  <CheckCircle size={14} className="text-gold shrink-0" />
-                  <span className="text-white/70 text-sm">{item}</span>
-                </div>
+                `From $${HOURLY_RATE[2]}/hour with a ${MIN_HOURS}-hour minimum. The rate stays the same if the job runs longer`,
+                'Building, HOA and COI paperwork handled',
+                'Owner-led by Evgenii, in English and Russian',
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-2.5">
+                  <CheckCircle size={18} className="text-sun shrink-0 mt-1" aria-hidden />
+                  {item}
+                </li>
               ))}
-            </div>
-
-            {/* Phone + availability — desktop */}
-            <div
-              className="hero-rise hidden lg:flex items-center gap-5"
-              style={{ animationDelay: '0.5s' }}
-            >
-              <a
-                href="tel:+17863051844"
-                className="inline-flex items-center gap-2 text-white font-bold text-sm hover:text-gold transition-colors"
-              >
-                <Phone size={15} className="text-gold" />
-                786-305-1844
-              </a>
-              <span className="text-white/20">|</span>
-              <a
-                href={whatsappUrl()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-white/70 text-sm font-semibold hover:text-gold transition-colors"
-              >
-                <MessageCircle size={13} className="text-gold" />
-                WhatsApp
-              </a>
-            </div>
+            </ul>
           </div>
 
-          {/* ── Right: Calculator Card ────────────────────────────── */}
-          <div className="hero-card lg:col-span-6" style={{ animationDelay: '0.1s' }}>
-            <div className="bg-white shadow-[0_25px_60px_rgba(0,0,0,0.4)] w-full overflow-hidden">
+          {/* ── Right: the estimate ─────────────────────────────────── */}
+          <div className="lg:col-span-6 lg:max-w-[480px] lg:w-full lg:justify-self-end">
+            <div className="bg-white text-navy rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.3)] p-4 sm:p-6">
+              <h2 className="font-display text-2xl font-bold mb-3">Estimate your local move</h2>
 
-              {/* Card header — dark with rates */}
-              <div className="bg-charcoal px-5 sm:px-6 py-4">
-                <p className="text-white font-display text-base font-bold mb-2">Calculate My Move</p>
-                <div className="flex items-center gap-3 text-gray-400 text-[11px]">
-                  <span><span className="text-gold font-semibold">$129</span>/hr · 2 movers</span>
-                  <span className="text-white/20">|</span>
-                  <span><span className="text-gold font-semibold">$179</span>/hr · 3 movers</span>
-                  <span className="text-white/20">|</span>
-                  <span>3-hr min</span>
-                </div>
+              <div role="group" aria-label="Type of move" className="grid grid-cols-4 gap-1.5 mb-3">
+                {TYPES.map((t) => (
+                  <button
+                    key={t.value}
+                    type="button"
+                    aria-pressed={moveType === t.value}
+                    onClick={() => setMoveType(t.value)}
+                    className={cn(choice(moveType === t.value), 'px-0.5 text-xs sm:text-sm')}
+                  >
+                    {t.label}
+                  </button>
+                ))}
               </div>
 
-              {/* Card body */}
-              <div className="px-5 sm:px-6 py-5">
-
-                {/* Move type */}
-                <p className="text-charcoal text-[11px] font-semibold uppercase tracking-wider mb-2">Type of move</p>
-                <div className="grid grid-cols-4 gap-1.5 mb-5">
-                  {([
-                    { v: 'local' as MoveType, l: 'Local' },
-                    { v: 'long-distance' as MoveType, l: 'Long Dist.' },
-                    { v: 'packing-only' as MoveType, l: 'Packing' },
-                    { v: 'specialty' as MoveType, l: 'Specialty' },
-                  ]).map(t => (
-                    <button
-                      key={t.v}
-                      onClick={() => { setMoveType(t.v); setHomeSize(null); }}
-                      className={`py-2 px-1 text-[11px] font-semibold border transition-all duration-150 text-center ${
-                        moveType === t.v
-                          ? 'border-gold bg-gold text-charcoal'
-                          : 'border-gray-200 text-gray-500 hover:border-gold/40 hover:bg-gold/5'
-                      }`}
-                    >
-                      {t.l}
-                    </button>
-                  ))}
-                </div>
-
-                {/* Home size grid */}
-                {showSizeGrid && (
-                  <>
-                    <p className="text-charcoal text-[11px] font-semibold uppercase tracking-wider mb-2">Home size</p>
-                    <div className="grid grid-cols-3 gap-1.5 mb-5">
-                      {SIZES.map(s => {
-                        const sizePrice = moveType === 'local'
-                          ? fromLocal(s.value, crew)
-                          : packingPrice(s.value, crew);
-                        return (
+              {kind && est ? (
+                <>
+                  <div className="grid grid-cols-2 gap-3 mb-3">
+                    <div>
+                      <label htmlFor="hero-size" className="block text-sm font-semibold mb-1">Home size</label>
+                      <select
+                        id="hero-size"
+                        value={homeSize}
+                        onChange={(e) => {
+                          const size = e.target.value as HomeSize;
+                          setHomeSize(size);
+                          setCrew((c) => effectiveCrew(size, c));
+                        }}
+                        className="block w-full min-h-[44px] rounded-lg border border-gray-400 bg-white px-2.5 text-navy focus:outline-none focus:ring-2 focus:ring-pine"
+                      >
+                        {SIZES.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}
+                      </select>
+                    </div>
+                    <div role="group" aria-labelledby="hero-crew">
+                      <p id="hero-crew" className="text-sm font-semibold mb-1">{kind === 'packing-only' ? 'Packers' : 'Movers'}</p>
+                      <div className="grid grid-flow-col auto-cols-fr gap-1.5">
+                        {crewOptions(homeSize).map((c) => (
                           <button
-                            key={s.value}
-                            onClick={() => { setHomeSize(s.value); setCrew((c) => effectiveCrew(s.value, c)); }}
-                            className={`py-2.5 px-2 text-center border transition-all duration-150 ${
-                              homeSize === s.value
-                                ? 'border-gold bg-gold text-charcoal'
-                                : 'border-gray-200 text-gray-500 hover:border-gold/40 hover:bg-gold/5'
-                            }`}
+                            key={c}
+                            type="button"
+                            aria-pressed={crew === c}
+                            aria-label={`${c} ${people}`}
+                            onClick={() => setCrew(c)}
+                            className={cn(choice(crew === c), 'text-base')}
                           >
-                            <span className={`block text-xs font-bold ${homeSize === s.value ? 'text-charcoal' : 'text-charcoal'}`}>
-                              {s.label}
-                            </span>
-                            <span className={`block text-[10px] mt-0.5 ${homeSize === s.value ? 'text-charcoal/80' : 'text-gray-500'}`}>
-                              from {formatCurrency(sizePrice)}
-                            </span>
+                            {c}
                           </button>
-                        );
-                      })}
+                        ))}
+                      </div>
                     </div>
-                  </>
-                )}
-
-                {/* Crew toggle */}
-                {homeSize && showSizeGrid && (
-                  <div className="grid grid-cols-3 gap-1.5 mb-5">
-                    {crewOptions(homeSize).map(c => {
-                      const isActive = crew === c;
-                      const crewPrice = moveType === 'local'
-                        ? fromLocal(homeSize, c)
-                        : packingPrice(homeSize, c);
-                      return (
-                        <button
-                          key={c}
-                          onClick={() => setCrew(c)}
-                          className={`py-3 text-center border transition-all duration-150 ${
-                            isActive
-                              ? 'border-gold bg-gold/10'
-                              : 'border-gray-200 hover:border-gold/40'
-                          }`}
-                        >
-                          <span className="block text-xs font-bold text-charcoal">
-                            {c} {moveType === 'packing-only' ? 'Packers' : 'Movers'}
-                          </span>
-                          <span className="block text-[10px] text-gray-500 mt-0.5">
-                            ${moveType === 'packing-only' ? PACKING_HOURLY_RATE[c] : HOURLY_RATE[c]}/hr · {formatCurrency(crewPrice)}
-                          </span>
-                        </button>
-                      );
-                    })}
                   </div>
-                )}
 
-                {/* Price reveal */}
-                {price !== null && (
-                  <div className="bg-charcoal p-5 text-center mb-5 relative overflow-hidden">
-                    <div className="absolute inset-0 grain-overlay opacity-50" />
-                    <div className="relative">
-                      <p className="text-gold text-[10px] uppercase tracking-[0.2em] font-semibold mb-1">
-                        {holidayPrice !== null ? 'Holiday special price' : 'Your starting price'}
-                      </p>
-                      <p className="font-display text-4xl font-bold text-white mb-1">{formatCurrency(price)}</p>
-                      <p className="text-gray-400 text-xs">
-                        {sizeHours} hrs · {crew} {moveType === 'packing-only' ? 'packers' : 'movers'}
-                        {moveType === 'local' ? (holidayPrice !== null ? ' · truck included' : ` · incl. $${TRUCK_FEE[crew]} truck`) : ''}
-                      </p>
-                      {holidayPrice !== null && homeSize && (
-                        <p className="text-gray-400 text-xs mt-1">
-                          Book by January 15 · then ${HOURLY_RATE[2]}/hr in 15-min steps · regular price {formatCurrency(localStartingPrice(homeSize, crew))}
+                  <div className="border-t border-gray-200 pt-3" aria-live="polite">
+                    <div className="flex items-end justify-between gap-3">
+                      <div>
+                        <p className="text-sm font-semibold">{est.holiday ? 'Holiday special price' : 'Starting price'}</p>
+                        <p className="text-sm text-gray-600">
+                          {est.starting.hours} hours · {crew} {people}{kind === 'local' && ' · 1 truck'}
                         </p>
-                      )}
+                      </div>
+                      <p data-price="starting" className="font-display text-4xl font-bold leading-none">{formatCurrency(est.starting.total)}</p>
                     </div>
+                    {est.holiday && (
+                      <p className="text-sm text-gray-600 mt-1.5">
+                        {holidayUntil()}. Regular price {formatCurrency(est.regularStarting)}.
+                      </p>
+                    )}
+                    {note && (
+                      <div className="mt-1.5 text-sm text-gray-600">
+                        <p className="flex justify-between gap-3 font-semibold text-navy">
+                          <span>Typical estimate · {est.typical.hours} hours</span>
+                          <span data-price="typical">{formatCurrency(est.typical.total)}</span>
+                        </p>
+                        <p>{note}</p>
+                      </div>
+                    )}
                   </div>
-                )}
 
-                {/* Specialty / Long-distance message */}
-                {(moveType === 'specialty' || moveType === 'long-distance') && (
-                  <div className="bg-cream p-5 text-center mb-5">
-                    <p className="font-display text-lg font-bold text-charcoal mb-1">Custom Quote</p>
-                    <p className="text-gray-400 text-xs leading-relaxed">
-                      {moveType === 'specialty'
-                        ? 'Every specialty move is unique — a coordinator will provide your estimate.'
-                        : 'Long-distance pricing depends on distance and volume. Get a free quote below.'}
-                    </p>
-                  </div>
-                )}
-
-                {/* CTA */}
-                <Link href={quoteHref} className="block">
-                  <Button variant="primary" size="lg" className="w-full gap-2 shadow-[0_0_24px_rgba(201,168,76,0.3)]">
-                    Calculate My Move <ArrowRight size={15} />
-                  </Button>
-                </Link>
-
-                {/* WhatsApp secondary */}
-                <a
-                  href={whatsappUrl()}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-2 flex items-center justify-center gap-2 w-full border border-charcoal/15 text-charcoal text-sm font-semibold py-3 hover:border-gold hover:text-gold transition-colors"
-                >
-                  <MessageCircle size={15} /> WhatsApp Us
-                </a>
-
-                {/* Microcopy */}
-                <div className="flex items-center justify-center gap-3 mt-3 text-gray-500 text-[10px]">
-                  <span>No obligation</span>
-                  <span className="w-0.5 h-0.5 rounded-full bg-gray-300" />
-                  <span>Owner-led</span>
-                  <span className="w-0.5 h-0.5 rounded-full bg-gray-300" />
-                  <span>COI on request</span>
+                  <details className="mt-2 text-sm">
+                    <summary className="cursor-pointer min-h-[36px] flex items-center font-semibold text-pine underline underline-offset-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-pine">
+                      What could change my price?
+                    </summary>
+                    <ul className="list-disc pl-5 pb-2 space-y-1.5 text-gray-700 leading-relaxed">
+                      {kind === 'local' ? (
+                        <>
+                          <li>
+                            Time: ${HOURLY_RATE[crew]}/hour for {crew} movers, in 15-minute steps after the {MIN_HOURS}-hour minimum. The drive between your addresses counts as work time.
+                          </li>
+                          <li>
+                            {est.holiday
+                              ? `Holiday special: the first ${HOLIDAY_SPECIAL.hours} hours with ${HOLIDAY_SPECIAL.crew} movers and the truck are $${HOLIDAY_SPECIAL.price}. Three or four movers are at the regular rates.`
+                              : `Truck: $${TRUCK_FEE[crew]} for the day. Fuel, tolls and mileage are inside it.`}
+                          </li>
+                          <li>{stairsCopy('en')}</li>
+                          <li>{parkingPolicy('en')}</li>
+                        </>
+                      ) : (
+                        <li>Time: ${PACKING_HOURLY_RATE[crew]}/hour for {crew} packers, {MIN_HOURS}-hour minimum. Boxes and supplies are billed separately, or use your own.</li>
+                      )}
+                    </ul>
+                  </details>
+                </>
+              ) : (
+                <div className="bg-cream rounded-lg p-4 mb-3" aria-live="polite">
+                  <p className="font-display text-xl font-bold mb-1">Quoted in writing</p>
+                  <p className="text-sm text-gray-700 leading-relaxed">
+                    {moveType === 'specialty'
+                      ? 'Pianos, art and antiques are priced one by one. Tell us what you have and a coordinator will send your estimate.'
+                      : 'Moves within Florida are priced by distance and volume. We do not move across a state line.'}
+                  </p>
                 </div>
-              </div>
+              )}
+
+              <Link
+                href={quoteHref}
+                className="mt-1 flex items-center justify-center gap-2 w-full min-h-[52px] rounded-lg bg-sun hover:bg-sun-dark text-navy text-base font-bold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-pine focus-visible:ring-offset-2"
+              >
+                Get my written estimate <ArrowRight size={18} aria-hidden />
+              </Link>
+              <p className="text-sm text-gray-600 text-center mt-2">No obligation. A coordinator confirms your price.</p>
             </div>
-          </div>
 
-        </div>
-
-        {/* Trust badges — mobile only */}
-        <div
-          className="hero-rise flex flex-wrap items-center justify-center gap-4 mt-8 lg:hidden"
-          style={{ animationDelay: '0.35s' }}
-        >
-          <div className="flex items-center gap-2 text-white/60">
-            <CheckCircle size={13} className="text-gold shrink-0" />
-            <span className="text-[11px] tracking-wider uppercase">Owner-Led</span>
-          </div>
-          <div className="flex items-center gap-2 text-white/60">
-            <CheckCircle size={13} className="text-gold shrink-0" />
-            <span className="text-[11px] tracking-wider uppercase">COI on Request</span>
-          </div>
-          <div className="flex items-center gap-2 text-white/60">
-            <CheckCircle size={13} className="text-gold shrink-0" />
-            <span className="text-[11px] tracking-wider uppercase">RU + EN</span>
+            {/* Other ways to reach us, quieter than the button above. */}
+            <div className="mt-3 flex flex-wrap items-center justify-center gap-x-5 text-sm font-semibold text-white">
+              <a href={whatsappUrl("Hi, I'd like a moving quote")} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 min-h-[44px] hover:underline">
+                <MessageCircle size={16} aria-hidden /> WhatsApp
+              </a>
+              <button type="button" onClick={() => window.dispatchEvent(new Event(OPEN_CALLBACK_EVENT))} className="inline-flex items-center gap-1.5 min-h-[44px] hover:underline">
+                <PhoneIncoming size={16} aria-hidden /> Call me back
+              </button>
+              <span className="inline-flex gap-4 lg:hidden">
+                <Link href="/ru" hrefLang="ru" className="inline-flex items-center min-h-[44px] hover:underline">Русский</Link>
+                <Link href="/ua" hrefLang="uk" className="inline-flex items-center min-h-[44px] hover:underline">Українська</Link>
+              </span>
+            </div>
           </div>
         </div>
       </div>

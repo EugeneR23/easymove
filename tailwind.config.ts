@@ -22,6 +22,12 @@ const config: Config = {
           soft: '#3A3A3C',
         },
         cream: '#FAF8F3',
+        // First screen and quote form (2026-12-18). Navy text on sun is 10:1;
+        // white on gold, the older button, is 2.3:1.
+        navy: '#102C37',
+        sun: { DEFAULT: '#FFCA58', dark: '#F5B82E' },
+        pine: '#14594F',
+        mint: '#E4F0EE',
       },
       fontFamily: {
         display: ['var(--font-playfair)', 'Georgia', 'serif'],

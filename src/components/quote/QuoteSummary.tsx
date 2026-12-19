@@ -4,6 +4,7 @@ import { CheckCircle, Phone, ArrowRight, Shield } from 'lucide-react';
 import { formatCurrency } from '@/lib/utils';
 import { hoursLine } from '@/lib/data/hours';
 import { PACKING_COST, HOURLY_RATE } from '@/lib/pricing';
+import { estimateNote, holidayDeadline } from '@/lib/pricingCopy';
 import Button from '@/components/ui/Button';
 import type { WizardData } from './QuoteWizard';
 // The shape used to be retyped here and again in QuoteWizard, so a field added
@@ -24,6 +25,11 @@ export default function QuoteSummary({ quote, data, embedded = false }: Props) {
   const isPacking = data.moveType === 'packing-only';
   const size      = data.inventory.homeSize ?? '2br';
   const hasPrice  = pricing.quoteMode === 'priced';
+  const people    = isPacking ? 'packers' : 'movers';
+  const starting  = pricing.starting;
+  const note      = starting
+    ? estimateNote(size, isPacking ? 'packing-only' : 'local', starting.hours, pricing.estimatedHours, 'en', pricing.travelHours ?? 0)
+    : '';
 
   // ── Labor label ────────────────────────────────────────────────────────────
   // Stairs are a separate line since 2026-12-04 (policies.ts STAIRS), not hours.
@@ -94,19 +100,18 @@ export default function QuoteSummary({ quote, data, embedded = false }: Props) {
     <div className={embedded ? 'w-full max-w-full bg-white overflow-x-hidden' : 'w-full max-w-full bg-white border border-gray-100 shadow-card overflow-x-hidden'}>
 
       {/* ── Confirmation banner ──────────────────────────────────────────────── */}
-      <div className="bg-charcoal px-5 sm:px-8 py-8 text-center relative overflow-hidden">
-        <div className="absolute top-0 left-0 right-0 h-0.5 bg-gradient-gold" />
+      <div className="bg-navy px-5 sm:px-8 py-8 text-center relative overflow-hidden">
         <div className="w-12 h-12 border border-gold/40 flex items-center justify-center mx-auto mb-4">
           <CheckCircle size={22} className="text-gold" />
         </div>
         <p className="text-gold text-xs font-semibold tracking-[0.15em] uppercase mb-2">Request Received</p>
-        <h2 className="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+        <h2 tabIndex={-1} className="font-display text-2xl sm:text-3xl font-bold text-white mb-2 focus:outline-none">
           We&rsquo;ll contact you shortly
         </h2>
-        <p className="text-gray-400 text-sm max-w-xs mx-auto leading-relaxed">
-          We&rsquo;ll review your details and confirm your final price. {replyPromise('en')}
+        <p className="text-white/80 text-sm max-w-xs mx-auto leading-relaxed">
+          {replyPromise('en')} Your price comes in writing within {RESPONSE.writtenEstimateWithinHours} hours.
         </p>
-        <p className="text-white/25 text-xs mt-4">Reference #{ref}</p>
+        <p className="text-white/70 text-xs mt-4">Reference #{ref}</p>
       </div>
 
       {/* ── Body ─────────────────────────────────────────────────────────────── */}
@@ -116,7 +121,7 @@ export default function QuoteSummary({ quote, data, embedded = false }: Props) {
         {/* Only a 'priced' quote has a number. A hand-quoted or referred job has
             total 0 by design, and this block printed it as "Preliminary Starting
             Price $0" until 2026-11-09. */}
-        <div className="bg-charcoal p-5 mb-6 overflow-hidden">
+        <div className="bg-navy rounded-lg p-5 mb-6 overflow-hidden">
           {!hasPrice ? (
             <>
               <p className="text-gray-400 text-xs uppercase tracking-wider mb-1">
@@ -133,21 +138,28 @@ export default function QuoteSummary({ quote, data, embedded = false }: Props) {
             </>
           ) : (
             <>
-              <p className="text-gray-400 text-xs uppercase tracking-wider mb-1">Preliminary Starting Price</p>
-              <p className="font-display text-4xl font-bold text-gold mb-1">
+              {/* The same two figures the form showed, under the same names. This
+                  block called the typical total "Preliminary Starting Price". */}
+              <p className="text-white/80 text-sm mb-1">{note ? 'Typical estimate' : 'Starting price'}</p>
+              <p data-price={note ? 'typical' : 'starting'} className="font-display text-4xl font-bold text-white mb-1">
                 {formatCurrency(pricing.total)}
               </p>
               {isLocal && pricing.estimatedHours > 0 && (
-                <p className="text-gray-500 text-xs">
-                  {pricing.crewSize} movers · est. {pricing.estimatedHours} hrs · 3-hr minimum
+                <p className="text-white/80 text-sm">
+                  {pricing.crewSize} {people} · {pricing.estimatedHours} hours · 3-hour minimum
+                </p>
+              )}
+              {note && starting && (
+                <p className="text-white/80 text-sm mt-2 leading-snug">
+                  Starting price <span data-price="starting" className="font-semibold text-white">{formatCurrency(starting.total)}</span> for {starting.hours} hours. {note}
                 </p>
               )}
               {holiday && (
-                <p className="text-gold text-xs mt-3 leading-snug">
-                  Holiday special, booked by January 15. Paid parking, if your address needs it, is extra.
+                <p className="text-sun text-sm mt-3 leading-snug">
+                  Holiday special for bookings made by {holidayDeadline()}. Paid parking, if your address needs it, is extra.
                 </p>
               )}
-              <p className="text-gray-600 text-xs mt-3 leading-snug">
+              <p className="text-white/80 text-sm mt-3 leading-snug">
                 Preliminary only. The final price is confirmed in writing before your move.
               </p>
             </>
@@ -157,14 +169,14 @@ export default function QuoteSummary({ quote, data, embedded = false }: Props) {
             <div className="mt-4 pt-4 border-t border-white/10 space-y-2">
               {lineItems.map((item) => (
                 <div key={item.label} className="flex justify-between text-sm gap-2">
-                  <span className="text-gray-400 flex-1 min-w-0 pr-1 break-words">{item.label}</span>
+                  <span className="text-white/80 flex-1 min-w-0 pr-1 break-words">{item.label}</span>
                   <span className={`shrink-0 whitespace-nowrap ${item.value < 0 ? 'text-green-400 font-medium' : 'text-white font-medium'}`}>
                     {item.value < 0 ? `−${formatCurrency(-item.value)}` : formatCurrency(item.value)}
                   </span>
                 </div>
               ))}
               {routeNote && (
-                <p className="text-xs text-gray-500 pt-1 leading-relaxed break-words">{routeNote}</p>
+                <p className="text-sm text-white/80 pt-1 leading-relaxed break-words">{routeNote}</p>
               )}
             </div>
           )}
