@@ -16,6 +16,7 @@ const COPY = {
     quoteLink: 'Or calculate my move →',
     quoteButton: 'Calculate My Move',
     path: '/',
+    quoteHref: '/quote',
     faqs: homeFaqs,
   },
   ru: {
@@ -24,6 +25,7 @@ const COPY = {
     quoteLink: 'Или рассчитайте переезд →',
     quoteButton: 'Рассчитать переезд',
     path: '/ru',
+    quoteHref: '#zayavka',
     faqs: homeFaqsRu,
   },
 } as const;
@@ -46,7 +48,7 @@ export default function FAQSection({ locale = 'en' }: { locale?: 'en' | 'ru' } =
             <AnimateIn direction="left" className="lg:col-span-1">
               <div className="lg:sticky lg:top-28">
                 <div className="w-8 h-px bg-gold mb-6" />
-                <p className="text-gold text-xs font-semibold tracking-[0.3em] uppercase mb-3">FAQ</p>
+                <p className="text-gold-dark text-xs font-semibold tracking-[0.3em] uppercase mb-3">FAQ</p>
                 <h2 className="font-display text-3xl md:text-4xl font-bold text-charcoal leading-tight mb-5">
                   {t.heading}
                 </h2>
@@ -61,8 +63,8 @@ export default function FAQSection({ locale = 'en' }: { locale?: 'en' | 'ru' } =
                 </a>
                 <div className="mt-4">
                   <Link
-                    href="/quote"
-                    className="text-gold text-sm font-semibold underline-offset-2 hover:underline"
+                    href={t.quoteHref}
+                    className="text-pine underline text-sm font-semibold underline-offset-2 hover:underline"
                   >
                     {t.quoteLink}
                   </Link>
@@ -84,14 +86,14 @@ export default function FAQSection({ locale = 'en' }: { locale?: 'en' | 'ru' } =
                         onClick={() => setOpen(isOpen ? null : i)}
                         className="w-full flex items-start justify-between gap-4 py-5 text-left group"
                       >
-                        <span className={`font-semibold text-sm leading-snug transition-colors duration-200 ${isOpen ? 'text-gold' : 'text-charcoal group-hover:text-gold'}`}>
+                        <span className={`font-semibold text-sm leading-snug transition-colors duration-200 ${isOpen ? 'text-pine' : 'text-charcoal group-hover:text-gold'}`}>
                           {faq.q}
                         </span>
                         {/* Plus icon rotates 45° to become × */}
                         <span
                           className={`shrink-0 mt-0.5 block transition-transform duration-[250ms] ease-in-out ${isOpen ? 'rotate-45' : 'rotate-0'}`}
                         >
-                          <Plus size={16} className={isOpen ? 'text-gold' : 'text-gray-400 group-hover:text-gold transition-colors duration-200'} />
+                          <Plus size={16} className={isOpen ? 'text-pine' : 'text-gray-500 group-hover:text-gold transition-colors duration-200'} />
                         </span>
                       </button>
                     </h3>
@@ -130,8 +132,8 @@ export default function FAQSection({ locale = 'en' }: { locale?: 'en' | 'ru' } =
                   786-305-1844
                 </a>
                 <Link
-                  href="/quote"
-                  className="flex-1 flex items-center justify-center gap-2 bg-gold text-white text-sm font-bold px-5 py-3 hover:bg-gold/90 transition-colors"
+                  href={t.quoteHref}
+                  className="flex-1 flex items-center justify-center gap-2 bg-gold text-navy text-sm font-bold px-5 py-3 hover:bg-gold/90 transition-colors"
                 >
                   {t.quoteButton}
                 </Link>

@@ -53,6 +53,7 @@ export const NEWER: Record<string, string> = {
   '/ru/miramar-movers': '2026-12-05',
   '/ru/pembroke-park-movers': '2026-12-05',
   '/ru/lauderdale-lakes-movers': '2026-12-05',
+  '/ru': '2026-12-18',
 };
 
 /** YYYY-MM-DD for a served path ('/', '/ru/miami-movers', '/services/storage-solutions'). */

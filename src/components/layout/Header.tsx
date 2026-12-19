@@ -51,9 +51,9 @@ export default function Header() {
   const isRu = locale === 'ru';
   const isUa = locale === 'uk';
   const isHome = pathname === '/' || pathname === '/ru' || pathname === '/ua';
-  // The two pages with the estimate card: a shorter navy bar, the call in words,
+  // The pages with the estimate card: a shorter navy bar, the call in words,
   // and no second "Calculate" button while the card's own button is on screen.
-  const compact = pathname === '/' || pathname === '/quote';
+  const compact = pathname === '/' || pathname === '/ru' || pathname === '/quote';
   const [pastCard, setPastCard] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const NAV_LINKS = isRu ? NAV_LINKS_RU : isUa ? NAV_LINKS_UA : NAV_LINKS_EN;
@@ -187,7 +187,7 @@ export default function Header() {
               )}
             >
               <Phone size={15} className={compact ? 'text-sun' : 'text-gold'} />
-              {compact && <span className="max-[359px]:hidden sm:hidden">Call</span>}
+              {compact && <span className="max-[359px]:hidden sm:hidden">{isRu ? 'Звонок' : 'Call'}</span>}
               <span className="hidden sm:inline">786-305-1844</span>
             </a>
             <button

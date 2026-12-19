@@ -393,9 +393,13 @@ console.log('\n[one estimate] starting price and typical estimate, the same ever
       && walkUp.starting.total === Math.round(179 * 4.25) + 179 + 75, walkUp);
 
   // Source scan: the calculators may not go back to computing their own "from".
-  const own = ['src/components/home/HeroSection.tsx', 'src/app/ru/page.tsx', 'src/components/quote/Step2_HomeSize.tsx']
+  const own = ['src/components/home/HeroSection.tsx', 'src/components/quote/Step2_HomeSize.tsx']
     .filter((f) => { const s = readFileSync(f, 'utf8'); return !s.includes('sizeEstimate(') || /localStartingPrice|packingStartingPrice/.test(s); });
-  check('homepage, /ru and the quote form all use sizeEstimate()', own.length === 0, own);
+  check('homepage and the quote form use sizeEstimate()', own.length === 0, own);
+  // /ru shows the homepage's own card since 2026-12-18, so it may hold no price code at all.
+  const ru = readFileSync('src/app/ru/page.tsx', 'utf8');
+  check('/ru renders the shared estimate card and computes nothing itself',
+    ru.includes('<HeroSection locale="ru"') && !/lib\/pricing'|sizeEstimate|localStartingPrice|packingStartingPrice|\$\d/.test(ru));
 }
 
 console.log('\n[holiday copy] the deadline has its year and the offer leaves on time');
