@@ -97,16 +97,16 @@ export default function Header() {
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className={cn('flex items-center justify-between', compact ? 'h-16 lg:h-20' : 'h-20')}>
+        <div className={cn('flex items-center justify-between sm:gap-3 lg:gap-4 xl:gap-6', compact ? 'h-16 lg:h-20' : 'h-20')}>
           {/* Logo */}
-          <Link href={isRu ? '/ru' : isUa ? '/ua' : '/'} className="flex items-center gap-2">
+          <Link href={isRu ? '/ru' : isUa ? '/ua' : '/'} className="flex items-center gap-2 sm:shrink-0">
             <span className={cn('font-display text-2xl font-bold tracking-tight transition-colors sm:whitespace-nowrap', textColor)}>
               Easy Move <span className="text-gold">Florida</span>
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
+          <nav className="hidden lg:flex items-center gap-3 xl:gap-6">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
