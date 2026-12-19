@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE } from '@/lib/pricing';
@@ -11,12 +12,14 @@ const TIERS = [
     label: 'Crew of 2',
     price: HOURLY_RATE[2],
     note: `${MIN_HOURS}-hour minimum + $${TRUCK_FEE[2]}/day truck`,
+    photo: { src: '/images/Real/1.png', alt: 'Packed moving boxes stacked beside the stairs of a South Florida apartment', pos: 'object-[center_75%]' },
     body: 'Furniture pads, stretch wrap and basic disassembly are in the rate. Best for studios and 1BR apartments.',
   },
   {
     label: 'Crew of 3',
     price: HOURLY_RATE[3],
     note: `${MIN_HOURS}-hour minimum + $${TRUCK_FEE[3]}/day truck`,
+    photo: { src: '/images/Real/4.png', alt: 'Armchairs wrapped in stretch film and labelled boxes ready to load', pos: 'object-center' },
     body: 'Same inclusions, faster crew. Best for 2BR+, walk-ups, and larger inventory.',
     highlight: true,
   },
@@ -26,7 +29,7 @@ export interface CostLink { href: string; city: string }
 
 export default function PricingTransparency({ costLinks = [] }: { costLinks?: CostLink[] }) {
   return (
-    <section id="pricing" className="section-padding bg-white border-t border-gray-100">
+    <section id="pricing" className="section-padding bg-cream">
       <div className="container-max">
         <div className="text-center mb-10 md:mb-12 max-w-2xl mx-auto">
           <div className="w-8 h-px bg-gold mx-auto mb-6" />
@@ -39,19 +42,23 @@ export default function PricingTransparency({ costLinks = [] }: { costLinks?: Co
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 max-w-3xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6 max-w-5xl mx-auto">
           {TIERS.map((t) => (
             <div
               key={t.label}
-              className={`relative border ${
-                t.highlight ? 'border-gold bg-cream' : 'border-gray-200 bg-white'
-              } p-7 flex flex-col`}
+              className={`relative border bg-white shadow-[0_18px_40px_-24px_rgba(16,44,55,0.45)] ${
+                t.highlight ? 'border-gold' : 'border-gray-200'
+              } flex flex-col`}
             >
               {t.highlight && (
-                <div className="absolute -top-3 left-7 bg-gold px-3 py-1 text-[10px] font-bold text-white uppercase tracking-[0.15em]">
+                <div className="absolute z-10 -top-3 left-7 bg-gold px-3 py-1 text-[10px] font-bold text-white uppercase tracking-[0.15em]">
                   Most common
                 </div>
               )}
+              <div className="relative h-48 md:h-60">
+                <Image src={t.photo.src} alt={t.photo.alt} fill sizes="(max-width: 768px) 100vw, 500px" className={`object-cover ${t.photo.pos}`} />
+              </div>
+              <div className="p-7">
               <p className="text-charcoal text-xs font-semibold tracking-[0.2em] uppercase mb-4">
                 {t.label}
               </p>
@@ -68,6 +75,7 @@ export default function PricingTransparency({ costLinks = [] }: { costLinks?: Co
               </div>
               <p className="text-gold text-xs font-semibold mb-4">{t.note}</p>
               <p className="text-gray-500 text-sm leading-relaxed">{t.body}</p>
+              </div>
             </div>
           ))}
         </div>

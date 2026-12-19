@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { replyPromise } from '@/lib/data/policies';
 import AnimateIn from '@/components/ui/AnimateIn';
@@ -50,11 +51,12 @@ const reasons = [
 
 export default function WhyChooseUs() {
   return (
-    <section className="section-padding bg-white border-t border-gray-100">
+    <section className="section-padding bg-white">
       <div className="container-max">
         {/* Header */}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-10 mb-10 lg:mb-16">
-          <AnimateIn direction="left" className="lg:col-span-1">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-14 items-center mb-10 lg:mb-14">
+          <div>
+          <AnimateIn direction="left">
             <div className="h-px bg-gold mb-6 rule-grow" />
             <p className="text-charcoal text-xs font-semibold tracking-[0.3em] uppercase mb-3">Why Easy Move Florida</p>
             <h2 className="font-display text-3xl md:text-5xl font-bold text-charcoal leading-tight">
@@ -73,7 +75,7 @@ export default function WhyChooseUs() {
               ])}
             </h2>
           </AnimateIn>
-          <AnimateIn delay={0.25} className="lg:col-span-2 flex flex-col justify-center gap-6">
+          <AnimateIn delay={0.15} className="mt-6 flex flex-col gap-6">
             <p className="text-gray-500 text-base md:text-lg leading-relaxed">
               Eight things that make a real difference on move day. No marketing fluff,
               no fake awards — just the operational habits we keep so you do not get
@@ -87,6 +89,16 @@ export default function WhyChooseUs() {
               <ArrowRight size={14} className="translate-x-0 group-hover/link:translate-x-[3px] transition-transform duration-200 ease-out" />
             </Link>
           </AnimateIn>
+          </div>
+          <div className="relative aspect-[4/3] lg:aspect-[3/2] overflow-hidden">
+            <Image
+              src="/images/Real/8.jpg"
+              alt="Household boxes and wrapped furniture lined up beside the truck on a South Florida townhouse street"
+              fill
+              sizes="(max-width: 1024px) 100vw, 620px"
+              className="object-cover"
+            />
+          </div>
         </div>
 
         {/* Grid */}

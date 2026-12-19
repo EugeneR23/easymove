@@ -1,5 +1,4 @@
-'use client';
-
+import Image from 'next/image';
 import { FileText, ArrowUpDown, Car, ClipboardCheck } from 'lucide-react';
 
 const ITEMS = [
@@ -27,21 +26,29 @@ const ITEMS = [
 
 export default function BuildingHOASection() {
   return (
-    <section className="section-padding bg-cream border-t border-gray-100">
-      <div className="container-max">
+    <section className="relative overflow-hidden section-padding bg-navy">
+      <Image
+        src="/images/Real/Miami.jpg"
+        alt="Oceanfront condo towers along the Miami coastline"
+        fill
+        sizes="100vw"
+        className="object-cover"
+      />
+      <div className="absolute inset-0 bg-navy/75 lg:bg-transparent lg:bg-gradient-to-r lg:from-navy/95 lg:via-navy/75 lg:to-navy/30" />
+      <div className="container-max relative lg:py-8">
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10 lg:gap-14">
           <div className="lg:col-span-1">
             <div className="w-8 h-px bg-gold mb-6" />
-            <p className="text-charcoal text-xs font-semibold tracking-[0.3em] uppercase mb-3">Buildings &amp; HOAs</p>
-            <h2 className="font-display text-3xl md:text-4xl font-bold text-charcoal leading-tight mb-4">
+            <p className="text-gold text-xs font-semibold tracking-[0.3em] uppercase mb-3">Buildings &amp; HOAs</p>
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-white leading-tight mb-4">
               Building paperwork, handled.
             </h2>
-            <p className="text-gray-500 text-sm leading-relaxed">
+            <p className="text-white/85 text-sm leading-relaxed">
               Most condo buildings in South Florida require a COI before move day. Send the building name when you send photos — we handle the paperwork so the front desk does not stop your crew at the door.
             </p>
           </div>
 
-          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-px bg-gray-100">
+          <div className="lg:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4">
             {ITEMS.map((item) => {
               const Icon = item.icon;
               return (

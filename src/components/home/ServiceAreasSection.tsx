@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { MapPin } from 'lucide-react';
 import { SERVICE_SCOPE } from '@/lib/data/scope';
@@ -23,7 +24,7 @@ import { LONG_DISTANCE_THRESHOLD_MILES } from '@/lib/pricing';
  */
 export default function ServiceAreasSection() {
   return (
-    <section className="section-padding bg-white border-t border-gray-100">
+    <section className="section-padding bg-white">
       <div className="container-max">
         <div className="text-center max-w-2xl mx-auto mb-10 md:mb-12">
           <div className="w-8 h-px bg-gold mx-auto mb-6" />
@@ -36,7 +37,16 @@ export default function ServiceAreasSection() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+          <div className="relative min-h-[220px] sm:min-h-[320px]">
+            <Image
+              src="/images/Real/Fort-Lauderdale.jpg"
+              alt="Aerial view of the Fort Lauderdale beach and the Intracoastal Waterway"
+              fill
+              sizes="(max-width: 1024px) 100vw, 420px"
+              className="object-cover"
+            />
+          </div>
           <div>
             <p className="text-gold text-xs font-semibold tracking-[0.2em] uppercase mb-4 flex items-center gap-2">
               <MapPin size={14} /> Cities we serve
