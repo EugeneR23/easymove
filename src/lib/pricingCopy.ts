@@ -21,8 +21,8 @@
  * that is not one of ours, which is the propagation mechanism that actually
  * works, because it makes a human re-read the sentence.
  */
-import { HOURLY_RATE, TRUCK_FEE, MIN_HOURS, PACKING_HOURLY_RATE, CREW_SIZES, HOLIDAY_SPECIAL, HOLIDAY_STEP_FEE, minInvoice } from './pricing';
-import type { CrewSize } from '@/types';
+import { HOURLY_RATE, TRUCK_FEE, MIN_HOURS, PACKING_HOURLY_RATE, CREW_SIZES, HOLIDAY_SPECIAL, HOLIDAY_STEP_FEE, holidayActive, minInvoice } from './pricing';
+import type { CrewSize, HomeSize } from '@/types';
 import { stairsCopy } from './data/policies';
 
 export type CopyLocale = 'en' | 'ru' | 'ua';
@@ -90,7 +90,7 @@ export const packingRate = (crew: CrewSize): string => `$${PACKING_HOURLY_RATE[c
  * The offer description in the root layout's JSON-LD, which had all three rates
  * and the minimum typed into one string.
  */
-export function offerDescription(): string {
+export function offerDescription(holidayOn: boolean = holidayActive()): string {
   const rates = CREW_SIZES.map((c) => `${c} movers $${HOURLY_RATE[c]}/hour`).join(', ');
   return (
     `Local moving in South Florida billed by the hour: ${rates}. ` +
@@ -99,8 +99,45 @@ export function offerDescription(): string {
     `($${TRUCK_FEE[2]}, $${TRUCK_FEE[3]}, $${TRUCK_FEE[4]}). ` +
     'Nothing is added for weekends, high season, fuel or elevators. ' +
     stairsCopy('en') + ' ' +
-    holidaySentence('en')
+    (holidaySentence('en', true, holidayOn) || `The regular minimum with 2 movers and the truck is $${minInvoice(2)}.`)
   );
+}
+
+/**
+ * Why the starting price and the typical estimate are two figures. Both are
+ * published: the price pages give the band, the quote confirmation the typical
+ * hours. Empty where the two are the same.
+ */
+export function estimateNote(
+  size: HomeSize, kind: 'local' | 'packing-only', startHours: number, typicalHours: number,
+  locale: 'en' | 'ru' = 'en', driveHours = 0,
+): string {
+  if (startHours === typicalHours) return '';
+  const band = size === 'office' ? null : bandHours(size === '4br+' ? '4br' : size);
+  if (locale === 'ru') {
+    const usual = kind === 'local' && band ? `Обычно такой переезд занимает ${band} ч. ` : '';
+    return `${usual}Стартовая цена считает ${startHours} ч, типичный расчёт ${typicalHours} ч.`;
+  }
+  const usual = kind === 'local' && band ? `A move this size usually takes ${band} hours${driveHours > 0 ? ` plus ${driveHours} h of driving` : ''}. ` : '';
+  return `${usual}The starting price covers ${startHours} hours, the typical estimate ${typicalHours}.`;
+}
+
+/**
+ * The booking deadline with its year, written from HOLIDAY_SPECIAL.bookBy.
+ * "January 15" was typed by hand in seven files until 2026-12-18, without the
+ * year; claims-guard rule `holiday-date-literal` fails the build on a new one.
+ */
+export function holidayDeadline(locale: CopyLocale = 'en'): string {
+  const tag = { en: 'en-US', ru: 'ru-RU', ua: 'uk-UA' }[locale];
+  return new Intl.DateTimeFormat(tag, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
+    .format(new Date(`${HOLIDAY_SPECIAL.bookBy}T12:00:00Z`))
+    .replace(/\s+/g, ' ').replace(/ [гр]\.$/, '');
+}
+
+/** "Book by January 15, 2027", without a full stop. */
+export function holidayUntil(locale: CopyLocale = 'en'): string {
+  const lead = { en: 'Book by', ru: 'Бронируйте до', ua: 'Бронюйте до' }[locale];
+  return `${lead} ${holidayDeadline(locale)}`;
 }
 
 /**
@@ -132,7 +169,7 @@ export function holidayCopy(locale: CopyLocale = 'en'): HolidayCopy {
     title: `Праздничная акция: $${price} за первые ${hours} часа.`,
     crew: `${crew} грузчика + 1 трак.`,
     best: 'Лучше всего для студий и небольших однокомнатных квартир.',
-    bookBy: 'Забронируйте до 15 января.',
+    bookBy: `Забронируйте до ${holidayDeadline('ru')}.`,
     after: `После первых ${hours} часов: $${r2}/час с шагом 15 минут ($${step}).`,
     extras: 'Трак уже включён; платная парковка, если нужна, оплачивается отдельно.',
     bigger: 'Для больших домов и переездов с упаковкой пришлём письменный расчёт.',
@@ -143,7 +180,7 @@ export function holidayCopy(locale: CopyLocale = 'en'): HolidayCopy {
     title: `Святкова акція: $${price} за перші ${hours} години.`,
     crew: `${crew} вантажники + 1 трак.`,
     best: 'Найкраще для студій і невеликих квартир з однією спальнею.',
-    bookBy: 'Забронюйте до 15 січня.',
+    bookBy: `Забронюйте до ${holidayDeadline('ua')}.`,
     after: `Після перших ${hours} годин: $${r2}/год кроками по 15 хвилин ($${step}).`,
     extras: 'Трак уже включено; платне паркування, якщо потрібне, оплачується окремо.',
     bigger: 'Для великих будинків і переїздів з пакуванням надішлемо письмовий розрахунок.',
@@ -154,7 +191,7 @@ export function holidayCopy(locale: CopyLocale = 'en'): HolidayCopy {
     title: `Holiday Special: $${price} for the first ${hours} hours.`,
     crew: `${crew} movers + 1 truck.`,
     best: 'Best for studios and small 1-bedroom moves.',
-    bookBy: 'Book by January 15.',
+    bookBy: `${holidayUntil('en')}.`,
     after: `After the first ${hours} hours: $${r2}/hr in 15-minute steps ($${step}).`,
     extras: 'The truck is included; paid parking, if needed, is extra.',
     bigger: 'Larger homes or moves with packing: ask for a written estimate.',
@@ -163,8 +200,12 @@ export function holidayCopy(locale: CopyLocale = 'en'): HolidayCopy {
   };
 }
 
-/** The whole offer as one paragraph, for FAQ answers, llms.txt and schema text. */
-export function holidaySentence(locale: CopyLocale = 'en', withStandard = true): string {
+/**
+ * The whole offer as one paragraph, for FAQ answers, llms.txt and schema text.
+ * Empty once the booking deadline has passed, so no caller can keep quoting it.
+ */
+export function holidaySentence(locale: CopyLocale = 'en', withStandard = true, holidayOn: boolean = holidayActive()): string {
+  if (!holidayOn) return '';
   const c = holidayCopy(locale);
   return [c.title, c.crew, c.best, c.bookBy, c.after, c.extras, c.bigger, c.crewOnly, withStandard ? c.standard : '']
     .filter(Boolean).join(' ');

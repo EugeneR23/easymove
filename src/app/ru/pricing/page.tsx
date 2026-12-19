@@ -7,9 +7,10 @@ import CTABanner from '@/components/home/CTABanner';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import Button from '@/components/ui/Button';
 import { CheckCircle, X, Phone, Shield, Clock, AlertCircle } from 'lucide-react';
-import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice, HOLIDAY_SPECIAL } from '@/lib/pricing';
-import { bandHours, bandCrew, bandRange, holidaySentence } from '@/lib/pricingCopy';
+import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice, HOLIDAY_SPECIAL, holidayActive } from '@/lib/pricing';
+import { bandHours, bandCrew, bandRange, holidayDeadline, holidaySentence } from '@/lib/pricingCopy';
 import HolidaySpecial from '@/components/home/HolidaySpecial';
+import { WhileHoliday } from '@/components/home/HolidayGate';
 import { POLICY_COPY, stairsCopy } from '@/lib/data/policies';
 import { alternatesFor } from '@/lib/seo/routes';
 import { lastModified } from '@/lib/seo/lastmod';
@@ -99,10 +100,14 @@ const FACTORS = [
   },
 ];
 
-const PRICING_FAQS = [
+interface PriceFaq { q: string; a: string; offer?: string }
+
+// `offer` is the holiday sentence, kept apart so it leaves the page on time.
+const pricingFaqs = (holidayOn: boolean): PriceFaq[] => [
   {
     q: 'Сколько берут грузчики за час в Майами?',
-    a: `$${HOURLY_RATE[2]} в час за двоих грузчиков, $${HOURLY_RATE[3]} за троих и $${HOURLY_RATE[4]} за четверых. Минимальный заказ ${MIN_HOURS} часа, дальше счёт идёт шагами по 15 минут. Трак считается один раз за день отдельной строкой: $${TRUCK_FEE[2]}, $${TRUCK_FEE[3]} или $${TRUCK_FEE[4]} по размеру бригады. Самый маленький переезд с траком, двое грузчиков на ${MIN_HOURS} часа, по обычным ставкам выходит $${minInvoice(2)}. ${holidaySentence('ru', false)}`,
+    a: `$${HOURLY_RATE[2]} в час за двоих грузчиков, $${HOURLY_RATE[3]} за троих и $${HOURLY_RATE[4]} за четверых. Минимальный заказ ${MIN_HOURS} часа, дальше счёт идёт шагами по 15 минут. Трак считается один раз за день отдельной строкой: $${TRUCK_FEE[2]}, $${TRUCK_FEE[3]} или $${TRUCK_FEE[4]} по размеру бригады. Самый маленький переезд с траком, двое грузчиков на ${MIN_HOURS} часа, по обычным ставкам выходит $${minInvoice(2)}.`,
+    offer: holidaySentence('ru', false, holidayOn),
   },
   {
     q: 'Минимум 3 часа взимается, даже если переезд прошёл быстрее?',
@@ -152,15 +157,15 @@ const breadcrumbJson = JSON.stringify({
   ],
 });
 
-const faqJson = JSON.stringify({
+const faqJson = (faqs: PriceFaq[]) => JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   dateModified: lastModified('/ru/pricing'),
   inLanguage: 'ru-RU',
-  mainEntity: PRICING_FAQS.map((f) => ({
+  mainEntity: faqs.map((f) => ({
     '@type': 'Question',
     name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
+    acceptedAnswer: { '@type': 'Answer', text: [f.a, f.offer].filter(Boolean).join(' ') },
   })),
 });
 
@@ -209,11 +214,12 @@ const offerJson = JSON.stringify({
 });
 
 export default function PricingRuPage() {
+  const faqs = pricingFaqs(holidayActive());
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJson }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: offerJson }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJson }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJson(faqs) }} />
       <Header />
       <main className="pt-20 pb-16 lg:pb-0">
         <section className="relative bg-charcoal py-20 md:py-28 overflow-hidden">
@@ -251,7 +257,7 @@ export default function PricingRuPage() {
                 Это публичные ставки на любой локальный переезд в Южной Флориде. Дальние и специальные переезды оцениваются отдельно — смотрите ниже.
               </p>
               <p className="text-charcoal font-semibold leading-relaxed mt-4">
-                Сколько берут грузчики за час: ${HOURLY_RATE[2]} за двоих, ${HOURLY_RATE[3]} за троих, ${HOURLY_RATE[4]} за четверых. Минимум {MIN_HOURS} часа, с траком от ${minInvoice(2)} по обычным ставкам, по праздничной акции ${HOLIDAY_SPECIAL.price} за первые {HOLIDAY_SPECIAL.hours} часа с двумя грузчиками (бронь до 15 января).
+                Сколько берут грузчики за час: ${HOURLY_RATE[2]} за двоих, ${HOURLY_RATE[3]} за троих, ${HOURLY_RATE[4]} за четверых. Минимум {MIN_HOURS} часа, с траком от ${minInvoice(2)} по обычным ставкам<WhileHoliday>, по праздничной акции ${HOLIDAY_SPECIAL.price} за первые {HOLIDAY_SPECIAL.hours} часа с двумя грузчиками (бронь до {holidayDeadline('ru')})</WhileHoliday>.
               </p>
             </div>
 
@@ -424,10 +430,10 @@ export default function PricingRuPage() {
               </h2>
             </div>
             <div className="divide-y divide-gray-200">
-              {PRICING_FAQS.map((faq) => (
+              {faqs.map((faq) => (
                 <div key={faq.q} className="py-6">
                   <p className="font-semibold text-charcoal text-base mb-2">{faq.q}</p>
-                  <p className="text-gray-600 text-sm leading-relaxed">{faq.a}</p>
+                  <p className="text-gray-600 text-sm leading-relaxed">{faq.a}{faq.offer && <WhileHoliday> {faq.offer}</WhileHoliday>}</p>
                 </div>
               ))}
             </div>

@@ -30,6 +30,8 @@ const RULE_EXEMPT = new Map([
   // listing, which is the owner's call (flagged 2026-12-04), not a build's.
   ['stairs-old-policy', ['src/lib/data/policies.ts', 'src/lib/pricing.ts', 'docs/GBP_COPY_PASTE_PACKAGE.md', 'docs/AGGREGATOR_SUBMISSION_PACKAGE.md']],
 ]);
+const HOLIDAY_DATE_FILES = ['src/lib/pricing.ts', 'src/lib/pricingCopy.ts'];
+RULE_EXEMPT.set('holiday-date-literal', HOLIDAY_DATE_FILES);
 const EXT = /\.(tsx?|jsx?|mjs|json|md|txt)$/;
 
 /** Exact substrings that are confirmed true. Add only with a line in CLAIMS_TO_CONFIRM.md. */
@@ -203,6 +205,8 @@ const RULES = [
   { id: 'goods-coverage-promise', why: 'Owner, 2026-10-11 (Q18): no coverage for belongings is promised. "Каждый переезд застрахован базовым покрытием… расширенное покрытие по полной стоимости" stood in the Miami FAQ on /ru. State the COI; liability terms are explained before booking.',
     re: /застрахован\S*\s+базов\S*\s+покрыти|расширенн\S*\s+покрыти\S*\s+по\s+полной|basic (?:valuation )?coverage is included|full[- ]value (?:protection|coverage) (?:is )?included/gi },
 
+  { id: 'holiday-date-literal', why: 'The holiday deadline is HOLIDAY_SPECIAL.bookBy in src/lib/pricing.ts. Print it with holidayDeadline() or holidayUntil(), which add the year, and gate it on holidayActive(). Typed by hand in seven files until 2026-12-18, it had no year and stayed on three pages after the offer.',
+    re: /\bJanuary 15\b|15 (?:января|січня)/g },
   { id: 'telegram-promise', why: 'Owner, 2026-10-11: there is no customer Telegram channel. "WhatsApp + Telegram" promised a contact route with no link behind it.',
     re: /WhatsApp\s*(?:\+|and|и|та|&)\s*Telegram|Telegram\s*(?:\+|and|и|та|&)\s*WhatsApp/gi },
 

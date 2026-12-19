@@ -7,8 +7,8 @@ import { CITIES_UA } from '@/lib/data/citiesUa';
 import { COST_PAGES } from '@/lib/data/costPages';
 import { SERVICE_CONTENT } from '@/lib/data/serviceContent';
 import { getAllBlogPosts } from '@/lib/data/blog';
-import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice, holidayTotal } from '@/lib/pricing';
-import { holidaySentence } from '@/lib/pricingCopy';
+import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice, holidayActive, holidayTotal } from '@/lib/pricing';
+import { holidayDeadline, holidaySentence } from '@/lib/pricingCopy';
 import { stairsCopy } from '@/lib/data/policies';
 
 const siteUrl = 'https://www.easy-move-florida.com';
@@ -22,6 +22,8 @@ const siteUrl = 'https://www.easy-move-florida.com';
  * assistants that will ingest more than a summary.
  */
 export const dynamic = 'force-static';
+/** Hourly, so the holiday special drops out after its booking deadline. */
+export const revalidate = 3600;
 
 function h(level: number, text: string) {
   return `${'#'.repeat(level)} ${text}`;
@@ -45,8 +47,8 @@ export async function GET() {
       `- Crew of 4 movers: $${HOURLY_RATE[4]} per hour`,
       `- Minimum: ${MIN_HOURS} hours of labour`,
       `- Truck: per day at the crew rate — $${TRUCK_FEE[2]} with 2 movers, $${TRUCK_FEE[3]} with 3, $${TRUCK_FEE[4]} with 4 — a separate line item on every estimate. Fuel, tolls and mileage are inside it.`,
-      `- Smallest possible invoice at regular rates: ${MIN_HOURS} × $${HOURLY_RATE[2]} + $${TRUCK_FEE[2]} = $${minInvoice(2)} with 2 movers; $${minInvoice(3)} with 3 movers; $${minInvoice(4)} with 4`,
-      `- Holiday special (bookings made by January 15): ${holidaySentence('en', false)} Example: 3 h 15 min with 2 movers = $${holidayTotal(3.25).toFixed(2)} before parking.`,
+      `- Regular minimum (smallest invoice at regular rates): ${MIN_HOURS} × $${HOURLY_RATE[2]} + $${TRUCK_FEE[2]} = $${minInvoice(2)} with 2 movers; $${minInvoice(3)} with 3 movers; $${minInvoice(4)} with 4`,
+      ...(holidayActive() ? [`- Holiday special (bookings made by ${holidayDeadline()}): ${holidaySentence('en', false)} Example: 3 h 15 min with 2 movers = $${holidayTotal(3.25).toFixed(2)} before parking.`] : []),
       SERVICE_SCOPE.en.llms,
       '- No weekend surcharge, no seasonal surcharge, no fuel surcharge',
       '- No same-day (rush) surcharge: same-day moves are taken when a crew is free, at the normal rate',

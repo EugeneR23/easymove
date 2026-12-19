@@ -3,7 +3,7 @@
  * pages already render: no field here may state a fact that is not on the site.
  */
 import { AI_SUMMARY } from '@/lib/data/summary';
-import { HOME_FAQS } from '@/lib/data/faq';
+import { homeFaqs } from '@/lib/data/faq';
 import { PHONE, EMAIL, addressLine } from '@/lib/data/contact';
 import { hoursLine } from '@/lib/data/hours';
 import { readAllServices } from '@/lib/data/services';
@@ -37,7 +37,7 @@ export function aiFaq() {
   return {
     url: absUrl('/'),
     lastModified: lastModified('/'),
-    faqs: HOME_FAQS.map((f) => ({ question: f.q, answer: f.a })),
+    faqs: homeFaqs().map((f) => ({ question: f.q, answer: f.a })),
   };
 }
 

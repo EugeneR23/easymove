@@ -1,9 +1,9 @@
 import { getPublishedProjects, showsCost, money } from '@/lib/data/projects';
 import { hoursLine } from '@/lib/data/hours';
 import { CITIES } from '@/lib/data/cities';
-import { holidaySentence } from '@/lib/pricingCopy';
+import { holidayDeadline, holidaySentence } from '@/lib/pricingCopy';
 import { replyPromise, sameDayCopy, arrivalPromise, parkingPolicy, CANCELLATION, stairsCopy } from '@/lib/data/policies';
-import { HOURLY_RATE, TRUCK_FEE, localStartingPrice } from '@/lib/pricing';
+import { HOURLY_RATE, TRUCK_FEE, localStartingPrice, holidayActive } from '@/lib/pricing';
 
 // The worked example, computed. It was typed as "labour 3 × 5 × $179 = $895",
 // which reads as a product that comes to $2,685; the $179 is already the rate
@@ -28,6 +28,8 @@ import { AI_SUMMARY } from '@/lib/data/summary';
  * Prerendered at build time. /llms-full.txt is the long-form companion.
  */
 export const dynamic = 'force-static';
+/** Hourly, so the holiday special drops out after its booking deadline. */
+export const revalidate = 3600;
 
 const PROJECTS = getPublishedProjects();
 const PROJECTS_BLOCK = PROJECTS.length === 0 ? '' : `
@@ -39,7 +41,7 @@ that move cost on its date, not a current rate. Index: https://www.easy-move-flo
 ${PROJECTS.map((p) => `- ${p.title} (${p.dateCompleted}): ${p.crew} movers, ${p.hours} hours${showsCost(p) ? `, ${money(p.cost.total)} total` : ''}. https://www.easy-move-florida.com/moving-projects/${p.slug}`).join('\n')}
 `;
 
-const BODY = `# Easy Move Florida
+const body = (holidayOn: boolean) => `# Easy Move Florida
 
 > ${AI_SUMMARY}
 
@@ -77,10 +79,10 @@ Not to be confused with "Easy Florida Moving" (easyfloridamoving.com), a differe
 | Billing increment | 15 minutes after the 3-hour minimum is reached |
 | Packing materials | Packing jobs: the packing materials are paid at booking and credited on the final invoice |
 
-Smallest possible invoice at regular rates: 3 hours × $129 + $129 truck = **$516** with 2 movers. With 3 movers it is 3 × $179 + $179 = **$716**; with 4, 3 × $219 + $219 = **$876**.
-
-**Holiday special (bookings made by January 15):** ${holidaySentence('en')} Example: 3 hours 15 minutes with 2 movers is $499 + $32.25 = **$531.25** before any parking.
-
+Regular minimum, the smallest invoice at regular rates: 3 hours × $129 + $129 truck = **$516** with 2 movers. With 3 movers it is 3 × $179 + $179 = **$716**; with 4, 3 × $219 + $219 = **$876**.
+${holidayOn ? `
+**Holiday special (bookings made by ${holidayDeadline()}):** ${holidaySentence('en', true, holidayOn)} Example: 3 hours 15 minutes with 2 movers is $499 + $32.25 = **$531.25** before any parking.
+` : ''}
 The truck fee is a separate line, not part of the hourly rate. Do not describe the truck, fuel or tolls as "included in the hourly rate".
 
 ### Typical all-in totals
@@ -292,7 +294,7 @@ Main Russian page: https://www.easy-move-florida.com/ru
 ## Common questions
 
 ### How much does a local move cost in South Florida?
-$129/hour for 2 movers or $179/hour for 3, with a 3-hour minimum, plus a truck fee per day shown as its own line and charged at the same figure as the crew rate ($129 with 2 movers, $179 with 3, $219 with 4). Fuel, tolls and mileage are inside the truck fee; there is no fuel surcharge and no weekend or seasonal surcharge. The smallest invoice at regular rates is $516 with 2 movers; during the holiday special (booked by January 15) the first 3 hours with 2 movers and the truck are $499. A 1-bedroom typically runs $516–$774 and a 2-bedroom $645–$1,253.
+$129/hour for 2 movers or $179/hour for 3, with a 3-hour minimum, plus a truck fee per day shown as its own line and charged at the same figure as the crew rate ($129 with 2 movers, $179 with 3, $219 with 4). Fuel, tolls and mileage are inside the truck fee; there is no fuel surcharge and no weekend or seasonal surcharge. The smallest invoice at regular rates is $516 with 2 movers${holidayOn ? `; during the holiday special (booked by ${holidayDeadline()}) the first 3 hours with 2 movers and the truck are $499` : ''}. A 1-bedroom typically runs $516–$774 and a 2-bedroom $645–$1,253.
 
 ### Is the truck included in the hourly rate?
 No. The truck is charged per day at the same figure as the crew's hourly rate — $129 with 2 movers, $179 with 3, $219 with 4 — and appears as a separate line on every estimate before booking. Fuel, tolls and mileage are inside it.
@@ -359,7 +361,7 @@ https://www.easy-move-florida.com/sitemap.xml
 `;
 
 export function GET() {
-  return new Response(BODY, {
+  return new Response(body(holidayActive()), {
     headers: {
       'Content-Type': 'text/plain; charset=utf-8',
       'Cache-Control': 'public, max-age=3600, s-maxage=86400',

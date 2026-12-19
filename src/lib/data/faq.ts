@@ -6,12 +6,15 @@ import { SERVICE_SCOPE } from '@/lib/data/scope';
 import { hoursSentence } from '@/lib/data/hours';
 import { THUMBTACK } from '@/lib/data/credentials';
 import { stairsCopy } from '@/lib/data/policies';
+import { holidayActive } from '@/lib/pricing';
 import { holidaySentence } from '@/lib/pricingCopy';
 
-export const HOME_FAQS: { q: string; a: string }[] = [
+const spaced = (s: string) => (s ? ` ${s}` : '');
+
+export const homeFaqs = (holidayOn: boolean = holidayActive()): { q: string; a: string }[] => [
   {
     q: 'How much does a local move cost with Easy Move Florida?',
-    a: 'A crew of two movers is $129/hour and a crew of three is $179/hour, with a three-hour minimum, plus a truck fee per day charged at the same figure as the crew rate — $129 with two movers, $179 with three. Fuel, tolls and mileage are inside it; there is no separate fuel surcharge. The regular minimum invoice is therefore $516: three hours with two movers plus the truck. A typical 1-bedroom runs $516–$774 all-in, a 2-bedroom $645–$1,253, and a 3-bedroom $1,253–$1,611. The rate is the same seven days a week, year-round: it does not go up for weekends or peak season. ' + holidaySentence('en', false),
+    a: 'A crew of two movers is $129/hour and a crew of three is $179/hour, with a three-hour minimum, plus a truck fee per day charged at the same figure as the crew rate — $129 with two movers, $179 with three. Fuel, tolls and mileage are inside it; there is no separate fuel surcharge. The regular minimum invoice is therefore $516: three hours with two movers plus the truck. A typical 1-bedroom runs $516–$774 all-in, a 2-bedroom $645–$1,253, and a 3-bedroom $1,253–$1,611. The rate is the same seven days a week, year-round: it does not go up for weekends or peak season.' + spaced(holidaySentence('en', false, holidayOn)),
   },
   {
     q: 'What is included in the hourly rate, and what is billed separately?',
@@ -83,10 +86,10 @@ export const HOME_FAQS: { q: string; a: string }[] = [
  * is the already approved Russian scope answer, and the hours come from the
  * same constant as the English list.
  */
-export const HOME_FAQS_RU: { q: string; a: string }[] = [
+export const homeFaqsRu = (holidayOn: boolean = holidayActive()): { q: string; a: string }[] => [
   {
     q: "Сколько стоит локальный переезд с Easy Move Florida?",
-    a: "Бригада из двух грузчиков стоит $129 в час, из трёх — $179 в час, минимум три часа. Плюс трак: оплата за день по той же ставке, что у бригады, — $129 с двумя грузчиками, $179 с тремя. Топливо, платные дороги и пробег входят в эту сумму, отдельной надбавки за топливо нет. Поэтому обычный минимальный счёт — $516: три часа работы двух грузчиков плюс трак. Типичная 1-комнатная квартира обходится в $516–$774 со всем, 2-комнатная — в $645–$1,253, 3-комнатная — в $1,253–$1,611. Ставка одинакова семь дней в неделю и круглый год: в выходные и в высокий сезон она не растёт. " + holidaySentence('ru', false),
+    a: "Бригада из двух грузчиков стоит $129 в час, из трёх — $179 в час, минимум три часа. Плюс трак: оплата за день по той же ставке, что у бригады, — $129 с двумя грузчиками, $179 с тремя. Топливо, платные дороги и пробег входят в эту сумму, отдельной надбавки за топливо нет. Поэтому обычный минимальный счёт — $516: три часа работы двух грузчиков плюс трак. Типичная 1-комнатная квартира обходится в $516–$774 со всем, 2-комнатная — в $645–$1,253, 3-комнатная — в $1,253–$1,611. Ставка одинакова семь дней в неделю и круглый год: в выходные и в высокий сезон она не растёт." + spaced(holidaySentence('ru', false, holidayOn)),
   },
   {
     q: "Что входит в почасовую ставку, а что оплачивается отдельно?",

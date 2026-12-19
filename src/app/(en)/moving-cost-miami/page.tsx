@@ -7,6 +7,7 @@ import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import Button from '@/components/ui/Button';
 import { Phone, CheckCircle, X } from 'lucide-react';
 import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice, holidayActive } from '@/lib/pricing';
+import { WhileHoliday } from '@/components/home/HolidayGate';
 import { bandCrew, bandHours, bandRange, holidayCopy } from '@/lib/pricingCopy';
 import { alternatesFor } from '@/lib/seo/routes';
 import { lastModified } from '@/lib/seo/lastmod';
@@ -60,9 +61,9 @@ const TOTALS = ([
 }));
 
 // The holiday offer, worded and dated by the owner (pricing.ts HOLIDAY_SPECIAL,
-// pricingCopy holidayCopy). Read at build time: a build after the booking
-// deadline leaves it out, so the page needs a rebuild after January 15.
-const HOLIDAY = holidayActive() ? holidayCopy('en') : null;
+// pricingCopy holidayCopy). Shown only inside <WhileHoliday>, which takes it
+// down after the booking deadline; the page itself is rebuilt hourly.
+const HOLIDAY = holidayCopy('en');
 
 const HIDDEN_FEES = [
   { fee: 'Fuel surcharge', us: false, note: 'Fuel, tolls and mileage are inside the truck fee.' },
@@ -75,18 +76,23 @@ const HIDDEN_FEES = [
   { fee: 'Truck fee', us: true, note: `Per day at the crew rate — $${TRUCK_FEE[2]} with two movers, $${TRUCK_FEE[3]} with three — stated as its own line on every estimate.` },
 ];
 
-const FAQS = [
+interface PriceFaq { q: string; a: string; offer?: string }
+
+// `offer` is the holiday sentence, kept apart so it leaves the page on time.
+const miamiFaqs = (holidayOn: boolean): PriceFaq[] => [
   {
     q: 'How much do movers charge per hour in Miami?',
     a: `With Easy Move Florida, two movers cost $${HOURLY_RATE[2]} per hour and three movers $${HOURLY_RATE[3]} per hour, with a ${MIN_HOURS}-hour minimum. The truck is a separate line at $${TRUCK_FEE[2]} per day with two movers and $${TRUCK_FEE[3]} with three — it matches the crew rate, because a bigger crew brings a bigger truck.`,
   },
   {
     q: 'How much does moving a 1-bedroom apartment cost in Miami?',
-    a: `A 1-bedroom typically takes 3 to 5 hours with two movers, which works out to ${bandRange('1br')} all-in: hours × $${HOURLY_RATE[2]} plus the $${TRUCK_FEE[2]} truck fee. A Brickell or Edgewater high-rise sits at the upper end because the freight elevator window controls the pace; a ground-floor walk-up with parking at the door lands at the lower end.`,
+    a: `A 1-bedroom typically takes 3 to 5 hours with two movers, which works out to ${bandRange('1br')} all-in: hours × $${HOURLY_RATE[2]} plus the $${TRUCK_FEE[2]} truck fee. Three hours with two movers and the truck is $${MIN_INVOICE} at the regular rate. A Brickell or Edgewater high-rise sits at the upper end because the freight elevator window controls the pace; a ground-floor walk-up with parking at the door lands at the lower end.`,
+    offer: holidayOn ? `${HOLIDAY.title} ${HOLIDAY.crew} ${HOLIDAY.bookBy}` : '',
   },
   {
     q: 'What is the cheapest a Miami move can cost?',
-    a: `Our regular minimum is $${MIN_INVOICE}. That is the ${MIN_HOURS}-hour minimum with two movers ($${MIN_HOURS * HOURLY_RATE[2]}) plus the $${TRUCK_FEE[2]} truck fee.${HOLIDAY ? ` ${HOLIDAY.title} ${HOLIDAY.crew} ${HOLIDAY.bookBy} ${HOLIDAY.after} ${HOLIDAY.extras} ${HOLIDAY.crewOnly}` : ''}`,
+    a: `Our regular minimum is $${MIN_INVOICE}. That is the ${MIN_HOURS}-hour minimum with two movers ($${MIN_HOURS * HOURLY_RATE[2]}) plus the $${TRUCK_FEE[2]} truck fee.`,
+    offer: holidayOn ? `${HOLIDAY.title} ${HOLIDAY.crew} ${HOLIDAY.bookBy} ${HOLIDAY.after} ${HOLIDAY.extras} ${HOLIDAY.crewOnly}` : '',
   },
   {
     q: 'What hidden fees do moving companies add in Miami?',
@@ -110,14 +116,14 @@ const FAQS = [
   },
 ];
 
-const faqJson = JSON.stringify({
+const faqJson = (faqs: PriceFaq[]) => JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   dateModified: lastModified('/moving-cost-miami'),
-  mainEntity: FAQS.map((f) => ({
+  mainEntity: faqs.map((f) => ({
     '@type': 'Question',
     name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
+    acceptedAnswer: { '@type': 'Answer', text: [f.a, f.offer].filter(Boolean).join(' ') },
   })),
 });
 
@@ -161,10 +167,11 @@ const offerJson = JSON.stringify({
 });
 
 export default function MovingCostMiamiPage() {
+  const faqs = miamiFaqs(holidayActive());
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJson }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJson }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJson(faqs) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: offerJson }} />
       <Header />
       <main className="pt-20 pb-16 lg:pb-0">
@@ -189,14 +196,14 @@ export default function MovingCostMiamiPage() {
               regular minimum ${MIN_INVOICE}. A 1-bedroom apartment typically lands at {bandRange('1br')} all-in and a
               2-bedroom at {bandRange('2br')}.
             </p>
-            {HOLIDAY && (
+            <WhileHoliday>
               <div className="border border-gold/40 px-4 py-3 mb-4">
                 <p className="text-white font-semibold">{HOLIDAY.title} {HOLIDAY.crew} {HOLIDAY.bookBy}</p>
                 <p className="text-gray-400 text-sm leading-relaxed mt-1">
                   {HOLIDAY.after} {HOLIDAY.extras} {HOLIDAY.crewOnly} {HOLIDAY.bigger}
                 </p>
               </div>
-            )}
+            </WhileHoliday>
             <p className="text-gray-400 leading-relaxed mb-8">
               Those are our published rates, verified July 30, 2026. Below: what drives the hour count in Miami buildings,
               which fees other movers add that we do not, and how to get a number you can rely on.
@@ -220,40 +227,43 @@ export default function MovingCostMiamiPage() {
             <h2 className="font-display text-2xl md:text-3xl font-bold text-charcoal mb-5 leading-tight">
               Miami hourly moving rates, 2026
             </h2>
-            <div className="overflow-x-auto border border-gray-200">
-              <table className="w-full text-left text-sm min-w-[480px]">
-                <thead>
-                  <tr className="bg-charcoal text-white text-xs uppercase tracking-[0.15em]">
-                    <th className="px-5 py-3 font-semibold">What you book</th>
-                    <th className="px-5 py-3 font-semibold">Rate</th>
-                    <th className="px-5 py-3 font-semibold">Notes</th>
+            {/* On a phone each row is stacked, name and figure on top and the
+                rest below, so nothing scrolls sideways. The explicit roles keep
+                it a table for screen readers once its rows are grids. */}
+            <div className="border border-gray-200">
+              <table role="table" className="w-full text-left text-sm max-sm:block">
+                <thead className="max-sm:sr-only">
+                  <tr role="row" className="bg-charcoal text-white text-xs uppercase tracking-[0.15em]">
+                    <th role="columnheader" scope="col" className="px-5 py-3 font-semibold">What you book</th>
+                    <th role="columnheader" scope="col" className="px-5 py-3 font-semibold">Rate</th>
+                    <th role="columnheader" scope="col" className="px-5 py-3 font-semibold">Notes</th>
                   </tr>
                 </thead>
-                <tbody>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-5 py-4 text-charcoal font-semibold">2 movers</td>
-                    <td className="px-5 py-4 text-gold font-bold whitespace-nowrap">${HOURLY_RATE[2]}/hour</td>
-                    <td className="px-5 py-4 text-gray-500">Studios and 1-bedrooms</td>
+                <tbody className="max-sm:block">
+                  <tr role="row" className="border-b border-gray-100 max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-4 max-sm:gap-y-1 max-sm:px-4 max-sm:py-4">
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-charcoal font-semibold max-sm:text-base">2 movers</td>
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-charcoal font-bold whitespace-nowrap max-sm:text-base">${HOURLY_RATE[2]}/hour</td>
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-gray-600 max-sm:col-span-2">Studios and 1-bedrooms</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-5 py-4 text-charcoal font-semibold">3 movers</td>
-                    <td className="px-5 py-4 text-gold font-bold whitespace-nowrap">${HOURLY_RATE[3]}/hour</td>
-                    <td className="px-5 py-4 text-gray-500">2 bedrooms and up, or a tight elevator window</td>
+                  <tr role="row" className="border-b border-gray-100 max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-4 max-sm:gap-y-1 max-sm:px-4 max-sm:py-4">
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-charcoal font-semibold max-sm:text-base">3 movers</td>
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-charcoal font-bold whitespace-nowrap max-sm:text-base">${HOURLY_RATE[3]}/hour</td>
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-gray-600 max-sm:col-span-2">2 bedrooms and up, or a tight elevator window</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-5 py-4 text-charcoal font-semibold">Truck</td>
-                    <td className="px-5 py-4 text-gold font-bold whitespace-nowrap">${TRUCK_FEE[2]}/day</td>
-                    <td className="px-5 py-4 text-gray-500">Its own line, at the crew rate: ${TRUCK_FEE[3]} with three movers, ${TRUCK_FEE[4]} with four. Fuel, tolls and mileage included</td>
+                  <tr role="row" className="border-b border-gray-100 max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-4 max-sm:gap-y-1 max-sm:px-4 max-sm:py-4">
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-charcoal font-semibold max-sm:text-base">Truck</td>
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-charcoal font-bold whitespace-nowrap max-sm:text-base">${TRUCK_FEE[2]}/day</td>
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-gray-600 max-sm:col-span-2">Its own line, at the crew rate: ${TRUCK_FEE[3]} with three movers, ${TRUCK_FEE[4]} with four. Fuel, tolls and mileage included</td>
                   </tr>
-                  <tr className="border-b border-gray-100">
-                    <td className="px-5 py-4 text-charcoal font-semibold">Minimum</td>
-                    <td className="px-5 py-4 text-gold font-bold whitespace-nowrap">{MIN_HOURS} hours</td>
-                    <td className="px-5 py-4 text-gray-500">Then 15-minute increments — no rounding up</td>
+                  <tr role="row" className="border-b border-gray-100 max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-4 max-sm:gap-y-1 max-sm:px-4 max-sm:py-4">
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-charcoal font-semibold max-sm:text-base">Minimum</td>
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-charcoal font-bold whitespace-nowrap max-sm:text-base">{MIN_HOURS} hours</td>
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-gray-600 max-sm:col-span-2">Then 15-minute increments — no rounding up</td>
                   </tr>
-                  <tr>
-                    <td className="px-5 py-4 text-charcoal font-semibold">Long distance (within Florida)</td>
-                    <td className="px-5 py-4 text-gold font-bold whitespace-nowrap">Custom estimate</td>
-                    <td className="px-5 py-4 text-gray-500">Anywhere in Florida, quoted per job in writing within 24 hours. Out of state we refer a licensed carrier</td>
+                  <tr role="row" className="max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-4 max-sm:gap-y-1 max-sm:px-4 max-sm:py-4">
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-charcoal font-semibold max-sm:text-base">Long distance (within Florida)</td>
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-charcoal font-bold whitespace-nowrap max-sm:text-base">Custom estimate</td>
+                    <td role="cell" className="px-5 py-4 max-sm:p-0 text-gray-600 max-sm:col-span-2">Anywhere in Florida, quoted per job in writing within 24 hours. Out of state we refer a licensed carrier</td>
                   </tr>
                 </tbody>
               </table>
@@ -271,23 +281,23 @@ export default function MovingCostMiamiPage() {
               Every figure is the same arithmetic: hours × hourly rate, plus the truck at that same
               crew rate.
             </p>
-            <div className="overflow-x-auto bg-white border border-gray-200">
-              <table className="w-full text-left text-sm min-w-[520px]">
-                <thead>
-                  <tr className="bg-charcoal text-white text-xs uppercase tracking-[0.15em]">
-                    <th className="px-5 py-3 font-semibold">Home size</th>
-                    <th className="px-5 py-3 font-semibold">Typical time</th>
-                    <th className="px-5 py-3 font-semibold">Crew</th>
-                    <th className="px-5 py-3 font-semibold">All-in total</th>
+            <div className="bg-white border border-gray-200">
+              <table role="table" className="w-full text-left text-sm max-sm:block">
+                <thead className="max-sm:sr-only">
+                  <tr role="row" className="bg-charcoal text-white text-xs uppercase tracking-[0.15em]">
+                    <th role="columnheader" scope="col" className="px-5 py-3 font-semibold">Home size</th>
+                    <th role="columnheader" scope="col" className="px-5 py-3 font-semibold">Typical time</th>
+                    <th role="columnheader" scope="col" className="px-5 py-3 font-semibold">Crew</th>
+                    <th role="columnheader" scope="col" className="px-5 py-3 font-semibold">All-in total</th>
                   </tr>
                 </thead>
-                <tbody>
+                <tbody className="max-sm:block">
                   {TOTALS.map((r) => (
-                    <tr key={r.size} className="border-b border-gray-100 last:border-b-0">
-                      <td className="px-5 py-4 text-charcoal font-semibold">{r.size}</td>
-                      <td className="px-5 py-4 text-gray-600">{r.hours}</td>
-                      <td className="px-5 py-4 text-gray-600">{r.crew}</td>
-                      <td className="px-5 py-4 text-gold font-bold whitespace-nowrap">{r.total}</td>
+                    <tr key={r.size} role="row" className="border-b border-gray-100 last:border-b-0 max-sm:grid max-sm:grid-cols-[1fr_auto] max-sm:gap-x-4 max-sm:gap-y-1 max-sm:px-4 max-sm:py-4">
+                      <td role="cell" className="px-5 py-4 max-sm:p-0 text-charcoal font-semibold max-sm:text-base">{r.size}</td>
+                      <td role="cell" className="px-5 py-4 max-sm:p-0 text-gray-600 max-sm:row-start-2">{r.hours}</td>
+                      <td role="cell" className="px-5 py-4 max-sm:p-0 text-gray-600 max-sm:row-start-2 max-sm:text-right">{r.crew}</td>
+                      <td role="cell" className="px-5 py-4 max-sm:p-0 text-charcoal font-bold whitespace-nowrap max-sm:row-start-1 max-sm:col-start-2 max-sm:text-base">{r.total}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -343,10 +353,10 @@ export default function MovingCostMiamiPage() {
               Miami moving cost FAQ
             </h2>
             <div className="divide-y divide-gray-200 border-t border-gray-200">
-              {FAQS.map((f) => (
+              {faqs.map((f) => (
                 <div key={f.q} className="py-6">
                   <h3 className="font-semibold text-charcoal text-base mb-2">{f.q}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{f.a}</p>
+                  <p className="text-gray-600 text-sm leading-relaxed">{f.a}{f.offer && <WhileHoliday> {f.offer}</WhileHoliday>}</p>
                 </div>
               ))}
             </div>

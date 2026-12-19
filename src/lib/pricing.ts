@@ -64,11 +64,9 @@ export const HOLIDAY_SPECIAL: {
   price: number; hours: number; crew: CrewSize; stepHours: number;
   /** Last day a booking qualifies, inclusive, Florida time. */
   bookBy: string;
-  until: Record<'en' | 'ru' | 'ua', string>;
 } = {
   price: 499, hours: 3, crew: 2, stepHours: 0.25,
   bookBy: '2027-01-15',
-  until: { en: 'Book by January 15', ru: 'Бронируйте до 15 января', ua: 'Бронюйте до 15 січня' },
 };
 
 /** One 15-minute step past the holiday 3 hours: 0.25 × $129 = $32.25. */
@@ -291,6 +289,10 @@ export function calculatePricing(input: PricingInput): QuotePricing {
   let laborRate      = 0;
   let truckFee       = 0;
   let estimatedHours = 0;
+  // The low end: the hours behind the published "from" price, plus the same
+  // drive time as the estimate. Only a two-bedroom move (4 h against 4.5 h) and
+  // an office packing job (5 h against 6 h) differ from estimatedHours.
+  let startingWork   = 0;
   let travelFee      = 0;
   let travelMiles    = 0;
   let travelMinutes  = 0;
@@ -330,6 +332,7 @@ export function calculatePricing(input: PricingInput): QuotePricing {
       travelHours    = travelHoursFor(travelMinutes, distanceConfirmed);
       const baseHours = HOME_SIZE_HOURS[size] ?? (moveType === 'office' ? 4 : 3);
       estimatedHours = Math.max(MIN_HOURS, baseHours + stairsHours + travelHours);
+      startingWork   = Math.max(MIN_HOURS, Math.min(STARTING_HOURS[size] ?? baseHours, baseHours) + travelHours);
       laborRate      = Math.round(HOURLY_RATE[crew] * estimatedHours);
       truckFee       = TRUCK_FEE[crew]; // per day, matches the crew's rate
       break;
@@ -346,6 +349,7 @@ export function calculatePricing(input: PricingInput): QuotePricing {
     case 'packing-only': {
       // PACKING_HOURLY_RATE for the crew, 3-hour minimum, no truck
       estimatedHours = Math.max(MIN_HOURS, HOME_SIZE_HOURS[size] ?? 3);
+      startingWork   = Math.min(startingHours(size, true), estimatedHours);
       laborRate      = Math.round(PACKING_HOURLY_RATE[crew] * estimatedHours);
       truckFee       = 0;
       break;
@@ -391,6 +395,11 @@ export function calculatePricing(input: PricingInput): QuotePricing {
   const subtotal = priced ? laborRate + truckFee + accessFee + addonsFee + travelFee : 0;
   const discount = holiday ? cents(laborRate + truckFee - holidayTotal(estimatedHours)) : 0;
   const total    = subtotal - discount;
+  const hourly   = moveType === 'packing-only' ? PACKING_HOURLY_RATE[crew] : HOURLY_RATE[crew];
+  const starting = priced && startingWork > 0 ? {
+    hours: startingWork,
+    total: cents((holiday ? holidayTotal(startingWork) : Math.round(hourly * startingWork) + truckFee) + accessFee + addonsFee + travelFee),
+  } : undefined;
 
   return {
     laborRate,
@@ -417,6 +426,57 @@ export function calculatePricing(input: PricingInput): QuotePricing {
     quoteMode,
     ...(customReason ? { customReason } : {}),
     ...(holiday ? { holiday } : {}),
+    ...(starting ? { starting } : {}),
+  };
+}
+
+const NO_ADDONS: QuoteAddons = {
+  packingService: false, unpackingService: false, furnitureAssembly: false,
+  storageMonths: 0, autoTransport: false, artHandling: false, climateControlled: false,
+};
+
+export interface SizeEstimate {
+  crew: CrewSize;
+  /** The published "from" price and the hours behind it. */
+  starting: { hours: number; total: number };
+  /** The typical job, the figure the quote form and the written confirmation use. */
+  typical: { hours: number; total: number };
+  /** True where the two differ, so both have to be shown. */
+  differs: boolean;
+  /** The same starting price on the regular rate card. */
+  regularStarting: number;
+  holiday: boolean;
+}
+
+/**
+ * What a home size costs before any address is known. Every calculator on the
+ * site prints this, and it is calculatePricing() itself with nothing added.
+ *
+ * Until 2026-12-18 the homepage said $895 for two bedrooms with three movers
+ * (4 h, the low end of the 4-6 h band) and the quote form said $985 for the
+ * same choice (4.5 h, the typical job), and neither said why.
+ */
+export function sizeEstimate(
+  size: HomeSize, crew: CrewSize, kind: 'local' | 'packing-only' = 'local', holidayOn: boolean = holidayActive(),
+): SizeEstimate {
+  const run = (bookedOn?: Date) => calculatePricing({
+    moveType: kind, estimatedDistance: 0, fromState: 'FL', toState: 'FL', addons: NO_ADDONS, bookedOn,
+    inventory: {
+      homeSize: size, crewSize: crew, bedrooms: 0, bathrooms: 1, estimatedBoxes: 0, specialItems: [],
+      hasElevator: false, hasStairs: false, stairsFlights: 0, isHighRise: false, needsCOI: false, hasGarage: false, hasStorage: false,
+    },
+  });
+  // A moment inside the offer, not the visitor's clock: the caller decides
+  // whether the offer is on, so the server and the first browser render agree.
+  const p = run(holidayOn ? new Date(`${HOLIDAY_SPECIAL.bookBy}T12:00:00Z`) : undefined);
+  const starting = p.starting ?? { hours: p.estimatedHours, total: p.total };
+  return {
+    crew: p.crewSize as CrewSize,
+    starting,
+    typical: { hours: p.estimatedHours, total: p.total },
+    differs: starting.hours !== p.estimatedHours,
+    regularStarting: run().starting?.total ?? p.total,
+    holiday: !!p.holiday,
   };
 }
 

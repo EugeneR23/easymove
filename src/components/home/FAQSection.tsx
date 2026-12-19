@@ -3,7 +3,8 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import AnimateIn from '@/components/ui/AnimateIn';
-import { HOME_FAQS, HOME_FAQS_RU } from '@/lib/data/faq';
+import { homeFaqs, homeFaqsRu } from '@/lib/data/faq';
+import { useHoliday } from '@/components/home/HolidayGate';
 import { Plus } from 'lucide-react';
 import { lastModified } from '@/lib/seo/lastmod';
 
@@ -15,7 +16,7 @@ const COPY = {
     quoteLink: 'Or calculate my move →',
     quoteButton: 'Calculate My Move',
     path: '/',
-    faqs: HOME_FAQS,
+    faqs: homeFaqs,
   },
   ru: {
     heading: 'Частые вопросы',
@@ -23,14 +24,14 @@ const COPY = {
     quoteLink: 'Или рассчитайте переезд →',
     quoteButton: 'Рассчитать переезд',
     path: '/ru',
-    faqs: HOME_FAQS_RU,
+    faqs: homeFaqsRu,
   },
 } as const;
 
 export default function FAQSection({ locale = 'en' }: { locale?: 'en' | 'ru' } = {}) {
   const [open, setOpen] = useState<number | null>(null);
   const t = COPY[locale];
-  const FAQS = t.faqs;
+  const FAQS = t.faqs(useHoliday());
 
 
   return (

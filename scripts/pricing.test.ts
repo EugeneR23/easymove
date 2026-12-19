@@ -20,8 +20,11 @@ import {
   holidayTotal,
   holidayActive,
   holidayStartingPrice,
+  sizeEstimate,
+  HOLIDAY_SPECIAL,
 } from '../src/lib/pricing';
-import { bandHours, bandRange, bandCrew, BAND_KEYS } from '../src/lib/pricingCopy';
+import { bandHours, bandRange, bandCrew, BAND_KEYS, estimateNote, holidayDeadline, holidaySentence, holidayUntil, offerDescription } from '../src/lib/pricingCopy';
+import { homeFaqs, homeFaqsRu } from '../src/lib/data/faq';
 import { readFileSync } from 'node:fs';
 import type { QuoteInventory, QuoteAddons, CrewSize } from '../src/types';
 
@@ -352,6 +355,62 @@ console.log('\n[holiday] $499 special, booked by January 15');
     holidayStartingPrice('studio', 2, inDec) === 499, holidayStartingPrice('studio', 2, inDec));
   check('"from" price with 3 movers is not the holiday price',
     holidayStartingPrice('studio', 3, inDec) === null, holidayStartingPrice('studio', 3, inDec));
+}
+
+// 2026-12-18: the homepage said $895 for 2 bedrooms with 3 movers and the quote
+// form $985 for the same choice, with no word about why.
+console.log('\n[one estimate] starting price and typical estimate, the same everywhere');
+{
+  const e = (size: string, crew: CrewSize, on = false) => sizeEstimate(size as never, crew, 'local', on);
+  const is = (x: ReturnType<typeof e>, s: [number, number], t: [number, number]) =>
+    x.starting.hours === s[0] && x.starting.total === s[1] && x.typical.hours === t[0] && x.typical.total === t[1];
+  check('2BR, 3 movers: from $895 (4 h), typical $985 (4.5 h)', is(e('2br', 3), [4, 895], [4.5, 985]), e('2br', 3));
+  check('2BR, 2 movers: from $645 (4 h), typical $710 (4.5 h)', is(e('2br', 2), [4, 645], [4.5, 710]), e('2br', 2));
+  check('1BR, 2 movers: one figure, $516 for 3 h', is(e('1br', 2), [3, 516], [3, 516]) && !e('1br', 2).differs, e('1br', 2));
+  check('3BR asked with 2 movers: 3 movers, $1,253 for 6 h', is(e('3br', 2), [6, 1253], [6, 1253]) && e('3br', 2).crew === 3, e('3br', 2));
+  check('1BR in the holiday special: $499, regular $516 beside it',
+    e('1br', 2, true).starting.total === 499 && e('1br', 2, true).regularStarting === 516 && e('1br', 2, true).holiday, e('1br', 2, true));
+  check('2BR in the holiday special: from $628, typical $692.50',
+    is(e('2br', 2, true), [4, 628], [4.5, 692.5]), e('2br', 2, true));
+  check('3 movers get the regular price while the special is on', !e('2br', 3, true).holiday && e('2br', 3, true).starting.total === 895, e('2br', 3, true));
+
+  const sizes = ['studio', '1br', '2br', '3br', '4br+', 'office'];
+  const drift: string[] = [];
+  for (const size of sizes) for (const crew of crewOptions(size as never)) {
+    const x = e(size, crew);
+    if (x.starting.total !== localStartingPrice(size as never, crew)) drift.push(`${size}/${crew}`);
+    if (x.starting.total > x.typical.total) drift.push(`${size}/${crew} starts above typical`);
+    if (x.differs !== (estimateNote(size as never, 'local', x.starting.hours, x.typical.hours) !== '')) drift.push(`${size}/${crew} note`);
+  }
+  check('every size: the starting price is the published "from", and a gap is explained', drift.length === 0, drift);
+
+  const walkUp = calculatePricing({
+    moveType: 'local', estimatedDistance: 0, fromCity: 'Hollywood', toCity: 'Hollywood', fromState: 'FL', toState: 'FL',
+    inventory: { ...inventory, homeSize: '2br', crewSize: 3, hasStairs: true, stairsFlights: 2 }, addons,
+  });
+  check('drive time and stairs go into both figures',
+    walkUp.starting?.hours === 4.25 && walkUp.estimatedHours === 4.75 && walkUp.accessFee === 75
+      && walkUp.starting.total === Math.round(179 * 4.25) + 179 + 75, walkUp);
+
+  // Source scan: the calculators may not go back to computing their own "from".
+  const own = ['src/components/home/HeroSection.tsx', 'src/app/ru/page.tsx', 'src/components/quote/Step2_HomeSize.tsx']
+    .filter((f) => { const s = readFileSync(f, 'utf8'); return !s.includes('sizeEstimate(') || /localStartingPrice|packingStartingPrice/.test(s); });
+  check('homepage, /ru and the quote form all use sizeEstimate()', own.length === 0, own);
+}
+
+console.log('\n[holiday copy] the deadline has its year and the offer leaves on time');
+{
+  const year = HOLIDAY_SPECIAL.bookBy.slice(0, 4);
+  check('deadline in English, Russian and Ukrainian',
+    holidayDeadline('en') === 'January 15, 2027' && holidayDeadline('ru') === '15 января 2027' && holidayDeadline('ua') === '15 січня 2027',
+    [holidayDeadline('en'), holidayDeadline('ru'), holidayDeadline('ua')]);
+  check('the year comes from bookBy', holidayUntil('en').endsWith(year), holidayUntil('en'));
+  check('offer on: the sentence and the FAQ name it', holidaySentence('en', true, true).includes(year)
+    && homeFaqs(true)[0].a.includes('$499') && homeFaqsRu(true)[0].a.includes('$499'), homeFaqs(true)[0].a);
+  const after = [holidaySentence('en', true, false), holidaySentence('ru', true, false), holidaySentence('ua', true, false),
+    offerDescription(false), homeFaqs(false)[0].a, homeFaqsRu(false)[0].a];
+  check('offer over: nothing names it', after.every((t) => !/\$499|holiday special|праздничн|святков|2027/i.test(t)), after);
+  check('offer over: schema text states the regular minimum', offerDescription(false).includes('regular minimum') && offerDescription(false).includes('$516'), offerDescription(false));
 }
 
 console.log(failed === 0 ? '\nALL PASS' : `\n${failed} FAILURE(S)`);

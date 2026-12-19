@@ -12,7 +12,9 @@ import { alternatesFor } from '@/lib/seo/routes';
 import { lastModified } from '@/lib/seo/lastmod';
 import { ogCard } from '@/lib/seo/og';
 import { stairsCopy } from '@/lib/data/policies';
+import { holidayActive } from '@/lib/pricing';
 import { holidaySentence } from '@/lib/pricingCopy';
+import { WhileHoliday } from '@/components/home/HolidayGate';
 
 const siteUrl = 'https://www.easy-move-florida.com';
 
@@ -64,14 +66,18 @@ const PRICING = [
   }
 ];
 
-const FAQS = [
+interface PriceFaq { q: string; a: string; offer?: string }
+
+// `offer` is the holiday sentence, kept apart so it leaves the page on time.
+const uaFaqs = (holidayOn: boolean): PriceFaq[] => [
   {
     "q": "Чи можна спілкуватися українською?",
     "a": "Сайт ми ведемо українською, а відповідаємо російською або англійською: кошторис, узгодження дати, листування. Старший бригади говорить російською. Писати нам у WhatsApp можна українською, відповідь прийде російською або англійською."
   },
   {
     "q": "Скільки коштує переїзд?",
-    "a": "Орієнтири за розміром житла: студія $516–$645, одна спальня $516–$774, дві спальні $645–$1,253, три $1,253–$1,611, чотири й більше від $1,611. Звичайний мінімальний рахунок разом із траком — $516 за бригаду з двох, $716 за трьох, $876 за чотирьох. Після трьох годин мінімуму час рахується кроками по 15 хвилин. " + holidaySentence('ua', false)
+    "a": "Орієнтири за розміром житла: студія $516–$645, одна спальня $516–$774, дві спальні $645–$1,253, три $1,253–$1,611, чотири й більше від $1,611. Звичайний мінімальний рахунок разом із траком — $516 за бригаду з двох, $716 за трьох, $876 за чотирьох. Після трьох годин мінімуму час рахується кроками по 15 хвилин.",
+    "offer": holidaySentence('ua', false, holidayOn)
   },
   {
     "q": "Скільки коштує трак і чи є збір за паливо?",
@@ -91,22 +97,23 @@ const FAQS = [
   }
 ];
 
-const faqJson = JSON.stringify({
+const faqJson = (faqs: PriceFaq[]) => JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   dateModified: lastModified('/ua'),
   inLanguage: 'uk',
-  mainEntity: FAQS.map((f) => ({
+  mainEntity: faqs.map((f) => ({
     '@type': 'Question',
     name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
+    acceptedAnswer: { '@type': 'Answer', text: [f.a, f.offer].filter(Boolean).join(' ') },
   })),
 });
 
 export default function UaLandingPage() {
+  const faqs = uaFaqs(holidayActive());
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJson }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJson(faqs) }} />
       <Header />
       <main className="pt-20 pb-16 lg:pb-0">
         <section className="relative bg-charcoal py-20 md:py-24 overflow-hidden">
@@ -171,10 +178,10 @@ export default function UaLandingPage() {
           <div className="container-max max-w-3xl">
             <h2 className="font-display text-2xl md:text-3xl font-bold text-charcoal mb-8 leading-tight">Часті питання</h2>
             <div className="divide-y divide-gray-200 border-t border-gray-200">
-              {FAQS.map((f) => (
+              {faqs.map((f) => (
                 <div key={f.q} className="py-6">
                   <h3 className="font-semibold text-charcoal text-base mb-2">{f.q}</h3>
-                  <p className="text-gray-600 text-sm leading-relaxed">{f.a}</p>
+                  <p className="text-gray-600 text-sm leading-relaxed">{f.a}{f.offer && <WhileHoliday> {f.offer}</WhileHoliday>}</p>
                 </div>
               ))}
             </div>

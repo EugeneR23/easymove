@@ -68,6 +68,8 @@ export interface QuotePricing {
    */
   quoteMode: QuoteMode;
   /** Why a Florida job went to a hand-written quote: a city the table does not know, or a leg over 50 miles. */
+  /** The "from" price for the same inputs: the low end of the usual hours. */
+  starting?: { hours: number; total: number };
   customReason?: 'unknown-city' | 'over-distance';
   /**
    * Set when the holiday special priced this quote: $price for the first

@@ -7,9 +7,10 @@ import CTABanner from '@/components/home/CTABanner';
 import MobileStickyBar from '@/components/ui/MobileStickyBar';
 import Button from '@/components/ui/Button';
 import { CheckCircle, X, Phone, Shield, Clock, AlertCircle } from 'lucide-react';
-import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice, HOLIDAY_SPECIAL } from '@/lib/pricing';
-import { bandHours, bandCrew, bandRange, holidaySentence } from '@/lib/pricingCopy';
+import { HOURLY_RATE, MIN_HOURS, TRUCK_FEE, minInvoice, HOLIDAY_SPECIAL, holidayActive } from '@/lib/pricing';
+import { bandHours, bandCrew, bandRange, holidayDeadline, holidaySentence } from '@/lib/pricingCopy';
 import HolidaySpecial from '@/components/home/HolidaySpecial';
+import { WhileHoliday } from '@/components/home/HolidayGate';
 import { POLICY_COPY, stairsCopy } from '@/lib/data/policies';
 import { alternatesFor } from '@/lib/seo/routes';
 import { lastModified } from '@/lib/seo/lastmod';
@@ -97,10 +98,14 @@ const FACTORS = [
   },
 ];
 
-const PRICING_FAQS = [
+interface PriceFaq { q: string; a: string; offer?: string }
+
+// `offer` is the holiday sentence, kept apart so it leaves the page on time.
+const pricingFaqs = (holidayOn: boolean): PriceFaq[] => [
   {
     q: 'How much does a local move cost in South Florida?',
-    a: `Two movers cost $${HOURLY_RATE[2]}/hour, three movers $${HOURLY_RATE[3]}/hour, with a ${MIN_HOURS}-hour minimum. The truck is a separate line per day charged at the same figure as the crew rate — $${TRUCK_FEE[2]} with two movers, $${TRUCK_FEE[3]} with three — and fuel, tolls and mileage are inside it. A typical 1-bedroom runs $516–$774 all-in; a 2-bedroom $645–$1,253. ${holidaySentence('en', false)}`,
+    a: `Two movers cost $${HOURLY_RATE[2]}/hour, three movers $${HOURLY_RATE[3]}/hour, with a ${MIN_HOURS}-hour minimum. The truck is a separate line per day charged at the same figure as the crew rate — $${TRUCK_FEE[2]} with two movers, $${TRUCK_FEE[3]} with three — and fuel, tolls and mileage are inside it. A typical 1-bedroom runs $516–$774 all-in; a 2-bedroom $645–$1,253.`,
+    offer: holidaySentence('en', false, holidayOn),
   },
   {
     q: 'What does the truck fee cover?',
@@ -108,7 +113,8 @@ const PRICING_FAQS = [
   },
   {
     q: 'Is the 3-hour minimum charged even if the move is faster?',
-    a: `Yes — ${MIN_HOURS} hours of labour is the smallest booking we take, so the regular minimum is ${MIN_HOURS} hours × your rate + that crew's truck fee: $${minInvoice(2)} with two movers, $${minInvoice(3)} with three. Past the minimum you pay for hours actually worked. During the holiday special (booked by January 15), the first 3 hours with two movers and the truck are $${HOLIDAY_SPECIAL.price} instead of $${minInvoice(2)}.`,
+    a: `Yes — ${MIN_HOURS} hours of labour is the smallest booking we take, so the regular minimum is ${MIN_HOURS} hours × your rate + that crew's truck fee: $${minInvoice(2)} with two movers, $${minInvoice(3)} with three. Past the minimum you pay for hours actually worked.`,
+    offer: holidayOn ? `During the holiday special (booked by ${holidayDeadline()}), the first ${HOLIDAY_SPECIAL.hours} hours with two movers and the truck are $${HOLIDAY_SPECIAL.price} instead of $${minInvoice(2)}.` : '',
   },
   {
     q: 'Will the price change on move day?',
@@ -154,14 +160,14 @@ const breadcrumbJson = JSON.stringify({
   ],
 });
 
-const faqJson = JSON.stringify({
+const faqJson = (faqs: PriceFaq[]) => JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
   dateModified: lastModified('/pricing'),
-  mainEntity: PRICING_FAQS.map((f) => ({
+  mainEntity: faqs.map((f) => ({
     '@type': 'Question',
     name: f.q,
-    acceptedAnswer: { '@type': 'Answer', text: f.a },
+    acceptedAnswer: { '@type': 'Answer', text: [f.a, f.offer].filter(Boolean).join(' ') },
   })),
 });
 
@@ -218,11 +224,12 @@ const offerJson = JSON.stringify({
 });
 
 export default function PricingPage() {
+  const faqs = pricingFaqs(holidayActive());
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJson }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: offerJson }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJson }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJson(faqs) }} />
       <Header />
       <main className="pt-20 pb-16 lg:pb-0">
         {/* Hero */}
@@ -502,10 +509,10 @@ export default function PricingPage() {
               </h2>
             </div>
             <div className="divide-y divide-gray-200">
-              {PRICING_FAQS.map((faq) => (
+              {faqs.map((faq) => (
                 <div key={faq.q} className="py-6">
                   <p className="font-semibold text-charcoal text-base mb-2">{faq.q}</p>
-                  <p className="text-gray-600 text-sm leading-relaxed">{faq.a}</p>
+                  <p className="text-gray-600 text-sm leading-relaxed">{faq.a}{faq.offer && <WhileHoliday> {faq.offer}</WhileHoliday>}</p>
                 </div>
               ))}
             </div>

@@ -11,6 +11,8 @@ import { SITE_URL, ENTITY_ID } from '@/lib/site';
 import { PHONE, EMAIL, OWNER, postalAddressSchema } from '@/lib/data/contact';
 import { CITIES } from '@/lib/data/cities';
 import { offerDescription } from '@/lib/pricingCopy';
+import { holidayActive } from '@/lib/pricing';
+import { HolidayProvider } from '@/components/home/HolidayGate';
 import { alternatesFor } from '@/lib/seo/routes';
 import { TWITTER_CARD_URL, ogCard } from '@/lib/seo/og';
 
@@ -133,7 +135,9 @@ const CITY_WIKI: Record<string, string> = {
   'Boca Raton': 'https://en.wikipedia.org/wiki/Boca_Raton,_Florida',
 };
 
-const localBusinessSchema = {
+// Built on each render, not once per process: the price text names the holiday
+// special only while it can still be booked.
+const localBusinessSchema = (holidayOn: boolean) => ({
   '@context': 'https://schema.org',
   '@type': ['MovingCompany', 'LocalBusiness'],
   // Same @id as organizationSchema on purpose: MovingCompany is a subclass of
@@ -213,7 +217,7 @@ const localBusinessSchema = {
         itemOffered: {
           '@type': 'Service',
           name: 'Local Residential Moving',
-          description: offerDescription(),
+          description: offerDescription(holidayOn),
           areaServed: 'South Florida',
         },
       },
@@ -253,7 +257,7 @@ const localBusinessSchema = {
   // Florida mover registration, once the owner supplies it (credentials.ts).
   ...(licenceIdentifiers().length ? { identifier: licenceIdentifiers() } : {}),
   slogan: 'Local moving and small handyman in South Florida',
-};
+});
 
 // Separate Organization node — helps brand entity reconciliation in Google
 // Knowledge Graph and AI-search citations (where the bot treats Organization
@@ -349,6 +353,7 @@ export default function RootShell({
   lang: 'en' | 'ru' | 'uk';
   children: React.ReactNode;
 }) {
+  const holidayOn = holidayActive();
   return (
     <html lang={lang} className={`${playfair.variable} ${inter.variable}`}>
       <head>
@@ -405,13 +410,13 @@ export default function RootShell({
         />
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }}
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema(holidayOn)) }}
         />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(founderSchema) }}
         />
-        {children}
+        <HolidayProvider renderedOn={holidayOn}>{children}</HolidayProvider>
         <Analytics />
         <ContactClickTracker />
         <CallbackLauncher />
