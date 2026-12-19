@@ -125,7 +125,7 @@ export default function AboutPage() {
               <p className="text-gold text-sm font-semibold mt-6">— Evgenii Romanov, Owner</p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {['Owner-operated', 'Russian & English', `${THUMBTACK.rating} · ${THUMBTACK.reviewCount} Thumbtack reviews`, 'Direct: 786-305-1844'].map((tag) => (
-                  <span key={tag} className="text-[11px] border border-gold/25 text-gold/75 px-3 py-1 tracking-wide">
+                  <span key={tag} className="text-[11px] border border-gold/60 text-charcoal/75 px-3 py-1 tracking-wide">
                     {tag}
                   </span>
                 ))}
@@ -205,12 +205,12 @@ export default function AboutPage() {
                   Your Move is Personally Managed
                 </h2>
                 <p className="text-gray-500 text-sm leading-relaxed mb-8">
-                  Four things you can hold us to, because they are entirely inside our control — unlike a
+                  Three things you can hold us to, because they are entirely inside our control — unlike a
                   guaranteed final total on an hourly job, which no honest mover can promise.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-px bg-gray-100">
                   {howWeWork.map((item) => (
-                    <div key={item.title} className="bg-white p-5 sm:p-6">
+                    <div key={item.title} className="bg-white p-5 sm:p-6 sm:last:odd:col-span-2">
                       <p className="font-semibold text-charcoal text-sm mb-2">{item.title}</p>
                       <p className="text-gray-500 text-sm leading-relaxed">{item.description}</p>
                     </div>

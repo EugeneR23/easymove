@@ -100,13 +100,13 @@ export default function Header() {
         <div className={cn('flex items-center justify-between', compact ? 'h-16 lg:h-20' : 'h-20')}>
           {/* Logo */}
           <Link href={isRu ? '/ru' : isUa ? '/ua' : '/'} className="flex items-center gap-2">
-            <span className={cn('font-display text-2xl font-bold tracking-tight transition-colors', textColor)}>
+            <span className={cn('font-display text-2xl font-bold tracking-tight transition-colors sm:whitespace-nowrap', textColor)}>
               Easy Move <span className="text-gold">Florida</span>
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-4 xl:gap-6">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.href}
@@ -143,7 +143,7 @@ export default function Header() {
               href={whatsappUrl()}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden lg:flex items-center gap-1.5 text-sm text-white/70 hover:text-gold transition-colors"
+              className="hidden xl:flex items-center gap-1.5 text-sm text-white/70 hover:text-gold transition-colors"
               aria-label="WhatsApp"
             >
               <MessageCircle size={13} className="text-gold" />
@@ -167,7 +167,7 @@ export default function Header() {
           </nav>
 
           {/* Mobile: lang + phone + hamburger */}
-          <div className="md:hidden flex items-center gap-1">
+          <div className="lg:hidden flex items-center gap-1">
             {!compact && langLinks.map((l) => (
               <Link
                 key={l.label}
@@ -209,7 +209,7 @@ export default function Header() {
           renders on every page, so importing an animation library here put it
           in every bundle on the site for one 0.18s fade. */}
       {menuOpen && (
-        <div id="mobile-menu" className="mobile-menu-in md:hidden bg-charcoal border-t border-white/10 shadow-lg max-h-[calc(100dvh-4rem)] overflow-y-auto">
+        <div id="mobile-menu" className="mobile-menu-in lg:hidden bg-charcoal border-t border-white/10 shadow-lg max-h-[calc(100dvh-4rem)] overflow-y-auto">
             <div className="px-4 py-6 space-y-4">
               {NAV_LINKS.map((link) => (
                 <Link

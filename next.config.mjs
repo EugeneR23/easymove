@@ -36,6 +36,11 @@ const nextConfig = {
       { source: '/images/Real/Miami.jpg', destination: '/images/Real/Miami-hd.jpg', permanent: true },
       { source: '/images/Hero.png', destination: '/images/Hero-hd2.jpg', permanent: true },
       { source: '/images/Hero-hd.jpg', destination: '/images/Hero-hd2.jpg', permanent: true },
+      { source: '/images/Local%20distance.png', destination: '/images/local-move.jpg', permanent: true },
+      { source: '/images/Long%20distance.png', destination: '/images/long-distance-truck.jpg', permanent: true },
+      { source: '/images/Art%20wrap.png', destination: '/images/art-wrapping.jpg', permanent: true },
+      { source: '/images/Office.png', destination: '/images/office-move.jpg', permanent: true },
+      { source: '/images/Storage.png', destination: '/images/storage-unit.jpg', permanent: true },
       { source: '/images/projects/condo-move-miami-beach-to-davie/miami-beach-condo-moving-1.webp', destination: '/images/projects/condo-move-miami-beach-to-davie/miami-beach-condo-moving-1-hd.webp', permanent: true },
       { source: '/images/projects/studio-move-coral-springs-to-parkland/coral-springs-studio-moving-1.webp', destination: '/images/projects/studio-move-coral-springs-to-parkland/coral-springs-studio-moving-1-hd.webp', permanent: true },
 

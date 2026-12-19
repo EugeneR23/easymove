@@ -57,7 +57,7 @@ const SERVICES = [
     description:
       "Orlando, Tampa, Naples, Jacksonville — quoted individually in writing. Crossing a state line is the one thing we do not do: that needs federal authority we do not hold, so we refer a licensed carrier and keep the packing or the Florida-side leg.",
     highlights: ['Anywhere in Florida', 'One written figure', 'Packing at either end', 'Out of state: licensed-carrier referral', 'We help you vet that carrier (USDOT check)'],
-    image: '/images/Long distance.png',
+    image: '/images/long-distance-truck.jpg',
     href: '/services/long-distance-moving',
     cta: 'Get a Florida long-distance quote',
   },
@@ -126,7 +126,7 @@ export default function ServicesPage() {
             />
           </div>
           <div className="absolute inset-0 bg-gradient-to-b from-charcoal/60 to-charcoal/95" />
-          <AnimateIn className="relative container-max text-center">
+          <AnimateIn className="relative container-max px-4 text-center">
             <p className="text-gold text-xs font-semibold tracking-[0.3em] uppercase mb-4">What We Offer</p>
             <h1 className="font-display text-4xl md:text-6xl font-bold text-white mb-5 leading-tight">
               Moving Services<br />

@@ -532,7 +532,7 @@ export default function CityMoversPage({ city, locale = 'en' }: Props) {
               </p>
               <div className="mt-7 flex flex-wrap gap-2">
                 {t.tags.map((tag) => (
-                  <span key={tag} className="text-[11px] border border-gold/25 text-gold/75 px-3 py-1 tracking-wide">
+                  <span key={tag} className="text-[11px] border border-gold/60 text-charcoal/75 px-3 py-1 tracking-wide">
                     {tag}
                   </span>
                 ))}

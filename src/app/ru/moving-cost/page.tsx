@@ -20,7 +20,7 @@ export default function RouteExamplesIndexRu() {
   return (
     <>
       <Header />
-      <main className="pt-20 pb-16 lg:pb-0">
+      <main className="pt-20 pb-16 lg:pb-0 bg-cream">
         <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <h1 className="font-display text-3xl md:text-4xl font-bold text-charcoal mb-6">Сколько стоит переезд: примеры по маршрутам</h1>
           <p className="text-gray-700 text-base leading-relaxed mb-8">

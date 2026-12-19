@@ -91,7 +91,7 @@ export default function RouteExamplePage({ params }: { params: { slug: string } 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: faqJson }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: breadcrumbJson }} />
       <Header />
-      <main className="pt-20 pb-16 lg:pb-0">
+      <main className="pt-20 pb-16 lg:pb-0 bg-cream">
         <article className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
           <p className="text-gold text-xs font-bold tracking-widest uppercase mb-3">Cost example</p>
           <h1 className="font-display text-3xl md:text-4xl font-bold text-charcoal mb-6">

@@ -37,7 +37,7 @@
     ],
     "startingPrice": 129,
     "priceUnit": "per-hour",
-    "imageUrl": "/images/Local%20distance.png",
+    "imageUrl": "/images/local-move.jpg",
     "isActive": true
   },
   {
@@ -73,7 +73,7 @@
       }
     ],
     "priceUnit": "custom",
-    "imageUrl": "/images/Long%20distance.png",
+    "imageUrl": "/images/long-distance-truck.jpg",
     "isActive": true,
     "pricingNote": "Quoted individually by distance, volume and access at both ends.\n- Anywhere in Florida\n- Written estimate before booking\n- Out of state: not offered - we refer a licensed carrier",
     "startingPrice": 0
@@ -117,7 +117,7 @@
     "startingPrice": 800,
     "priceUnit": "custom",
     "pricingNote": "Pricing based on crew size, scope, and scheduling requirements.\n• After-hours and weekend moves available\n• Custom quotes for larger or complex projects",
-    "imageUrl": "/images/Office.png",
+    "imageUrl": "/images/office-move.jpg",
     "isActive": true
   },
   {
@@ -159,7 +159,7 @@
     "startingPrice": 800,
     "priceUnit": "custom",
     "pricingNote": "Every specialty move is quoted individually.\n• Price depends on item count, size, and required crating\n• Grand piano moves quoted separately\n• Call or request a quote — we'll assess and give you a clear number",
-    "imageUrl": "/images/Art%20wrap.png",
+    "imageUrl": "/images/art-wrapping.jpg",
     "isActive": true
   },
   {
@@ -200,7 +200,7 @@
     ],
     "startingPrice": 200,
     "priceUnit": "per-month",
-    "imageUrl": "/images/Storage.png",
+    "imageUrl": "/images/storage-unit.jpg",
     "isActive": true
   }
 ]

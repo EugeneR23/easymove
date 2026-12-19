@@ -62,7 +62,7 @@ function getSeedServices(): Service[] {
         { icon: 'Phone', label: 'Direct line to Eugene throughout' },
       ],
       startingPrice: 129, priceUnit: 'per-hour',
-      imageUrl: '/images/Local%20distance.png',
+      imageUrl: '/images/local-move.jpg',
       isActive: true,
     },
     {
@@ -79,7 +79,7 @@ function getSeedServices(): Service[] {
       ],
       startingPrice: 0, priceUnit: 'custom',
       pricingNote: 'Quoted individually by distance, volume and access at both ends.\n- Anywhere in Florida\n- Written estimate before booking\n- Out of state: not offered - we refer a licensed carrier',
-      imageUrl: '/images/Long%20distance.png',
+      imageUrl: '/images/long-distance-truck.jpg',
       isActive: true,
     },
     {
@@ -97,7 +97,7 @@ function getSeedServices(): Service[] {
       ],
       startingPrice: 800, priceUnit: 'custom',
       pricingNote: 'Pricing is based on crew size, job scope, and scheduling requirements.\n• Hourly crew rates apply\n• After-hours and weekend moves available\n• Custom quotes for larger or complex projects',
-      imageUrl: '/images/Office.png',
+      imageUrl: '/images/office-move.jpg',
       isActive: true,
     },
     {
@@ -114,7 +114,7 @@ function getSeedServices(): Service[] {
         { icon: 'Star', label: 'Careful placement at destination' },
       ],
       startingPrice: 800, priceUnit: 'custom',
-      imageUrl: '/images/Art%20wrap.png',
+      imageUrl: '/images/art-wrapping.jpg',
       isActive: true,
     },
     {
@@ -131,7 +131,7 @@ function getSeedServices(): Service[] {
         { icon: 'Phone', label: 'We stay involved throughout' },
       ],
       startingPrice: 200, priceUnit: 'per-month',
-      imageUrl: '/images/Storage.png',
+      imageUrl: '/images/storage-unit.jpg',
       isActive: true,
     },
   ];
